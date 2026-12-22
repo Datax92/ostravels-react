@@ -7,6 +7,7 @@
 // ============================================================================
 
 import { october2026Posts, priceUpdates } from "./blogPosts.oct2026.js";
+import { december2026Posts } from "./blogPosts.dec2026.js";
 
 export const blogCategories = [
   "All",
@@ -711,6 +712,7 @@ const basePosts = [
 // Newest first. Older guides whose prices changed get a dated "Current Price"
 // section and an `updated` date (used for dateModified in schema).
 export const blogPosts = [
+  ...december2026Posts,
   ...october2026Posts,
   ...basePosts.map((post) =>
     priceUpdates[post.slug]

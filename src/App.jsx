@@ -2,7 +2,8 @@ import { Suspense, lazy } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
-import { landingKeys } from "./data/menuIndex.generated";
+import { landingKeys, articleSlugs } from "./data/menuIndex.generated";
+import { tools } from "./data/tools";
 
 const About = lazy(() => import("./pages/About"));
 const VisaIndex = lazy(() => import("./pages/VisaIndex"));
@@ -23,6 +24,9 @@ const BranchIslamabad = lazy(() => import("./pages/BranchIslamabad"));
 const Credentials = lazy(() => import("./pages/Credentials"));
 const CountryLanding = lazy(() => import("./pages/CountryLanding"));
 const VisaGuides = lazy(() => import("./pages/VisaGuides"));
+const ArticlePage = lazy(() => import("./pages/ArticlePage"));
+const ToolPage = lazy(() => import("./pages/ToolPage"));
+const ToolsIndex = lazy(() => import("./pages/ToolPage").then((m) => ({ default: m.ToolsIndex })));
 
 export default function App() {
   return (
@@ -62,8 +66,15 @@ export default function App() {
               element={<CountryLanding type="agency" countryKey={key} />}
             />
           ))}
+          {articleSlugs.map((slug) => (
+            <Route key={`article-${slug}`} path={`/${slug}`} element={<ArticlePage slug={slug} />} />
+          ))}
           <Route path="/schengen-visa-file-processing" element={<FileProcessingIndex />} />
           <Route path="/schengen-visa-file-processing/:slug" element={<FileProcessingCountry />} />
+          <Route path="/tools" element={<ToolsIndex />} />
+          {tools.map((t) => (
+            <Route key={`tool-${t.slug}`} path={`/tools/${t.slug}`} element={<ToolPage slug={t.slug} />} />
+          ))}
           <Route path="/blog" element={<BlogIndex />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/air-ticketing" element={<Ticketing />} />

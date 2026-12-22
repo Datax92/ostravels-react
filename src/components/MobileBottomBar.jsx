@@ -10,7 +10,7 @@ export default function MobileBottomBar() {
       <a
         href={`tel:${site.phones[0] || "0512805570"}`}
         className="mobile-bottom-btn mobile-bottom-btn--call"
-        aria-label="Call O.S Travel & Tours"
+        aria-label="Call Now: O.S Travel & Tours"
       >
         <i className="ri-phone-line mobile-bottom-icon--call"></i>
         <span>Call Now</span>

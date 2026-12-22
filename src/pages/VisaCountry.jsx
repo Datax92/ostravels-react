@@ -8,9 +8,11 @@ import ServiceSchema from "../components/ServiceSchema";
 import { visaCountryKeywords } from "../data/seoKeywords";
 import { dropboxNotices } from "../data/dropboxNotices";
 import { countryMetaDescription, PRICES_UPDATED } from "../data/pricing";
-import { visaPageTitle } from "../data/seoText";
+import { visaPageTitle, visaFeeHeading } from "../data/seoText";
+import { formatPrice } from "../data/pricing";
 import { countryFaqs as searchFaqs } from "../data/countryFaqs";
 import { directoryEntryForName, guidePath, agencyPath } from "../data/countryDirectory";
+import { routeOf } from "../data/countryRoutes";
 
 export default function VisaCountry() {
   const { slug } = useParams();
@@ -80,7 +82,7 @@ export default function VisaCountry() {
           />
           <div className="country__hero-overlay" />
           <div className="country__hero-content">
-            <h1>{headingWord} {country.name} Visa Services</h1>
+            <h1>{visaPageTitle(country)}</h1>
             <nav aria-label="Breadcrumb" className="breadcrumb">
               <ol style={{ display: "flex", listStyle: "none", gap: "0.5rem", padding: 0, margin: 0, justifyContent: "center" }}>
                 <li><Link to="/" style={{ color: "inherit" }}>Home</Link></li>
@@ -97,11 +99,11 @@ export default function VisaCountry() {
       <div className="country__content">
         <section className="section__container">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem", flexWrap: "wrap", gap: "0.5rem" }}>
-            <span style={{ fontSize: "0.85rem", color: "#64748b", background: "#f1f5f9", padding: "0.35rem 0.85rem", borderRadius: "50px" }}>
+            <span style={{ fontSize: "0.85rem", color: "#475569", background: "#f1f5f9", padding: "0.35rem 0.85rem", borderRadius: "50px" }}>
               <i className="ri-calendar-check-line" style={{ marginRight: "0.35rem", color: "#F5A623" }}></i>
               Last Updated: {PRICES_UPDATED} (Prices &amp; Requirements Verified)
             </span>
-            <Link to="/contact/" style={{ fontSize: "0.85rem", color: "#2887ff", fontWeight: 600 }}>
+            <Link to="/contact/" style={{ fontSize: "0.85rem", color: "#1769d6", fontWeight: 600 }}>
               Need urgent consultation? Talk to an expert →
             </Link>
           </div>
@@ -118,6 +120,23 @@ export default function VisaCountry() {
                     <p>{dropboxNotice.text}</p>
                   </div>
                 </div>
+              )}
+
+              {country.priceEntry && (
+                <>
+                  <h2>{visaFeeHeading(country.name, PRICES_UPDATED)}</h2>
+                  <table className="fee__table">
+                    <tbody>
+                      {(country.priceEntry.options || [{ label: country.priceEntry.label, price: country.priceEntry.price }]).map((o) => (
+                        <tr key={o.label}>
+                          <th scope="row">{o.label}</th>
+                          <td>{formatPrice(o.price, country.priceEntry.currency)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {country.priceEntry.note && <p className="fee__note">{country.priceEntry.note}</p>}
+                </>
               )}
 
               <h2>Overview</h2>
@@ -163,7 +182,7 @@ export default function VisaCountry() {
 
               {/* Related guides widget (Task 4.6) */}
               <div style={{ marginTop: "2rem", padding: "1.25rem", background: "#fdf8ee", borderRadius: "12px", border: "1px solid #fde68a" }}>
-                <h4 style={{ color: "#92400e", marginBottom: "0.5rem" }}>Related Travel &amp; Visa Guides</h4>
+                <h3 style={{ color: "#92400e", marginBottom: "0.5rem", fontSize: "1.05rem" }}>Related Travel &amp; Visa Guides</h3>
                 <p style={{ fontSize: "0.9rem", color: "#78350f", marginBottom: "0.75rem" }}>
                   Check our detailed visa guides and travel tips for Pakistani passport holders:
                 </p>
@@ -184,6 +203,14 @@ export default function VisaCountry() {
                       <span>•</span>
                     </>
                   )}
+                  <Link to="/tools/visa-fee-calculator/" style={{ fontSize: "0.85rem", color: "#b45309", textDecoration: "underline" }}>
+                    Visa Fee Calculator
+                  </Link>
+                  <span>•</span>
+                  <Link to="/tools/visa-document-checklist/" style={{ fontSize: "0.85rem", color: "#b45309", textDecoration: "underline" }}>
+                    Document Checklist Maker
+                  </Link>
+                  <span>•</span>
                   <Link to="/blog/visa-free-countries-pakistani-passport/" style={{ fontSize: "0.85rem", color: "#b45309", textDecoration: "underline" }}>
                     Visa-Free Countries for Pakistanis
                   </Link>
@@ -199,11 +226,11 @@ export default function VisaCountry() {
               </div>
 
               {/* FAQ Section with schema */}
-              <FAQAccordion items={[...searchFaqs(country), ...countryFaqs.slice(3)]} id={`visa-${country.slug}`} />
+              <FAQAccordion items={[...searchFaqs(country, { route: dir ? routeOf(dir) : null }), ...countryFaqs.slice(3)]} id={`visa-${country.slug}`} />
             </div>
 
             <aside className="detail__side">
-              <h4>Visa Snapshot</h4>
+              <h2 className="side__title">Visa Snapshot</h2>
               {country.facts.map((f, i) => (
                 <div className={`stat${f.highlight ? " stat--price" : ""}`} key={i}>
                   <span>{f.label || "Passport Bio Page (Scan Copy)"}</span>
@@ -217,7 +244,7 @@ export default function VisaCountry() {
                   rel="noopener noreferrer"
                   className="btn"
                   style={{
-                    background: "#25D366",
+                    background: "#0f7a3f",
                     color: "#ffffff",
                     textAlign: "center",
                     display: "flex",

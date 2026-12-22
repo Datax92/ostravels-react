@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 
 const WHATSAPP_NUMBER = "923335542877";
 
@@ -76,15 +75,8 @@ export default function FloatingButtons() {
         </button>
       </div>
 
-      <AnimatePresence>
-        {chatOpen && (
-          <motion.div
-            className="chatbot__window"
-            initial={{ opacity: 0, y: 20, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.96 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-          >
+      {chatOpen && (
+          <div className="chatbot__window chatbot__window--enter" role="dialog" aria-label="Visa assistant chat">
             <div className="chatbot__header">
               <p className="chatbot__title">Visa Assistant</p>
               <p className="chatbot__subtitle">O.S Travel &amp; Tours</p>
@@ -108,6 +100,7 @@ export default function FloatingButtons() {
             <div className="chatbot__input-row">
               <textarea
                 rows={1}
+                aria-label="Type your visa question"
                 placeholder="Ask about a visa..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -117,9 +110,8 @@ export default function FloatingButtons() {
                 <i className="ri-send-plane-fill"></i>
               </button>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </>
   );
 }

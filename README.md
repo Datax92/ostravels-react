@@ -1,22 +1,8 @@
-# React + Vite
-abcasdas
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# O.S Travel & Tours — ostravels.com
 
-Currently, two official plugins are available:
+React + Vite site, prerendered to static HTML for SEO.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-<<<<<<< HEAD
-abv
-=======
-abc
->>>>>>> 6741ce66106f991951f234f18ee973d02f427489
-Changes
+- `npm run dev` — local dev server
+- `npm run build` — builds, prerenders every route to `dist/<path>/index.html` and regenerates the sitemaps
+- Content lives in `src/data/` (countries, prices, articles); `scripts/prerender.js` is the static-HTML generator
+- Redirects for legacy WordPress URLs live in `vercel.json`

@@ -2,26 +2,42 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://ostravels.com/sitemap-pages.xml</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://ostravels.com/sitemap-visas.xml</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://ostravels.com/sitemap-file-processing.xml</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://ostravels.com/sitemap-visa-guides.xml</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://ostravels.com/sitemap-travel-agents.xml</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://ostravels.com/sitemap-visa-hubs.xml</loc>
+    <lastmod>2026-12-22</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://ostravels.com/sitemap-services.xml</loc>
+    <lastmod>2026-12-22</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://ostravels.com/sitemap-locations.xml</loc>
+    <lastmod>2026-12-22</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://ostravels.com/sitemap-tools.xml</loc>
+    <lastmod>2026-12-22</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://ostravels.com/sitemap-blog.xml</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </sitemap>
 </sitemapindex>

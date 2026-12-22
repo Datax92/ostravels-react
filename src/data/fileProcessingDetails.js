@@ -1,3 +1,4 @@
+import { moreDetails } from "./moreCountries.raw.js";
 // ============================================================================
 // Extra detail for the Europe / Western file-processing pages.
 // Schengen facts are the EU-wide rules (Visa Code, fee regulation in force
@@ -35,7 +36,7 @@ export const schengenRefusalReasons = [
 ];
 
 // Per-country reference details (Schengen + Western).
-export const countryDetails = {
+const baseDetails = {
   "france-visa": { capital: "Paris", currency: "Euro (EUR)", cities: "Paris, Nice, Lyon, Marseille", tip: "Book Paris hotels early for summer — France checks that hotel bookings cover every night of the itinerary." },
   "spain-visa": { capital: "Madrid", currency: "Euro (EUR)", cities: "Madrid, Barcelona, Seville, Valencia", tip: "Spain applications in Pakistan are lodged through BLS International; appointments fill quickly before summer." },
   "germany-visa": { capital: "Berlin", currency: "Euro (EUR)", cities: "Berlin, Munich, Frankfurt, Hamburg", tip: "Germany is strict on financial evidence — a 6-month statement with consistent income works better than a large recent deposit." },
@@ -136,5 +137,7 @@ export const countryDetails = {
     tip: "New Zealand looks closely at genuine intent — a realistic itinerary and strong reasons to return to Pakistan are key.",
   },
 };
+
+export const countryDetails = { ...baseDetails, ...moreDetails };
 
 export const SCHENGEN_MEMBER_COUNT = 29;

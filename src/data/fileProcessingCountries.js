@@ -1,11 +1,12 @@
 import { fileProcessingCountriesData } from "./fileProcessingCountries.raw.js";
 import { newFileProcessingCountries } from "./newVisaCountries.raw.js";
+import { moreFileCountriesRaw } from "./moreCountries.raw.js";
 import { regionMap } from "./regionMap.js";
 import { osPrices, priceFacts, stripOldFeeFacts } from "./pricing.js";
 import { officialSources } from "./officialSources.js";
 
 // "Visa File Processing" category — matches /schengen-visa-file-processing/ slugs
-export const fileProcessingCountries = [...fileProcessingCountriesData, ...newFileProcessingCountries].map((c) => {
+export const fileProcessingCountries = [...fileProcessingCountriesData, ...newFileProcessingCountries, ...moreFileCountriesRaw].map((c) => {
   const entry = osPrices[c.slug];
   return {
     ...c,

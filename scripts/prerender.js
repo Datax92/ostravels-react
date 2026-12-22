@@ -10,10 +10,20 @@ import { countryDirectory, guidePath, agencyPath } from "../src/data/countryDire
 import { guideContent, agencyContent, contentToHtml } from "../src/data/landingContent.js";
 import { countryMetaDescription, formatPrice, PRICES_UPDATED, PRICES_UPDATED_ISO } from "../src/data/pricing.js";
 import { countryMeta, defaultMeta } from "../src/data/fileProcessingMeta.js";
-import { brandTitle, clampDescription, visaPageTitle, filePageTitle } from "../src/data/seoText.js";
+import { brandTitle, clampDescription, visaPageTitle, filePageTitle, visaFeeHeading } from "../src/data/seoText.js";
 import { countryDetails, schengenFacts, schengenSteps, schengenRefusalReasons } from "../src/data/fileProcessingDetails.js";
 import { directoryEntryForName } from "../src/data/countryDirectory.js";
 import { countryFaqs } from "../src/data/countryFaqs.js";
+import { articles, articleSections } from "../src/data/articles.js";
+import { dropboxNotices } from "../src/data/dropboxNotices.js";
+import { routeOf } from "../src/data/countryRoutes.js";
+import { tools, toolsHub, toolPath } from "../src/data/tools.js";
+import { toolCountries, ROUTE_LABEL } from "../src/data/toolData.js";
+
+// Homepage hero slide 1 (public/img/hero/) — keep in sync with src/pages/Home.jsx.
+const HERO_SRC = "/img/hero/hero-1-1024.webp";
+const HERO_SIZES = "(min-width: 1024px) 560px, 92vw";
+const HERO_SRCSET = [640, 768, 1024, 1600].map((w) => `/img/hero/hero-1-${w}.webp ${w}w`).join(", ");
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const link = (href, label) => `<a href="${href}">${esc(label)}</a>`;
@@ -26,8 +36,15 @@ const SITE_LINKS = `<nav aria-label="Site sections"><h2>Explore O.S Travel &amp;
   link("/visa/", "Visa Services"),
   link("/schengen-visa-file-processing/", "Visa File Processing (Schengen, UK, USA, Canada)"),
   link("/visa-guides/", `Visa Price List ${PRICES_UPDATED}`),
+  link("/tools/", "Free Travel Tools (Visa Fee Calculator, Schengen 90/180)"),
   link("/air-ticketing/", "Air Ticketing & Flight Booking"),
   link("/travel-insurance/", "Travel Insurance"),
+  link("/e-visa-countries-for-pakistani/", "E-Visa Countries for Pakistanis"),
+  link("/gulf-visit-visa-from-pakistan/", "Gulf Visit Visas (Dubai, Saudi, Qatar, Oman)"),
+  link("/asia-visa-from-pakistan/", "Asia Visas"),
+  link("/umrah-packages/", "Umrah Packages"),
+  link("/hotel-booking/", "Hotel Booking"),
+  link("/embassy-appointment-booking/", "Embassy & VFS Appointments"),
   link("/blog/", "Travel & Visa Blog"),
   link("/reviews/", "Client Reviews"),
   link("/about/", "About Us"),
@@ -37,20 +54,24 @@ const SITE_LINKS = `<nav aria-label="Site sections"><h2>Explore O.S Travel &amp;
 const contactBlock = `<h2>Contact Our Visa Desk</h2><p>${esc(site.address)}. Call ${site.phones.slice(0, 2).join(" / ")} or WhatsApp ${site.phones[2]}. Email ${site.email}.</p>`;
 
 
+const routeFor = (country) => { const e = directoryEntryForName(country.name); return e ? routeOf(e) : null; };
+
 // Static body for a country service page: price, overview, documents.
 function countryHtml(country, kind = "visa") {
   let h = "";
+  const notice = kind === "visa" && dropboxNotices[country.slug];
+  if (notice) h += `<h2>${esc(notice.heading)}</h2><p>${esc(notice.text)}</p>`;
   const p = country.priceEntry;
   if (p) {
     const rows = p.options ? p.options.map((o) => [o.label, formatPrice(o.price, p.currency)]) : [[p.label, formatPrice(p.price, p.currency)]];
-    h += `<h2>${esc(country.name)} Visa Price (${PRICES_UPDATED})</h2><table>${rows.map(([l, v]) => `<tr><th>${esc(l)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`;
+    h += `<h2>${esc(kind === "file" ? `${country.name} Visa File Processing Fee (${PRICES_UPDATED})` : visaFeeHeading(country.name, PRICES_UPDATED))}</h2><table>${rows.map(([l, v]) => `<tr><th>${esc(l)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`;
     if (p.note) h += `<p>${esc(p.note)}</p>`;
   }
   h += `<h2>Overview</h2>${country.description.map((d) => `<p>${esc(d)}</p>`).join("")}`;
   if (country.requirements.length) h += `<h2>Required Documents</h2><ul>${country.requirements.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`;
   if (kind === "file") h += fileDetailsHtml(country);
   h += `<h2>${esc(country.name)} Visa — Frequently Asked Questions</h2>`;
-  for (const f of countryFaqs(country, { isFile: kind === "file" })) h += `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`;
+  for (const f of countryFaqs(country, { isFile: kind === "file", route: routeFor(country) })) h += `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`;
   h += `<h2>Why Apply Through O.S Travel &amp; Tours</h2><p>Our visa desk in Blue Area, Islamabad reviews every ${esc(country.name)} file before submission, prepares the cover letter, itinerary and reservations, and keeps you updated on WhatsApp. We are licensed by the Department of Tourist Services, Government of Pakistan.</p>`;
   if (country.officialSite) h += `<p>Official source: <a href="${esc(country.officialSite.url)}" rel="noopener nofollow">${esc(country.officialSite.label)}</a></p>`;
   const dir = directoryEntryForName(country.name);
@@ -100,7 +121,9 @@ const PUBLIC_DIR = path.join(ROOT_DIR, "public");
 
 const SITE_URL = "https://ostravels.com";
 // Date the site content was last revised (bump when pages change).
-const CONTENT_UPDATED = PRICES_UPDATED_ISO;
+// December 2026: 34 new destinations, hub/service/city pages, rewritten agency
+// pages and sitewide JSON-LD — every page's content changed on this date.
+const CONTENT_UPDATED = "2026-12-22" > PRICES_UPDATED_ISO ? "2026-12-22" : PRICES_UPDATED_ISO;
 
 // Define all routes and metadata
 const routes = [
@@ -269,7 +292,7 @@ const coreContent = {
   "/contact/": `<h2>Head Office</h2><p>${esc(site.address)}</p><h2>Phone &amp; WhatsApp</h2>${ul(site.phones.map((x) => esc(x)))}<h2>Email</h2><p>${esc(site.email)} / ${esc(site.emailAlt)}</p><h2>Office Hours</h2><p>Monday to Saturday, 9:00 AM – 6:00 PM.</p>`,
   "/reviews/": `<p>Read what clients say about O.S Travel &amp; Tours visa services, air ticketing and travel support.</p><h2>Client Testimonials</h2>${testimonials}<h2>Follow Us</h2><p>Join ${site.stats[2].value} travellers on our <a href="${site.facebook}" rel="noopener">Facebook page</a>.</p>`,
   "/blog/": `<p>Visa guides, embassy updates, travel tips and price lists for Pakistani travellers.</p><h2>Latest Articles</h2>${blogList}`,
-  "/branches/": `<h2>Islamabad Head Office — Blue Area</h2><p>${esc(site.address)}</p>${link("/branches/islamabad-blue-area/", "Office details & directions")}${servicesHtml}${contactBlock}`,
+  "/branches/": `<h2>Islamabad Head Office — Blue Area</h2><p>${esc(site.address)}</p>${link("/branches/islamabad-blue-area/", "Office details & directions")}<h2>Clients in Other Cities</h2>${ul(articles.filter((a) => a.kind === "city").map((a) => link(a.path, a.h1)))}${servicesHtml}${contactBlock}`,
   "/branches/islamabad-blue-area/": `<h2>Address</h2><p>${esc(site.address)}</p><h2>Services at This Office</h2>${ul(["Walk-in visa consultation & document review", "Authorized visa drop box submissions", "Air ticketing & Umrah bookings", "Travel insurance"])}${contactBlock}`,
   "/about/registrations-and-licenses/": `<h2>Department of Tourist Services (DTS)</h2><p>O.S Travel &amp; Tours is registered with the Department of Tourist Services, Government of Pakistan. <a href="${site.dtsGovUrl}" rel="noopener">Verify our DTS record</a>.</p><h2>Why Licensing Matters</h2><p>Licensed agencies are accountable to the government regulator — always check an agency's registration before handing over passports or payments.</p>${contactBlock}`,
 };
@@ -296,7 +319,9 @@ routes.push({
         return `<tr><td><a href="${c.servicePath}">${esc(c.name)} Visa</a></td><td>${esc(price)}</td><td><a href="${guidePath(c.key)}">${esc(c.name)} visa for Pakistani</a> · <a href="${agencyPath(c.key)}">Best agency for ${esc(c.name)} visa</a></td></tr>`;
       })
       .join("") +
-    "</table>",
+    "</table>" +
+    `<h2>Visa Guides by Region</h2>${ul(articles.filter((a) => a.kind === "hub").map((a) => link(a.path, a.h1)))}` +
+    `<h2>Travel Services</h2>${ul(articles.filter((a) => a.kind === "service").map((a) => link(a.path, a.h1)))}`,
 });
 
 // Add all dynamic visa country pages
@@ -308,8 +333,10 @@ for (const country of visaCountries) {
     image: country.image || `${SITE_URL}/img/og-cover.jpg`,
     priority: "0.85",
     changefreq: "monthly",
-    h1: `Best ${country.name} Visa Services in Islamabad`,
+    h1: visaPageTitle(country),
     content: countryHtml(country),
+    faqs: countryFaqs(country, { route: routeFor(country) }),
+    crumbs: [["Visa Services", "/visa/"], [country.name]],
   });
 }
 
@@ -324,6 +351,8 @@ for (const country of fileProcessingCountries) {
     changefreq: "monthly",
     h1: `Best ${country.name} Visa File Processing Services`,
     content: countryHtml(country, "file"),
+    faqs: countryFaqs(country, { isFile: true }),
+    crumbs: [["Visa File Processing", "/schengen-visa-file-processing/"], [country.name]],
   });
 }
 
@@ -340,8 +369,67 @@ for (const entry of countryDirectory) {
       changefreq: "monthly",
       h1: c.h1,
       content: contentToHtml(c),
+      faqs: c.faqs,
+      crumbs: [["Visa Guides", "/visa-guides/"], [c.h1]],
+      section: type === "guide" ? "visa-guides" : "travel-agents",
     });
   }
+}
+
+// Hub, service and city pages
+for (const a of articles) {
+  const sec = articleSections[a.kind];
+  routes.push({
+    path: a.path,
+    title: a.title,
+    description: a.metaDescription,
+    image: a.image,
+    priority: a.kind === "hub" ? "0.80" : a.kind === "service" ? "0.80" : "0.65",
+    changefreq: "monthly",
+    h1: a.h1,
+    content: contentToHtml(a),
+    faqs: a.faqs,
+    crumbs: [[sec.crumb, sec.crumbPath], [a.h1]],
+    section: { hub: "visa-hubs", service: "services", city: "locations" }[a.kind],
+  });
+}
+
+// Free travel tools
+const toolLinks = (except) => ul(tools.filter((t) => t.slug !== except).map((t) => `${link(toolPath(t.slug), t.title)} — ${esc(t.short)}`));
+routes.push({
+  path: "/tools/",
+  title: toolsHub.title,
+  description: toolsHub.metaDescription,
+  priority: "0.80",
+  changefreq: "monthly",
+  h1: toolsHub.h1,
+  content: `<p>${esc(toolsHub.intro)}</p>${toolLinks()}`,
+  crumbs: [["Travel Tools"]],
+  section: "tools",
+});
+for (const t of tools) {
+  let body = t.intro.map((p) => `<p>${esc(p)}</p>`).join("");
+  body += `<h2>How to Use the ${esc(t.title.replace(/ for Pakistani.*$/, ""))}</h2><ol>${t.how.map((h) => `<li>${esc(h)}</li>`).join("")}</ol>`;
+  if (t.slug === "visa-finder-pakistani-passport") {
+    for (const r of ["evisa", "voa", "visafree", "sponsor", "embassy", "schengen"]) {
+      const list = toolCountries.filter((c) => c.route === r);
+      if (list.length) body += `<h2>${esc(ROUTE_LABEL[r])} — ${list.length} countries</h2>${ul(list.map((c) => `${link(c.guidePath, `${c.name} visa requirements`)} — ${esc(c.priceText)}`))}`;
+    }
+  }
+  body += `<h2>Frequently Asked Questions</h2>${t.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join("")}`;
+  body += `<h2>More Free Travel Tools</h2>${toolLinks(t.slug)}`;
+  routes.push({
+    path: toolPath(t.slug),
+    title: t.title,
+    description: t.metaDescription,
+    priority: "0.75",
+    changefreq: "monthly",
+    h1: t.h1,
+    content: body,
+    faqs: t.faqs,
+    crumbs: [["Travel Tools", "/tools/"], [t.h1]],
+    section: "tools",
+  });
 }
 
 // Add all blog posts
@@ -355,6 +443,8 @@ for (const post of blogPosts) {
     changefreq: "monthly",
     h1: post.title,
     content: blogHtml(post),
+    faqs: (post.faqs || []).map((f) => ({ question: f.q, answer: f.a })),
+    crumbs: [["Blog", "/blog/"], [post.title]],
     isArticle: true,
     publishedTime: post.date,
     lastmod: post.updated || post.date,
@@ -376,7 +466,20 @@ export function prerender() {
     process.exit(1);
   }
 
-  const baseTemplate = fs.readFileSync(templatePath, "utf-8");
+  // Inline the (single, ~80 KB raw / ~15 KB compressed) app stylesheet so the
+  // first paint is not blocked by a CSS request — PageSpeed "render-blocking".
+  const baseTemplate = fs.readFileSync(templatePath, "utf-8").replace(
+    /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g,
+    (tag, href) => {
+      const file = path.join(DIST_DIR, href);
+      if (!fs.existsSync(file)) return tag;
+      return `<style>${fs.readFileSync(file, "utf-8").replace(/<\/style/gi, "<\\/style")}</style>`;
+    }
+  );
+  // Preload the Latin DM Sans files the first screen uses so text doesn't
+  // reflow (layout shift) when the web font swaps in.
+  const fontFiles = [...new Set((baseTemplate.match(/\/assets\/dm-sans-latin-(?:400|700)-normal-[\w-]+\.woff2/g) || []))];
+  const fontPreloads = fontFiles.map((f) => `<link rel="preload" as="font" type="font/woff2" href="${f}" crossorigin />`).join("\n  ");
 
   for (const route of routes) {
     const canonicalUrl = `${SITE_URL}${route.path}`;
@@ -384,7 +487,7 @@ export function prerender() {
     route.description = clampDescription(route.description);
     
     // Replace title
-    let html = baseTemplate.replace(/<title>.*?<\/title>/i, () => `<title>${esc(route.title)}</title>`);
+    let html = baseTemplate.replace("</head>", () => `  ${fontPreloads}\n</head>`).replace(/<title>.*?<\/title>/i, () => `<title>${esc(route.title)}</title>`);
     
     // Replace meta description
     html = html.replace(
@@ -409,6 +512,67 @@ export function prerender() {
     html = html.replace(/<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/i, () => `<meta name="twitter:title" content="${route.title.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i, () => `<meta name="twitter:description" content="${route.description.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i, () => `<meta name="twitter:image" content="${route.image}" />`);
+
+    // Static JSON-LD (removed by main.jsx once React injects its own copies).
+    const ld = [{
+      "@context": "https://schema.org",
+      "@type": route.isArticle ? "Article" : "WebPage",
+      name: route.title,
+      headline: route.isArticle ? route.h1 : undefined,
+      description: route.description,
+      url: canonicalUrl,
+      image: route.image,
+      inLanguage: "en-PK",
+      isPartOf: { "@type": "WebSite", url: SITE_URL, name: "O.S Travel & Tours" },
+      publisher: { "@type": "Organization", name: "O.S Travel & Tours", logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon/apple-touch-icon.png` } },
+      ...(route.isArticle ? { datePublished: route.publishedTime, dateModified: route.lastmod, author: { "@type": "Organization", name: "O.S Travel & Tours" } } : { dateModified: lastmodFor(route) }),
+    }];
+    if (route.path !== "/") {
+      const crumbs = [["Home", "/"], ...(route.crumbs || [[route.h1]])];
+      ld.push({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: crumbs.map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name, ...(url ? { item: `${SITE_URL}${url}` } : {}) })),
+      });
+    }
+    if (route.faqs?.length) {
+      ld.push({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: route.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+      });
+    }
+    const ldHtml = ld.map((o) => `<script type="application/ld+json" data-prerender>${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n  ");
+    html = html.replace("</head>", () => `  ${ldHtml}\n</head>`);
+
+    // Homepage: ship the hero (same markup/classes as Home.jsx) in static HTML
+    // and preload slide 1 so the LCP image starts downloading before any JS.
+    if (route.path === "/") {
+      html = html.replace("</head>", () => `  <link rel="preload" as="image" href="${HERO_SRC}" imagesrcset="${HERO_SRCSET}" imagesizes="${HERO_SIZES}" fetchpriority="high" />\n</head>`);
+      const heroHtml = `
+      <header class="hero">
+        <div class="hero__bg" aria-hidden="true">
+          <img src="/img/hero/hero-1-640.webp" alt="" class="hero__bg-img active" decoding="async" width="640" height="360" />
+          <div class="hero__shade"></div>
+        </div>
+        <div class="hero__inner">
+          <div class="hero__content">
+            <h1>${esc(route.h1)}</h1>
+            <p class="hero__lead">Visit visas for 80+ countries, Schengen &amp; UK file processing, Umrah packages, flights and travel insurance &mdash; handled by one trusted team in Blue Area.</p>
+          </div>
+          <div class="hero__media">
+            <div class="hero__frame">
+              <img src="${HERO_SRC}" srcset="${HERO_SRCSET}" sizes="${HERO_SIZES}" alt="O.S Travel &amp; Tours — 6 continents and 50 countries, your journey begins here" class="hero__slide active" fetchpriority="high" decoding="async" width="1600" height="572" />
+            </div>
+          </div>
+        </div>
+      </header>`;
+      html = html.replace('<div id="root"></div>', () => `<div id="root">${heroHtml}
+      <main class="section__container" style="padding: 1.5rem 1rem;">
+        ${route.content}
+        ${SITE_LINKS}
+      </main></div>`);
+    }
 
     // Inject prerendered semantic content inside <div id="root">
     const prerenderedBody = `
@@ -437,11 +601,56 @@ export function prerender() {
 
   // Generate XML Sitemap
   generateSitemap();
+  generateLlmsTxt();
+}
+
+// llms.txt in the llmstxt.org format: H1, blockquote summary, plain details,
+// then H2 sections of "- [Title](url): note" links. Generated from the same
+// route list as the sitemap so it never goes stale.
+function generateLlmsTxt() {
+  const md = (t) => String(t).replace(/\s+/g, " ").replace(/[[\]]/g, "").trim();
+  const link = (r) => `- [${md(r.h1 || r.title)}](${SITE_URL}${r.path})${r.description ? `: ${md(r.description)}` : ""}`;
+  const groups = [
+    ["Main Pages", "pages"],
+    ["Visa Services by Country", "visas"],
+    ["Visa File Processing (Schengen, UK, USA, Canada, Australia)", "file-processing"],
+    ["Visa Guides by Region", "visa-hubs"],
+    ["Travel Services", "services"],
+    ["Free Travel Tools", "tools"],
+    ["Clients in Other Cities", "locations"],
+    ["Visa Requirements for Pakistani Citizens", "visa-guides"],
+    ["Visa Agent Pages by Country", "travel-agents"],
+  ];
+  const sections = {};
+  for (const r of routes) (sections[sitemapSection(r)] ||= []).push(r);
+
+  let out = `# ${site.name}
+
+> ${site.name} is a government-licensed (DTS) travel agency and visa consultancy in Blue Area, Islamabad, Pakistan. It handles visit and tourist visas, Schengen, UK, USA, Canada and Australia visa file processing, air ticketing, Umrah packages, hotel booking and travel insurance for Pakistani travellers. It does not process work visas.
+
+- Office: ${site.address}, Pakistan (single office; clients in other cities are served remotely)
+- Phone: ${site.phones.slice(0, 3).join(", ")}; WhatsApp: +${site.whatsapp}
+- Email: ${site.emailAlt}
+- Hours: Monday to Saturday, 09:00 to 18:00 PKT
+- Prices: every price on the site comes from one price list, updated ${PRICES_UPDATED}; embassy fees are charged separately.
+
+`;
+  for (const [title, key] of groups) {
+    const list = sections[key];
+    if (!list?.length) continue;
+    out += `## ${title}\n\n${list.map(link).join("\n")}\n\n`;
+  }
+  out += `## Our Network of Websites\n\n${site.partners.map((p) => `- [${p.name}](${p.url}): ${md(p.note)}`).join("\n")}\n\n`;
+  if (sections.blog?.length) out += `## Optional\n\n${sections.blog.map(link).join("\n")}\n`;
+  fs.writeFileSync(path.join(DIST_DIR, "llms.txt"), out, "utf-8");
+  console.log(`Wrote llms.txt (${routes.length} links).`);
 }
 
 // Sitemap section for each URL — one child sitemap per section so Search
 // Console reports indexing per section.
-function sitemapSection(p) {
+function sitemapSection(route) {
+  if (route.section) return route.section;
+  const p = route.path;
   if (p.startsWith("/blog/")) return "blog";
   if (p.startsWith("/visa/") && p !== "/visa/") return "visas";
   if (p.startsWith("/schengen-visa-file-processing/") && p !== "/schengen-visa-file-processing/") return "file-processing";
@@ -464,9 +673,9 @@ function generateSitemap() {
   console.log("Generating sitemap index + section sitemaps...");
 
   const sections = {};
-  for (const route of routes) (sections[sitemapSection(route.path)] ||= []).push(route);
+  for (const route of routes) (sections[sitemapSection(route)] ||= []).push(route);
 
-  const order = ["pages", "visas", "file-processing", "visa-guides", "travel-agents", "blog"];
+  const order = ["pages", "visas", "file-processing", "visa-guides", "travel-agents", "visa-hubs", "services", "locations", "tools", "blog"];
   const written = [];
 
   for (const name of order) {

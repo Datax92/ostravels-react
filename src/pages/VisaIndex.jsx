@@ -66,7 +66,7 @@ export default function VisaIndex() {
         <CountrySearch />
         <p className="section__description" style={{ marginTop: "1.5rem" }}>
           We provide complete visa assistance — from document preparation to submission — for {visaCountryCards.length} destinations across Asia, the Gulf and Africa.
-          {" "}<Link to="/visa-guides/" style={{ color: "#2887ff", fontWeight: 600 }}>See the full visa price list →</Link>
+          {" "}<Link to="/visa-guides/" style={{ color: "#1769d6", fontWeight: 600 }}>See the full visa price list →</Link>
         </p>
 
         <div className="card__grid visa__grid">
@@ -87,7 +87,7 @@ export default function VisaIndex() {
                 <div className="travel__card-mid">
                   <h3>{c.name}</h3>
                   <p className="travel__card-location">{c.location}</p>
-                  <h5>OVERVIEW</h5>
+                  <p className="travel__card-label">OVERVIEW</p>
                   <p className="travel__card-overview">{c.overview}</p>
                 </div>
                 <div className="travel__card-bottom">
@@ -128,7 +128,7 @@ export default function VisaIndex() {
               Our central headquarters in Blue Area Islamabad provides walk-in document auditing, biometric appointment scheduling, and authorized drop-box liaison services for residents of the Twin Cities (Islamabad and Rawalpindi). Located adjacent to Diplomatic Enclave and major embassy collection centers, our office expedites file submissions and passport returns.
             </p>
             <div style={{ marginTop: "1rem" }}>
-              <Link to="/branches/islamabad-blue-area/" style={{ color: "#2887ff", fontWeight: 600, fontSize: "0.9rem" }}>
+              <Link to="/branches/islamabad-blue-area/" style={{ color: "#1769d6", fontWeight: 600, fontSize: "0.9rem" }}>
                 Visit Islamabad Blue Area Office →
               </Link>
             </div>
@@ -136,7 +136,7 @@ export default function VisaIndex() {
 
           <div style={{ background: "#ffffff", padding: "2rem", borderRadius: "16px", border: "1px solid #e2e8f0", boxShadow: "0 4px 15px rgba(0,0,0,0.03)" }}>
             <h3 style={{ color: "#1a1a2e", marginBottom: "0.75rem", fontSize: "1.3rem" }}>
-              <i className="ri-whatsapp-fill" style={{ color: "#25D366", marginRight: "0.5rem" }}></i>
+              <i className="ri-whatsapp-fill" style={{ color: "#0f7a3f", marginRight: "0.5rem" }}></i>
               Instant Visa Assistance via WhatsApp
             </h3>
             <p style={{ color: "#475569", lineHeight: 1.65, fontSize: "0.95rem" }}>
@@ -148,7 +148,7 @@ export default function VisaIndex() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn"
-                style={{ background: "#25D366", color: "#ffffff", padding: "0.5rem 1.25rem", fontSize: "0.88rem" }}
+                style={{ background: "#0f7a3f", color: "#ffffff", padding: "0.5rem 1.25rem", fontSize: "0.88rem" }}
               >
                 <i className="ri-whatsapp-fill"></i> Chat: 0333-5542877
               </a>

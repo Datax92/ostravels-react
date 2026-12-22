@@ -1,5 +1,6 @@
 import SEO from "../components/SEO";
 import { Link } from "react-router-dom";
+import { articles } from "../data/articles";
 import { site } from "../data/site";
 
 export default function BranchesIndex() {
@@ -88,12 +89,21 @@ export default function BranchesIndex() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn"
-                style={{ background: "#25D366", color: "#ffffff" }}
+                style={{ background: "#0f7a3f", color: "#ffffff" }}
               >
                 <i className="ri-whatsapp-fill"></i> Chat on WhatsApp
               </a>
             </div>
           </div>
+        </section>
+        <section className="section__container">
+          <h2>Clients in Other Cities</h2>
+          <p>We have one office, in Blue Area, Islamabad. Clients across Pakistan apply with us remotely by WhatsApp, email and courier:</p>
+          <ul className="req__list">
+            {articles.filter((a) => a.kind === "city").map((a) => (
+              <li key={a.slug}><i className="ri-map-pin-line"></i> <Link to={a.path}>{a.h1}</Link></li>
+            ))}
+          </ul>
         </section>
       </div>
     </>

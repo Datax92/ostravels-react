@@ -75,19 +75,19 @@ export default function About() {
                   </div>
                   <div style={{ background: "#ffffff", padding: "0.75rem 1rem", borderRadius: "8px", border: "1px solid #cbd5e1" }}>
                     <div style={{ fontWeight: 700, color: "#1a1a2e", fontSize: "0.9rem" }}>DTS Licensed (#402)</div>
-                    <a href={site.dtsGovUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: "0.8rem", color: "#2887ff", textDecoration: "underline" }}>
+                    <a href={site.dtsGovUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: "0.8rem", color: "#1769d6", textDecoration: "underline" }}>
                       Verify on dts.gov.pk ↗
                     </a>
                   </div>
                   <div style={{ background: "#ffffff", padding: "0.75rem 1rem", borderRadius: "8px", border: "1px solid #cbd5e1" }}>
                     <div style={{ fontWeight: 700, color: "#1a1a2e", fontSize: "0.9rem" }}>Facebook Verified</div>
-                    <a href={site.facebook} target="_blank" rel="noopener noreferrer" style={{ fontSize: "0.8rem", color: "#2887ff", textDecoration: "underline" }}>
+                    <a href={site.facebook} target="_blank" rel="noopener noreferrer" style={{ fontSize: "0.8rem", color: "#1769d6", textDecoration: "underline" }}>
                       32K+ Community ↗
                     </a>
                   </div>
                 </div>
                 <div style={{ marginTop: "1rem" }}>
-                  <Link to="/about/registrations-and-licenses/" style={{ color: "#2887ff", fontSize: "0.9rem", fontWeight: 600 }}>
+                  <Link to="/about/registrations-and-licenses/" style={{ color: "#1769d6", fontSize: "0.9rem", fontWeight: 600 }}>
                     View full regulatory certificates &amp; details →
                   </Link>
                 </div>
@@ -95,7 +95,7 @@ export default function About() {
             </div>
 
             <aside className="detail__side">
-              <h4>Get in Touch</h4>
+              <h2 className="side__title">Get in Touch</h2>
               <div className="stat"><span>Landline</span><span>051-2805570 / 2120700</span></div>
               <div className="stat"><span>Mobile</span><span>0333-5542877</span></div>
               <div className="stat"><span>Email</span><span>{site.email}</span></div>
@@ -107,7 +107,7 @@ export default function About() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn"
-                style={{ background: "#25D366", color: "#ffffff", marginTop: "0.5rem", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.4rem" }}
+                style={{ background: "#0f7a3f", color: "#ffffff", marginTop: "0.5rem", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.4rem" }}
               >
                 <i className="ri-whatsapp-fill"></i> WhatsApp Us
               </a>

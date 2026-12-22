@@ -4,6 +4,7 @@ import { countryDirectory, guidePath, agencyPath } from "../data/countryDirector
 import { formatPrice, PRICES_UPDATED } from "../data/pricing";
 import { baseKeywords } from "../data/seoKeywords";
 import SEO from "../components/SEO";
+import { articles } from "../data/articles";
 
 const GROUPS = [
   { id: "all", label: "All Countries" },
@@ -127,6 +128,16 @@ export default function VisaGuides() {
             </tbody>
           </table>
         </div>
+        {[["hub", "Visa Guides by Region"], ["service", "Travel Services"]].map(([kind, heading]) => (
+          <div className="section__container" key={kind}>
+            <h2>{heading}</h2>
+            <ul className="req__list">
+              {articles.filter((a) => a.kind === kind).map((a) => (
+                <li key={a.slug}><i className="ri-arrow-right-circle-fill"></i> <Link to={a.path}>{a.h1}</Link></li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
     </>
   );

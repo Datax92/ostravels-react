@@ -170,7 +170,7 @@ export default function BlogPost() {
             </article>
 
             <aside className="detail__side blogpost__side">
-              <h4>On This Page</h4>
+              <h2 className="side__title">On This Page</h2>
               <ul className="blogpost__toc">
                 {headings.map((h) => (
                   <li key={h.text}>
@@ -180,7 +180,7 @@ export default function BlogPost() {
               </ul>
 
               <div className="blogpost__side-cta">
-                <h4>Need Help With This?</h4>
+                <h3>Need Help With This?</h3>
                 <p>Our visa desk can review your documents or handle the full application for you.</p>
                 <div className="stat"><span>Phone</span><span>{site.phones[0]}</span></div>
                 <div className="stat"><span>Email</span><span>{site.email}</span></div>

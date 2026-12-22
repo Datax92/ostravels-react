@@ -110,7 +110,7 @@ export default function Credentials() {
                   <p style={{ marginTop: "0.25rem" }}><strong>Reference:</strong> {c.identifier}</p>
                   {c.verifyUrl && (
                     <p style={{ marginTop: "0.5rem" }}>
-                      <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#2887ff", fontWeight: 600, textDecoration: "underline" }}>
+                      <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#1769d6", fontWeight: 600, textDecoration: "underline" }}>
                         {c.verifyLabel}
                       </a>
                     </p>
@@ -142,7 +142,7 @@ export default function Credentials() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn"
-                style={{ background: "#25D366", color: "#ffffff" }}
+                style={{ background: "#0f7a3f", color: "#ffffff" }}
               >
                 <i className="ri-whatsapp-fill"></i> Contact Compliance Desk
               </a>

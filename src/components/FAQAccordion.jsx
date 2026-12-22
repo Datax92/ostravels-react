@@ -79,13 +79,13 @@ export default function FAQAccordion({ items, id = "page" }) {
                   cursor: "pointer",
                   fontWeight: 600,
                   fontSize: "1rem",
-                  color: isOpen ? "#2887ff" : "#1a1a2e",
+                  color: isOpen ? "#1769d6" : "#1a1a2e",
                 }}
               >
                 <span>{item.question}</span>
                 <i
                   className={isOpen ? "ri-subtract-line" : "ri-add-line"}
-                  style={{ fontSize: "1.2rem", color: isOpen ? "#2887ff" : "#64748b", marginLeft: "1rem" }}
+                  style={{ fontSize: "1.2rem", color: isOpen ? "#1769d6" : "#64748b", marginLeft: "1rem" }}
                   aria-hidden="true"
                 ></i>
               </button>

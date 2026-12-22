@@ -36,7 +36,7 @@ export default function NotFound() {
           left: 0;
           right: 0;
           height: 5px;
-          background: linear-gradient(90deg, #F5A623 0%, #2887ff 100%);
+          background: linear-gradient(90deg, #F5A623 0%, #1769d6 100%);
         }
 
         .notfound-icon-wrap {
@@ -62,7 +62,7 @@ export default function NotFound() {
           font-size: 6.5rem;
           font-weight: 800;
           line-height: 1;
-          background: linear-gradient(135deg, #2887ff 0%, #1a5bb0 100%);
+          background: linear-gradient(135deg, #1769d6 0%, #1a5bb0 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           margin-bottom: 0.5rem;
@@ -101,7 +101,7 @@ export default function NotFound() {
         }
 
         .notfound-btn-primary {
-          background: #2887ff;
+          background: #1769d6;
           color: #ffffff;
           padding: 0.85rem 1.75rem;
           border-radius: 10px;
@@ -191,13 +191,13 @@ export default function NotFound() {
 
         .notfound-grid-link i {
           font-size: 1.25rem;
-          color: #2887ff;
+          color: #1769d6;
         }
 
         .notfound-grid-link:hover {
           background: rgba(40, 135, 255, 0.05);
-          border-color: #2887ff;
-          color: #2887ff;
+          border-color: #1769d6;
+          color: #1769d6;
         }
       `}</style>
 

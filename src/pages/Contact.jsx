@@ -82,7 +82,7 @@ export default function Contact() {
           boxShadow: "0 10px 25px rgba(18, 140, 126, 0.25)"
         }}>
           <div>
-            <span style={{ background: "#25D366", color: "#ffffff", padding: "0.2rem 0.6rem", borderRadius: "20px", fontSize: "0.75rem", fontWeight: 700 }}>
+            <span style={{ background: "#0f7a3f", color: "#ffffff", padding: "0.2rem 0.6rem", borderRadius: "20px", fontSize: "0.75rem", fontWeight: 700 }}>
               INSTANT RESPONSE
             </span>
             <h3 style={{ fontSize: "1.25rem", margin: "0.4rem 0 0.2rem 0", color: "#ffffff", fontWeight: 700 }}>
@@ -98,7 +98,7 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn"
-              style={{ background: "#25D366", color: "#ffffff", fontWeight: 700, border: "none", padding: "0.7rem 1.35rem" }}
+              style={{ background: "#0f7a3f", color: "#ffffff", fontWeight: 700, border: "none", padding: "0.7rem 1.35rem" }}
             >
               <i className="ri-whatsapp-fill" style={{ fontSize: "1.2rem" }}></i> Chat on WhatsApp
             </a>
@@ -119,7 +119,7 @@ export default function Contact() {
               <div>
                 <h4>Head Office (Blue Area, Islamabad)</h4>
                 <p>{site.address}</p>
-                <Link to="/branches/islamabad-blue-area/" style={{ fontSize: "0.85rem", color: "#2887ff", fontWeight: 600, display: "inline-block", marginTop: "0.25rem" }}>
+                <Link to="/branches/islamabad-blue-area/" style={{ fontSize: "0.85rem", color: "#1769d6", fontWeight: 600, display: "inline-block", marginTop: "0.25rem" }}>
                   View office details &amp; location map →
                 </Link>
               </div>
@@ -236,7 +236,7 @@ export default function Contact() {
                 type="submit"
                 className="btn"
                 style={{
-                  background: "#25D366",
+                  background: "#0f7a3f",
                   color: "#ffffff",
                   flex: "1 1 200px",
                   fontWeight: 700,

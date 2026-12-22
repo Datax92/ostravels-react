@@ -205,7 +205,7 @@ export default function Ticketing() {
         }}>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.35rem" }}>
-              <span style={{ background: "#25D366", color: "#ffffff", padding: "0.2rem 0.6rem", borderRadius: "20px", fontSize: "0.75rem", fontWeight: 700 }}>
+              <span style={{ background: "#0f7a3f", color: "#ffffff", padding: "0.2rem 0.6rem", borderRadius: "20px", fontSize: "0.75rem", fontWeight: 700 }}>
                 LIVE TICKETING DESK
               </span>
               <span style={{ fontSize: "0.85rem", opacity: 0.9 }}>⚡ Real-Time GDS Fares</span>
@@ -223,7 +223,7 @@ export default function Ticketing() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn"
-              style={{ background: "#25D366", color: "#ffffff", fontWeight: 700, border: "none", padding: "0.7rem 1.35rem", display: "inline-flex", alignItems: "center", gap: "0.5rem" }}
+              style={{ background: "#0f7a3f", color: "#ffffff", fontWeight: 700, border: "none", padding: "0.7rem 1.35rem", display: "inline-flex", alignItems: "center", gap: "0.5rem" }}
             >
               <i className="ri-whatsapp-fill" style={{ fontSize: "1.25rem" }}></i> Chat on WhatsApp
             </a>
@@ -453,7 +453,7 @@ export default function Ticketing() {
                 type="submit"
                 className="btn ticket__submit"
                 style={{
-                  background: "#25D366",
+                  background: "#0f7a3f",
                   color: "#ffffff",
                   flex: "1 1 240px",
                   fontWeight: 700,
@@ -549,7 +549,7 @@ export default function Ticketing() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn"
-                  style={{ background: "#25D366", color: "#ffffff", padding: "0.4rem 0.8rem", fontSize: "0.82rem" }}
+                  style={{ background: "#0f7a3f", color: "#ffffff", padding: "0.4rem 0.8rem", fontSize: "0.82rem" }}
                 >
                   <i className="ri-whatsapp-fill"></i> 0333-5542877
                 </a>
@@ -576,7 +576,7 @@ export default function Ticketing() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn"
-                  style={{ background: "#25D366", color: "#ffffff", padding: "0.4rem 0.8rem", fontSize: "0.82rem" }}
+                  style={{ background: "#0f7a3f", color: "#ffffff", padding: "0.4rem 0.8rem", fontSize: "0.82rem" }}
                 >
                   <i className="ri-whatsapp-fill"></i> 0332-5500377
                 </a>
@@ -706,7 +706,7 @@ export default function Ticketing() {
                 rel="noopener noreferrer"
                 title={`WhatsApp quote for ${r.from} to ${r.to}`}
                 style={{
-                  background: "#25D366",
+                  background: "#0f7a3f",
                   color: "#ffffff",
                   padding: "0.65rem 0.85rem",
                   display: "flex",

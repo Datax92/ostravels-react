@@ -2,18 +2,484 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/contact-2",
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.ostravels.com"
+        }
+      ],
+      "destination": "https://ostravels.com/:path",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/company-profile/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/ceo/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
       "destination": "/contact/",
       "permanent": true
     },
     {
-      "source": "/contact-2/(.*)",
+      "source": "/contact-2/",
       "destination": "/contact/",
       "permanent": true
     },
     {
-      "source": "/branches/peshawar",
-      "destination": "/branches/islamabad-blue-area/",
+      "source": "/privacy/",
+      "destination": "/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions/",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/ticketing/",
+      "destination": "/air-ticketing/",
+      "permanent": true
+    },
+    {
+      "source": "/flight-ticket-booking-services/",
+      "destination": "/air-ticketing/",
+      "permanent": true
+    },
+    {
+      "source": "/ticket-services/",
+      "destination": "/air-ticketing/",
+      "permanent": true
+    },
+    {
+      "source": "/airfares/",
+      "destination": "/air-ticketing/",
+      "permanent": true
+    },
+    {
+      "source": "/insurance/",
+      "destination": "/travel-insurance/",
+      "permanent": true
+    },
+    {
+      "source": "/e-visa/",
+      "destination": "/e-visa-countries-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/sticker-visa/",
+      "destination": "/visa/",
+      "permanent": true
+    },
+    {
+      "source": "/visa/hong-kong-visa/",
+      "destination": "/visa/hongkong-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/visa/saudi-arabia/",
+      "destination": "/visa/saudi-arabia-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/visa/turkey/",
+      "destination": "/visa/turkey-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/visa/tajikistan/",
+      "destination": "/visa/tajikistan-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/visa/umrah-package/",
+      "destination": "/umrah-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/visa_services/",
+      "destination": "/visa/",
+      "permanent": true
+    },
+    {
+      "source": "/visa-file-processing/",
+      "destination": "/schengen-visa-file-processing/",
+      "permanent": true
+    },
+    {
+      "source": "/category/umrah-package/",
+      "destination": "/umrah-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/category/schengen-visa-file-processing/",
+      "destination": "/schengen-visa-file-processing/",
+      "permanent": true
+    },
+    {
+      "source": "/category/visa-file-processing/",
+      "destination": "/schengen-visa-file-processing/",
+      "permanent": true
+    },
+    {
+      "source": "/category/visa/",
+      "destination": "/visa/",
+      "permanent": true
+    },
+    {
+      "source": "/category/uncategorized/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/pilgrimage/",
+      "destination": "/ziyarat-visa-from-pakistan/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/",
+      "destination": "/holiday-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/island-holidays/",
+      "destination": "/holiday-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/specials/",
+      "destination": "/holiday-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/top-destinations/",
+      "destination": "/holiday-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/",
+      "destination": "/holiday-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/cruising/",
+      "destination": "/holiday-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/far-east/",
+      "destination": "/asia-visa-from-pakistan/",
+      "permanent": true
+    },
+    {
+      "source": "/far-east-group/",
+      "destination": "/asia-visa-from-pakistan/",
+      "permanent": true
+    },
+    {
+      "source": "/region/",
+      "destination": "/visa-guides/",
+      "permanent": true
+    },
+    {
+      "source": "/europe/",
+      "destination": "/schengen-visa-file-processing/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/",
+      "destination": "/visa-guides/",
+      "permanent": true
+    },
+    {
+      "source": "/uk/",
+      "destination": "/uk-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/london-2/",
+      "destination": "/uk-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/manchester/",
+      "destination": "/uk-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/birmingham/",
+      "destination": "/uk-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/liverpool/",
+      "destination": "/uk-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/usa/",
+      "destination": "/usa-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/new-york/",
+      "destination": "/usa-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/uae/",
+      "destination": "/dubai-uae-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/dubai/",
+      "destination": "/dubai-uae-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/abu-dhabi/",
+      "destination": "/dubai-uae-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/kuala-lumpur/",
+      "destination": "/malaysia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/penang/",
+      "destination": "/malaysia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/bangkok/",
+      "destination": "/thailand-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/phuket/",
+      "destination": "/thailand-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/bali/",
+      "destination": "/indonesia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/istanbul/",
+      "destination": "/turkey-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/antalya/",
+      "destination": "/turkey-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/ankara/",
+      "destination": "/turkey-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/cappadocia/",
+      "destination": "/turkey-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/turkey/",
+      "destination": "/turkey-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tokyo/",
+      "destination": "/japan-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/singapore/",
+      "destination": "/singapore-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/vietnam/",
+      "destination": "/vietnam-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/china/",
+      "destination": "/china-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/france/",
+      "destination": "/france-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/germany/",
+      "destination": "/germany-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/berlin/",
+      "destination": "/germany-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/munich/",
+      "destination": "/germany-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/frankfurt/",
+      "destination": "/germany-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/hamburg/",
+      "destination": "/germany-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/stuttgart/",
+      "destination": "/germany-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/spain/",
+      "destination": "/spain-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/barcelona/",
+      "destination": "/spain-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/madrid/",
+      "destination": "/spain-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/malaga/",
+      "destination": "/spain-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/granada/",
+      "destination": "/spain-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/valencia/",
+      "destination": "/spain-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/portugal/",
+      "destination": "/portugal-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/lisbon/",
+      "destination": "/portugal-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/porto/",
+      "destination": "/portugal-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/australia/",
+      "destination": "/australia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/sydney/",
+      "destination": "/australia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/melbourne/",
+      "destination": "/australia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/brisbane/",
+      "destination": "/australia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/perth/",
+      "destination": "/australia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/new-zealand/",
+      "destination": "/new-zealand-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/auckland/",
+      "destination": "/new-zealand-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/christchurch/",
+      "destination": "/new-zealand-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/mauritius/",
+      "destination": "/visa-on-arrival-countries-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/europe.html",
+      "destination": "/schengen-visa-file-processing/",
+      "permanent": true
+    },
+    {
+      "source": "/asia.html",
+      "destination": "/asia-visa-from-pakistan/",
+      "permanent": true
+    },
+    {
+      "source": "/umrah-package/(.*)",
+      "destination": "/umrah-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/uncategorized/(.*)",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/author/(.*)",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/visa_services/:slug/",
+      "destination": "/visa/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/visa-file-processing/:slug/",
+      "destination": "/schengen-visa-file-processing/:slug/",
       "permanent": true
     },
     {
@@ -22,27 +488,12 @@
       "permanent": true
     },
     {
-      "source": "/about-us",
-      "destination": "/about/",
+      "source": "/contact-2/(.*)",
+      "destination": "/contact/",
       "permanent": true
     },
     {
-      "source": "/terms-and-conditions",
-      "destination": "/terms/",
-      "permanent": true
-    },
-    {
-      "source": "/ticketing",
-      "destination": "/air-ticketing/",
-      "permanent": true
-    },
-    {
-      "source": "/insurance",
-      "destination": "/travel-insurance/",
-      "permanent": true
-    },
-    {
-      "source": "/best-travel-agent-for-:slug",
+      "source": "/best-travel-agent-for-:slug/",
       "destination": "/best-travel-agency-for-:slug/",
       "permanent": true
     },
@@ -50,12 +501,565 @@
       "source": "/(sitemap_index|sitemap-index|wp-sitemap|page-sitemap|post-sitemap)\\.xml",
       "destination": "/sitemap.xml",
       "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:schengen).*)",
+      "destination": "/schengen-visa-file-processing/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:umrah).*)",
+      "destination": "/umrah-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:insurance).*)",
+      "destination": "/travel-insurance/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:ticket|flight|airline).*)",
+      "destination": "/air-ticketing/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:hotel).*)",
+      "destination": "/hotel-booking/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:appointment).*)",
+      "destination": "/embassy-appointment-booking/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:dubai|uae|emirates).*)",
+      "destination": "/dubai-uae-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:saudi|ksa).*)",
+      "destination": "/saudi-arabia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/((?:uk-.*|.*-uk-.*|.*-uk/?|.*united-kingdom.*|.*britain.*))",
+      "destination": "/uk-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/((?:usa.*|us-visa.*|.*(?:united-states|america|-usa|-us-visa|b1-b2|b1b2).*))",
+      "destination": "/usa-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:new-zealand).*)",
+      "destination": "/new-zealand-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:hong-kong|hongkong).*)",
+      "destination": "/hong-kong-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:south-korea|korea).*)",
+      "destination": "/south-korea-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:south-africa).*)",
+      "destination": "/south-africa-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:sri-lanka|srilanka).*)",
+      "destination": "/sri-lanka-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:czech).*)",
+      "destination": "/czech-republic-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:philippine).*)",
+      "destination": "/philippines-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:turkey|turkiye|istanbul).*)",
+      "destination": "/turkey-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:bali).*)",
+      "destination": "/indonesia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:malaysia).*)",
+      "destination": "/malaysia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:singapore).*)",
+      "destination": "/singapore-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:kazakhstan).*)",
+      "destination": "/kazakhstan-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:indonesia).*)",
+      "destination": "/indonesia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:thailand).*)",
+      "destination": "/thailand-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:azerbaijan).*)",
+      "destination": "/azerbaijan-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:nepal).*)",
+      "destination": "/nepal-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:egypt).*)",
+      "destination": "/egypt-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:vietnam).*)",
+      "destination": "/vietnam-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:tajikistan).*)",
+      "destination": "/tajikistan-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:kyrgyzstan).*)",
+      "destination": "/kyrgyzstan-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:uzbekistan).*)",
+      "destination": "/uzbekistan-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:china).*)",
+      "destination": "/china-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:cambodia).*)",
+      "destination": "/cambodia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:japan).*)",
+      "destination": "/japan-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:morocco).*)",
+      "destination": "/morocco-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:kenya).*)",
+      "destination": "/kenya-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:uganda).*)",
+      "destination": "/uganda-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:ethiopia).*)",
+      "destination": "/ethiopia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:tanzania).*)",
+      "destination": "/tanzania-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:zambia).*)",
+      "destination": "/zambia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:zimbabwe).*)",
+      "destination": "/zimbabwe-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:bahrain).*)",
+      "destination": "/bahrain-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:bangladesh).*)",
+      "destination": "/bangladesh-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:france).*)",
+      "destination": "/france-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:spain).*)",
+      "destination": "/spain-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:australia).*)",
+      "destination": "/australia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:canada).*)",
+      "destination": "/canada-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:belgium).*)",
+      "destination": "/belgium-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:netherlands).*)",
+      "destination": "/netherlands-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:poland).*)",
+      "destination": "/poland-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:germany).*)",
+      "destination": "/germany-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:italy).*)",
+      "destination": "/italy-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:hungary).*)",
+      "destination": "/hungary-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:greece).*)",
+      "destination": "/greece-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:switzerland).*)",
+      "destination": "/switzerland-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:portugal).*)",
+      "destination": "/portugal-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:denmark).*)",
+      "destination": "/denmark-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:sweden).*)",
+      "destination": "/sweden-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:norway).*)",
+      "destination": "/norway-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:austria).*)",
+      "destination": "/austria-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:finland).*)",
+      "destination": "/finland-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:iceland).*)",
+      "destination": "/iceland-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:estonia).*)",
+      "destination": "/estonia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:latvia).*)",
+      "destination": "/latvia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:lithuania).*)",
+      "destination": "/lithuania-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:slovakia).*)",
+      "destination": "/slovakia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:slovenia).*)",
+      "destination": "/slovenia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:luxembourg).*)",
+      "destination": "/luxembourg-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:malta).*)",
+      "destination": "/malta-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:croatia).*)",
+      "destination": "/croatia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:bulgaria).*)",
+      "destination": "/bulgaria-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:romania).*)",
+      "destination": "/romania-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:liechtenstein).*)",
+      "destination": "/liechtenstein-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:ireland).*)",
+      "destination": "/ireland-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:cyprus).*)",
+      "destination": "/cyprus-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:qatar).*)",
+      "destination": "/qatar-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:oman).*)",
+      "destination": "/oman-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:iran).*)",
+      "destination": "/iran-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:iraq).*)",
+      "destination": "/iraq-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:jordan).*)",
+      "destination": "/jordan-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:maldives).*)",
+      "destination": "/maldives-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:bhutan).*)",
+      "destination": "/bhutan-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:georgia).*)",
+      "destination": "/georgia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:serbia).*)",
+      "destination": "/serbia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:albania).*)",
+      "destination": "/albania-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:russia).*)",
+      "destination": "/russia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:rwanda).*)",
+      "destination": "/rwanda-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:seychelles).*)",
+      "destination": "/seychelles-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:tunisia).*)",
+      "destination": "/tunisia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:mexico).*)",
+      "destination": "/mexico-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:brazil).*)",
+      "destination": "/brazil-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:kyrgyz).*)",
+      "destination": "/kyrgyzstan-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:belguim).*)",
+      "destination": "/belgium-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:canadian).*)",
+      "destination": "/canada-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:turkish).*)",
+      "destination": "/turkey-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:greek).*)",
+      "destination": "/greece-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:italian).*)",
+      "destination": "/italy-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:spanish).*)",
+      "destination": "/spain-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:sri-lanks).*)",
+      "destination": "/sri-lanka-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:swiss).*)",
+      "destination": "/switzerland-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:uzbek).*)",
+      "destination": "/uzbekistan-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:u-s-).*)",
+      "destination": "/usa-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:nepa).*)",
+      "destination": "/nepal-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:subclass-600).*)",
+      "destination": "/australia-visa-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:business-visa).*)",
+      "destination": "/business-visit-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*(?:e-visa|evisa).*)",
+      "destination": "/e-visa-countries-for-pakistani/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*)",
+      "destination": "/visa-guides/",
+      "permanent": true
     }
   ],
-  "rewrites": [
+  "headers": [
     {
-      "source": "/((?!api/)(?!.*\\.[a-zA-Z0-9]+$).*)",
-      "destination": "/index.html"
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
     }
   ]
 }

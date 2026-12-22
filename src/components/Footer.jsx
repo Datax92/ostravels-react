@@ -27,7 +27,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contact O.S Travel & Tours on WhatsApp"
-                style={{ background: "#25D366", color: "#ffffff", borderRadius: "50%", width: "36px", height: "36px", display: "inline-flex", alignItems: "center", justifyContent: "center" }}
+                style={{ background: "#0f7a3f", color: "#ffffff", borderRadius: "50%", width: "36px", height: "36px", display: "inline-flex", alignItems: "center", justifyContent: "center" }}
               >
                 <i className="ri-whatsapp-fill" aria-hidden="true"></i>
               </a>
@@ -36,7 +36,7 @@ export default function Footer() {
         </div>
 
         <div className="footer__col">
-          <h4>Quick Links</h4>
+          <h2>Quick Links</h2>
           <ul className="footer__links">
             <li><Link to="/">Home</Link></li>
             <li><Link to="/about/">About Us</Link></li>
@@ -46,8 +46,9 @@ export default function Footer() {
             <li><Link to="/reviews/">Client Reviews</Link></li>
             <li><Link to="/blog/">Travel Blog</Link></li>
             <li><Link to="/visa-guides/">Visa Price List 2026</Link></li>
+            <li><Link to="/tools/">Free Travel Tools</Link></li>
           </ul>
-          <h4 className="footer__partners-title">Our Partner Websites</h4>
+          <h2 className="footer__partners-title">Our Network of Websites</h2>
           <ul className="footer__links">
             {site.partners.map((p) => (
               <li key={p.url}>
@@ -60,7 +61,7 @@ export default function Footer() {
         </div>
 
         <div className="footer__col">
-          <h4>Our Services</h4>
+          <h2>Our Services</h2>
           <ul className="footer__links">
             <li><Link to="/visa/">Visa Services</Link></li>
             <li><Link to="/schengen-visa-file-processing/">Visa File Processing</Link></li>
@@ -73,11 +74,16 @@ export default function Footer() {
             <li><Link to="/visa/japan-visa/">Japan Visa</Link></li>
             <li><Link to="/visa/bahrain-visa/">Bahrain Visa</Link></li>
             <li><Link to="/visa/kenya-visa/">Kenya eTA</Link></li>
+            <li><Link to="/visa/dubai-uae-visa/">Dubai (UAE) Visa</Link></li>
+            <li><Link to="/umrah-packages/">Umrah Packages</Link></li>
+            <li><Link to="/hotel-booking/">Hotel Booking</Link></li>
+            <li><Link to="/embassy-appointment-booking/">Embassy Appointments</Link></li>
+            <li><Link to="/e-visa-countries-for-pakistani/">E-Visa Countries</Link></li>
           </ul>
         </div>
 
         <div className="footer__col">
-          <h4>Head Office (Islamabad)</h4>
+          <h2>Head Office (Islamabad)</h2>
           <ul className="footer__links">
             <li>
               <a href={`tel:${site.phones[0]}`}>
@@ -103,7 +109,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn"
-                style={{ background: "#25D366", color: "#ffffff", padding: "0.5rem 1rem", fontSize: "0.85rem", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
+                style={{ background: "#0f7a3f", color: "#ffffff", padding: "0.5rem 1rem", fontSize: "0.85rem", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
               >
                 <i className="ri-whatsapp-fill"></i> WhatsApp Visa Desk
               </a>
@@ -115,7 +121,7 @@ export default function Footer() {
       {/* Explore by Category Link Grid */}
       <div className="footer__seo">
         <div className="section__container">
-          <h5 className="footer__seo-title">Explore Travel Services by Category</h5>
+          <h2 className="footer__seo-title">Explore Travel Services by Category</h2>
           <div className="footer__category-grid" style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem 1.5rem", justifyContent: "center", fontSize: "0.85rem", opacity: 0.9 }}>
             <Link to="/visa/">Visit &amp; Tourist Visas</Link>
             <span>•</span>

@@ -140,6 +140,20 @@ export const osPrices = {
   "denmark-visa": SCHENGEN_FILE,
   "sweden-visa": SCHENGEN_FILE,
   "norway-visa": SCHENGEN_FILE,
+  "austria-visa": SCHENGEN_FILE,
+  finland: SCHENGEN_FILE,
+  "iceland-visa": SCHENGEN_FILE,
+  "estonia-visa": SCHENGEN_FILE,
+  "latvia-visa": SCHENGEN_FILE,
+  "lithuania-visa": SCHENGEN_FILE,
+  "slovakia-visa": SCHENGEN_FILE,
+  "slovenia-visa": SCHENGEN_FILE,
+  "luxembourg-visa": SCHENGEN_FILE,
+  "malta-visa": SCHENGEN_FILE,
+  "croatia-visa": SCHENGEN_FILE,
+  "bulgaria-visa": SCHENGEN_FILE,
+  "romania-visa": SCHENGEN_FILE,
+  "liechtenstein-visa": SCHENGEN_FILE,
 };
 
 export function formatPrice(price, currency = "PKR") {

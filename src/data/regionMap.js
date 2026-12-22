@@ -1,4 +1,6 @@
-export const regionMap = {
+import { moreRegions } from "./moreCountries.raw.js";
+
+const baseRegions = {
   "france-visa": "Schengen",
   "spain-visa": "Schengen",
   "united-kingdom-uk-visa": "Non-Schengen",
@@ -24,3 +26,5 @@ export const regionMap = {
   "philippine-visa": "Non-Schengen",
   "new-zealand-visa": "Non-Schengen",
 };
+
+export const regionMap = { ...baseRegions, ...moreRegions };

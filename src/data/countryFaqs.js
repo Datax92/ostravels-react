@@ -5,7 +5,8 @@
 // the "{country} visa for Pakistani" guides and in the prerendered HTML,
 // with FAQPage schema, so every country page answers its real search queries.
 //
-// Policy: O.S Travel & Tours does NOT handle work visas / work permits.
+// Policy: O.S Travel & Tours does NOT handle work or study visas, so these
+// FAQs never target work/study searches.
 // ============================================================================
 
 import { formatPrice, PRICES_UPDATED } from "./pricing.js";
@@ -14,8 +15,6 @@ import { countryDetails } from "./fileProcessingDetails.js";
 const YEAR = PRICES_UPDATED.split(" ")[1];
 const SHORT = { "United Kingdom (UK)": "UK", "United States (USA)": "USA" };
 
-export const WORK_VISA_ANSWER =
-  "O.S Travel & Tours does not handle work visas, work permits or employment visas for any country. We only process visit, tourist, family-visit and business-visit visas, plus air tickets, hotel bookings and travel insurance.";
 
 const fact = (facts, re) => {
   const f = facts.find((x) => re.test(x.label) && x.value);
@@ -30,7 +29,8 @@ function kindOf(country, isFile) {
   return "embassy";
 }
 
-export function countryFaqs(country, { isFile = false } = {}) {
+// `route` (from countryRoutes.routeOf) refines the visa-free / on-arrival answers.
+export function countryFaqs(country, { isFile = false, route = null } = {}) {
   const n = SHORT[country.name] || country.name;
   const kind = kindOf(country, isFile);
   const facts = country.facts || [];
@@ -46,6 +46,9 @@ export function countryFaqs(country, { isFile = false } = {}) {
   const where = detailFact(/where to apply/i) || detailFact(/^interview/i) || detailFact(/^application$/i) || fact(facts, /submission|^application$/i);
   const govFee = detailFact(/fee/i);
   const isFileService = kind === "schengen" || kind === "file";
+  const isSchengen = kind === "schengen" || route === "schengen";
+  const online = route === "evisa" || (route == null && kind === "evisa");
+  const noAdvance = route === "voa" || route === "visafree";
 
   const priceAnswer = price
     ? `The O.S Travel & Tours ${isFileService ? "file processing charge" : "price"} for a ${n} visa is ${price} (${PRICES_UPDATED}).` +
@@ -54,11 +57,45 @@ export function countryFaqs(country, { isFile = false } = {}) {
       (govFee ? ` Government fee: ${govFee}.` : "")
     : `Contact our visa desk on WhatsApp for the current ${n} visa fee.`;
 
+  const freeAnswer =
+    route === "visafree"
+      ? `Pakistani passport holders do not need to apply for a ${n} visa in advance — a visitor's permit is given on arrival if you show a valid passport, return ticket, hotel booking and enough funds. Check any pre-registration rules before you fly.`
+      : route === "voa"
+        ? `There is no visa to apply for online in advance — ${n} issues a visa on arrival to Pakistani travellers who meet the entry conditions (return ticket, hotel booking, funds). Any arrival fee is paid at the airport.`
+        : isSchengen
+          ? `No. There is no free ${n} visa for Pakistanis. Applicants pay the Schengen visa fee (children under 6 are exempt) plus the visa centre's service charge. Online offers of a "free ${n} visa" or a visa with a job are not genuine — ${n} visit visas are applied through the embassy or its official visa centre.`
+          : `No — Pakistani citizens need a paid ${n} visa${online ? ", applied online through the official e-visa portal" : " issued by the embassy"}. Be careful with "free visa" or "visa with job" adverts: genuine ${n} visit visas are applied through official channels or an agent like O.S Travel & Tours.`;
+
   const faqs = [
     {
       question: `${n} visa fees for Pakistani — what is the price in ${YEAR}?`,
       answer: priceAnswer,
     },
+    !noAdvance && {
+      question: `${n} visit visa price in Pakistan for 1 month`,
+      answer: `${stay ? `A ${n} visit visa allows: ${stay}. ` : ""}${price ? `Our price for the ${n} visit visa is ${price} (${PRICES_UPDATED}) — a one-month holiday uses the standard visit visa.` : `Ask us on WhatsApp for the current ${n} visit visa price.`} The embassy decides the exact length of stay printed on the visa.`,
+    },
+    ...(online
+      ? [
+          {
+            question: `${n} e visa price in Pakistan`,
+            answer: `${price ? `The ${n} e-visa through O.S Travel & Tours costs ${price} (${PRICES_UPDATED}).` : `Ask us for the current ${n} e-visa price.`}${p?.note ? ` ${p.note}` : ""} The e-visa is issued electronically — no passport submission at the embassy.`,
+          },
+          {
+            question: `${n} e visa for Pakistani — who can apply?`,
+            answer: `Any Pakistani passport holder travelling for tourism, a family visit or a short business trip can apply for the ${n} e-visa, as long as the passport is valid for at least 6 months and you can show funds, a return ticket and accommodation.${processing ? ` Processing: ${processing}.` : ""}`,
+          },
+          {
+            question: `${n} e visa apply online for Pakistani`,
+            answer: `Send scanned copies of your passport, photo, CNIC, bank statement and bookings to O.S Travel & Tours on WhatsApp or email. We check them, fill the official ${n} e-visa application and send you the approved e-visa to print. You don't need to visit our office.`,
+          },
+        ]
+      : [
+          {
+            question: `Can I apply for a ${n} visa online from Pakistan?`,
+            answer: `${where ? `${where}. ` : ""}You can start online with us: share your documents on WhatsApp, we prepare the ${n} file${isFileService ? " and book your appointment" : ""}, and guide you through submission.`,
+          },
+        ]),
     {
       question: `${n} visa for Pakistani open or not?`,
       answer: `Yes — ${n} is currently accepting ${isFileService ? "visit / tourist" : "visit"} visa applications from Pakistani passport holders${visaType ? ` (${visaType})` : ""}. Visa policies can change at short notice, so confirm with us on WhatsApp before buying non-refundable tickets.`,
@@ -76,12 +113,19 @@ export function countryFaqs(country, { isFile = false } = {}) {
         .slice(0, 6)
         .join("; ")}. Exact documents depend on whether you are employed, self-employed, a student or visiting family.`,
     },
+    !noAdvance && {
+      question: online ? `${n} visa agent in Islamabad` : `${n} visa appointment Pakistan`,
+      answer: online
+        ? `O.S Travel & Tours in Blue Area, Islamabad processes ${n} visas for clients across Pakistan — DTS-licensed with 10+ years of experience. WhatsApp 0333-5542877 to start.`
+        : `${where ? where + ". " : ""}O.S Travel & Tours (Blue Area, Islamabad) books your ${n} appointment, prepares the file and briefs you before submission. Applicants from Lahore, Karachi, Peshawar and other cities can also apply through us.`,
+    },
+    !noAdvance && {
+      question: `${n} visit visa ratio from Pakistan ${YEAR}`,
+      answer: `${isSchengen ? "The EU publishes Schengen refusal statistics once a year, but there is no official live ratio. " : `The ${n} authorities do not publish a regular approval ratio for Pakistani applicants. `}What decides a visa is your own file: steady income, a bank statement that matches it, strong ties to Pakistan (job, business, family), previous travel and a clear trip plan. We review your profile before you apply and tell you honestly where it is weak.`,
+    },
     {
-      question: kind === "evisa" ? `${n} e-visa price in Pakistan and how to apply online` : `Can I apply for a ${n} visa online from Pakistan?`,
-      answer:
-        kind === "evisa"
-          ? `The ${n} visa is applied online — send scanned documents to O.S Travel & Tours on WhatsApp or email and we file it on the official portal. ${price ? `Price: ${price}.` : ""}`
-          : `${where ? `${where}. ` : ""}You can start online with us: share your documents on WhatsApp, we prepare the ${n} file${isFileService ? " and book your appointment" : ""}, and guide you through submission.`,
+      question: isSchengen ? `${n} free visa for Pakistani apply online` : `Is ${n} visa free for Pakistani passport holders?`,
+      answer: freeAnswer,
     },
     {
       question: `${n} visit visa ${stay ? "duration — how long can Pakistanis stay?" : "validity for Pakistani citizens"}`,
@@ -91,23 +135,9 @@ export function countryFaqs(country, { isFile = false } = {}) {
     },
     {
       question: `${n} business visa requirements for Pakistani citizens`,
-      answer: `For a ${n} business visit we usually need an invitation letter from the ${n} company, your company letterhead / cover letter, NTN or business registration, 6-month bank statement and confirmed reservations. We process business-visit visas — not work visas.`,
+      answer: `For a ${n} business visit we usually need an invitation letter from the ${n} company, your company letterhead / cover letter, NTN or business registration, 6-month bank statement and confirmed reservations.`,
     },
-    {
-      question: isFileService || kind === "embassy" ? `${n} visa appointment in Islamabad` : `${n} visa agent in Islamabad`,
-      answer: isFileService || kind === "embassy"
-        ? `${where ? where + ". " : ""}O.S Travel & Tours (Blue Area, Islamabad) books your ${n} appointment, prepares the file and briefs you before submission. Applicants from Lahore, Karachi, Peshawar and other cities can also apply through us.`
-        : `O.S Travel & Tours in Blue Area, Islamabad processes ${n} visas for clients across Pakistan — DTS-licensed with ${"10+"} years of experience. WhatsApp ${"0333-5542877"} to start.`,
-    },
-    {
-      question: `${n} work visa for Pakistani — open or not?`,
-      answer: WORK_VISA_ANSWER,
-    },
-    {
-      question: `${n} work visa fee for Pakistani`,
-      answer: `We don't handle ${n} work visas or work permits, so we can't advise on work-visa fees. For employment visas, contact the ${n} embassy or a licensed Overseas Employment Promoter registered with the Bureau of Emigration. For visit visas, our price is ${price || "available on request"}.`,
-    },
-  ];
+  ].filter(Boolean);
 
   // Country-specific extras for high-volume searches.
   if (country.slug === "united-states-usa-visa") {
@@ -119,8 +149,6 @@ export function countryFaqs(country, { isFile = false } = {}) {
   }
   if (country.slug === "malaysia-visa") {
     faqs.splice(1, 0,
-      { question: "Malaysia e visa price in Pakistan", answer: `The Malaysia visa through O.S Travel & Tours costs ${price} (${PRICES_UPDATED}). We are an approved Malaysia e-visa facilitator and drop-box agent in Islamabad.` },
-      { question: "Malaysia visit visa price in Pakistan for 1 month", answer: `A standard Malaysia tourist visa allows a stay of up to 30 days (1 month). Our price is ${price}, including application handling.` },
       { question: "Malaysia visit visa for 6 months — is it possible?", answer: "Malaysia tourist visas are usually valid for 3–6 months for entry, with a stay of up to 30 days per visit. Longer stays need a different visa category." },
     );
   }

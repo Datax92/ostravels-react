@@ -20,7 +20,7 @@ export default function TravelCard({ slug, name, location, overview, price, pric
         <div className="travel__card-mid">
           <h3>{name}</h3>
           <p className="travel__card-location">{location}</p>
-          <h5>OVERVIEW</h5>
+          <p className="travel__card-label">OVERVIEW</p>
           <p className="travel__card-overview">{overview}</p>
         </div>
         <div className="travel__card-bottom">

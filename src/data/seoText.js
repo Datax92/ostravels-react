@@ -1,6 +1,8 @@
 // Shared title / description rules — used by the <SEO> component at runtime
 // AND by scripts/prerender.js, so Google sees the same title either way.
 
+import { dropboxNotices } from "./dropboxNotices.js";
+
 export const SITE_NAME = "O.S Travel & Tours";
 const SHORT_BRAND = "O.S Travels";
 const TITLE_MAX = 62;
@@ -26,6 +28,10 @@ export function clampDescription(desc) {
   return d.length <= DESC_MAX + 2 ? d : cutAtWord(d, DESC_MAX - 1) + "…";
 }
 
-// Page titles shared by runtime pages and the prerenderer.
-export const visaPageTitle = (c) => `Best ${c.name} Visa Services in Islamabad`;
+// Page titles / headings shared by runtime pages and the prerenderer.
+// "Authorized" is used only where we hold an embassy drop-box authorization
+// (src/data/dropboxNotices.js) — never claim it for any other country.
+export const isAuthorizedVisa = (slug) => Boolean(dropboxNotices[slug]);
+export const visaPageTitle = (c) => `${isAuthorizedVisa(c.slug) ? "Authorized" : "Best"} ${c.name} Visa Services in Islamabad`;
+export const visaFeeHeading = (name, updated) => `${name} Visit Visa Fee from Pakistan (${updated})`;
 export const filePageTitle = (c) => `${c.name} Visa File Processing in Islamabad`;

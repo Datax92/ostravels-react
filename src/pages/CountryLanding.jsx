@@ -6,6 +6,7 @@ import { baseKeywords } from "../data/seoKeywords";
 import SEO from "../components/SEO";
 import FAQAccordion from "../components/FAQAccordion";
 import ServiceSchema from "../components/ServiceSchema";
+import ContentSections from "../components/ContentSections";
 import NotFound from "./NotFound";
 
 // Renders both keyword landing pages:
@@ -93,49 +94,7 @@ export default function CountryLanding({ type, countryKey }) {
             <article className="detail__main landing__body">
               {c.intro.map((p, i) => <p key={i} className={i === 0 ? "landing__lead" : undefined}>{p}</p>)}
 
-              {c.sections.map((s) => (
-                <section key={s.h2}>
-                  <h2>{s.h2}</h2>
-                  {(s.paragraphs || []).map((p, i) => <p key={i}>{p}</p>)}
-                  {s.table && s.table.length > 0 && (
-                    <div className="landing__table-wrap">
-                      <table className="landing__table">
-                        <tbody>
-                          {s.table.map((r) => (
-                            <tr key={r.label}><th scope="row">{r.label}</th><td>{r.value}</td></tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-                  {s.list && (
-                    <ul className="req__list">
-                      {s.list.map((item) => (
-                        <li key={item}><i className="ri-checkbox-circle-fill"></i> {item}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {s.ordered && (
-                    <ol className="landing__steps">
-                      {s.ordered.map((item) => <li key={item}>{item}</li>)}
-                    </ol>
-                  )}
-                  {s.compare && (
-                    <div className="landing__table-wrap">
-                      <table className="landing__table landing__table--compare">
-                        <thead>
-                          <tr>{s.compare.head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr>
-                        </thead>
-                        <tbody>
-                          {s.compare.rows.map((r) => (
-                            <tr key={r[0]}>{r.map((x, i) => (i === 0 ? <th key={i} scope="row">{x}</th> : <td key={i}>{x}</td>))}</tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-                </section>
-              ))}
+              <ContentSections sections={c.sections} />
 
               {type === "agency" && (
                 <section>
@@ -168,7 +127,7 @@ export default function CountryLanding({ type, countryKey }) {
             </article>
 
             <aside className="detail__side">
-              <h4>{n} Visa</h4>
+              <h2 className="side__title">{n} Visa</h2>
               {entry.data.facts.filter((f) => f.highlight).map((f) => (
                 <div className="stat stat--price" key={f.label}>
                   <span>{f.label}</span>

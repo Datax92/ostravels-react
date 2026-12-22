@@ -95,11 +95,11 @@ export default function FileProcessingCountry() {
       <div className="country__content">
         <section className="section__container">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem", flexWrap: "wrap", gap: "0.5rem" }}>
-            <span style={{ fontSize: "0.85rem", color: "#64748b", background: "#f1f5f9", padding: "0.35rem 0.85rem", borderRadius: "50px" }}>
+            <span style={{ fontSize: "0.85rem", color: "#475569", background: "#f1f5f9", padding: "0.35rem 0.85rem", borderRadius: "50px" }}>
               <i className="ri-calendar-check-line" style={{ marginRight: "0.35rem", color: "#F5A623" }}></i>
               Last Updated: {PRICES_UPDATED} (Prices &amp; Checklist Verified)
             </span>
-            <Link to="/contact/" style={{ fontSize: "0.85rem", color: "#2887ff", fontWeight: 600 }}>
+            <Link to="/contact/" style={{ fontSize: "0.85rem", color: "#1769d6", fontWeight: 600 }}>
               Need urgent file preparation? Book appointment →
             </Link>
           </div>
@@ -140,7 +140,7 @@ export default function FileProcessingCountry() {
 
               {/* Related guides */}
               <div style={{ marginTop: "2rem", padding: "1.25rem", background: "#fdf8ee", borderRadius: "12px", border: "1px solid #fde68a" }}>
-                <h4 style={{ color: "#92400e", marginBottom: "0.5rem" }}>Related Travel &amp; Visa Guides</h4>
+                <h3 style={{ color: "#92400e", marginBottom: "0.5rem", fontSize: "1.05rem" }}>Related Travel &amp; Visa Guides</h3>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
                   {dir && (
                     <>
@@ -173,7 +173,7 @@ export default function FileProcessingCountry() {
             </div>
 
             <aside className="detail__side">
-              <h4>File Processing</h4>
+              <h2 className="side__title">File Processing</h2>
               <div className="stat"><span>Region</span><span>{country.region}</span></div>
               {country.facts.map((f, i) => (
                 <div className={`stat${f.highlight ? " stat--price" : ""}`} key={i}>
@@ -188,7 +188,7 @@ export default function FileProcessingCountry() {
                   rel="noopener noreferrer"
                   className="btn"
                   style={{
-                    background: "#25D366",
+                    background: "#0f7a3f",
                     color: "#ffffff",
                     textAlign: "center",
                     display: "flex",

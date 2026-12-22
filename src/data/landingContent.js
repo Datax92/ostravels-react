@@ -12,7 +12,10 @@ import { site } from "./site.js";
 import { formatPrice, PRICES_UPDATED } from "./pricing.js";
 import { dropboxNotices } from "./dropboxNotices.js";
 import { guidePath, agencyPath } from "./countryDirectory.js";
-import { WORK_VISA_ANSWER } from "./countryFaqs.js";
+import { countryDetails } from "./fileProcessingDetails.js";
+
+// Arrival rules for countries that don't need a visa in advance.
+const NO_ADVANCE = { voa: "visa on arrival", visafree: "no visa (visitor's permit on arrival)" };
 
 const CONTACT_LABELS = /phone|tel|fax|email|e-mail|address|website|working hours|work time|office hours|inquiry|release hours|emergency/i;
 
@@ -23,6 +26,7 @@ function findFact(facts, re) {
 
 function visaKind(entry) {
   const facts = entry.data.facts;
+  if (["evisa", "voa", "visafree", "sponsor"].includes(entry.data.route)) return "evisa";
   const type = (findFact(facts, /visa type|category/i) || "").toLowerCase();
   if (entry.category === "schengen") return "schengen";
   if (entry.category === "file") return "file";
@@ -34,7 +38,8 @@ export function glanceRows(entry) {
   const facts = entry.data.facts;
   const rows = [];
   const add = (label, value) => value && rows.push({ label, value });
-  add("Visa required for Pakistanis", "Yes — apply before travel");
+  const r = entry.data.route;
+  add("Visa required for Pakistanis", NO_ADVANCE[r] ? `No advance visa — ${NO_ADVANCE[r]}` : "Yes — apply before travel");
   add("Visa type", findFact(facts, /visa type|visa category|^category/i));
   add("Validity", findFact(facts, /validity/i));
   add("Stay allowed", findFact(facts, /duration of stay/i));
@@ -94,8 +99,9 @@ export function guideContent(entry) {
   const price = d.priceEntry;
   const priceText = price ? `${price.options ? "from " : ""}${formatPrice(price.price, price.currency)}` : "on request";
 
+  const arrival = NO_ADVANCE[d.route];
   const intro = [
-    `Yes — Pakistani passport holders need a visa to visit ${n}. This ${PRICES_UPDATED} guide explains the ${n} visa requirements for Pakistani citizens: which visa to apply for, the documents you need, processing time, current price and how to apply from Islamabad, Lahore, Karachi or anywhere in Pakistan.`,
+    `${arrival ? `Pakistani passport holders do not need to apply in advance for ${n} — entry is by ${arrival}, subject to the documents checked at the airport.` : `Yes — Pakistani passport holders need a visa to visit ${n}.`} This ${PRICES_UPDATED} guide explains the ${n} visa requirements for Pakistani citizens: which visa to apply for, the documents you need, processing time, current price and how to apply from Islamabad, Lahore, Karachi or anywhere in Pakistan.`,
     d.description[0],
   ];
 
@@ -105,19 +111,28 @@ export function guideContent(entry) {
       table: glanceRows(entry),
     },
     {
-      h2: `${n} Visa Price for Pakistanis (${PRICES_UPDATED})`,
+      h2: `${n} Visa Cost for Pakistanis (${PRICES_UPDATED})`,
       paragraphs: [
         `The O.S Travel & Tours price for a ${n} visa is ${priceText}.${price && price.note ? " " + price.note : ""} Prices change when embassies revise their fees, so confirm the final amount on WhatsApp before you pay.`,
       ],
       table: priceRows(entry),
     },
     {
-      h2: `Documents Required for ${n} Visa from Pakistan`,
+      h2: `${n} Visit Visa Requirements from Pakistan — Documents Checklist`,
       list: d.requirements.filter((r) => !CONTACT_LABELS.test(r)).slice(0, 14),
     },
     {
       h2: `How to Apply for a ${n} Visa from Pakistan`,
       ordered: steps(entry, kind),
+    },
+    countryDetails[d.slug] && {
+      h2: `${n} Travel Basics for Pakistani Visitors`,
+      table: [
+        { label: "Capital", value: countryDetails[d.slug].capital },
+        { label: "Currency", value: countryDetails[d.slug].currency },
+        { label: "Popular cities", value: countryDetails[d.slug].cities },
+      ],
+      paragraphs: countryDetails[d.slug].tip ? [`Visa tip: ${countryDetails[d.slug].tip}`] : [],
     },
     {
       h2: `${n} Visa Processing Time`,
@@ -127,12 +142,14 @@ export function guideContent(entry) {
           : `Processing time for a ${n} visa depends on the embassy workload and your profile. Apply at least 3–4 weeks before your travel date.`,
       ],
     },
-  ];
+ ].filter(Boolean);
 
   const faqs = [
     {
       question: `Do Pakistanis need a visa for ${n}?`,
-      answer: `Yes. Pakistani passport holders must get a ${n} visa${kind === "evisa" ? " or electronic travel authorisation online" : ""} before travelling. O.S Travel & Tours can apply on your behalf.`,
+      answer: arrival
+        ? `Not in advance. Pakistani passport holders receive a ${arrival} in ${n} when they show a return ticket, confirmed accommodation and enough funds. O.S Travel & Tours books the flights and hotels that immigration checks.`
+        : `Yes. Pakistani passport holders must get a ${n} visa${kind === "evisa" ? " or electronic travel authorisation online" : ""} before travelling. O.S Travel & Tours can apply on your behalf.`,
     },
     {
       question: `How much does a ${n} visa cost for Pakistani citizens?`,
@@ -147,19 +164,15 @@ export function guideContent(entry) {
       answer: `There is no single official figure for most countries; the embassy wants to see a stable 6-month statement that comfortably covers your trip. We review your statement before submission and advise if it needs strengthening.`,
     },
     {
-      question: `${n} work visa for Pakistani — do you process it?`,
-      answer: WORK_VISA_ANSWER,
-    },
-    {
       question: `Can I apply for a ${n} visa from outside Islamabad?`,
       answer: `Yes. Clients from Rawalpindi, Lahore, Karachi, Peshawar, Faisalabad, Multan and across Pakistan apply through us by WhatsApp, email and courier.`,
     },
   ];
 
   return {
-    title: `${n} Visa for Pakistani Citizens ${PRICES_UPDATED.split(" ")[1]} — Requirements & Price`,
+    title: `${n} Visa Requirements for Pakistani Citizens ${PRICES_UPDATED.split(" ")[1]}`,
     metaDescription: `${n} visa for Pakistani citizens: requirements, documents, processing time & price (${priceText}). Apply from Islamabad with O.S Travel & Tours.`,
-    h1: `${n} Visa for Pakistani Citizens`,
+    h1: `${n} Visa Requirements for Pakistani Citizens`,
     intro,
     sections,
     faqs,
@@ -177,14 +190,16 @@ export function agencyContent(entry) {
   const priceText = price ? `${price.options ? "from " : ""}${formatPrice(price.price, price.currency)}` : "on request";
   const notice = dropboxNotices[d.slug];
 
+  const processing = findFact(d.facts, /processing time/i);
+  const where = findFact(d.facts, /submission|^application$|application centre/i);
+  const details = countryDetails[d.slug];
+  const docs = d.requirements.filter((r) => !CONTACT_LABELS.test(r) && r.length < 140);
+
   const reasons = [
     notice ? notice.heading + " — " + notice.text.split(".")[0] + "." : null,
-    `Licensed by the Government of Pakistan Department of Tourist Services (DTS) — verify our licence on dts.gov.pk.`,
-    `${site.stats[0].value} years of visa experience and ${site.stats[1].value} happy clients from Islamabad, Rawalpindi and across Pakistan.`,
-    `Physical office in Blue Area, Islamabad — walk in for a face-to-face ${n} visa consultation.`,
-    `Transparent ${n} visa price (${priceText}) with no hidden charges.`,
-    `Pre-submission document audit to reduce common refusal reasons.`,
-    `Fast WhatsApp support on ${site.phones[2]} — get answers in minutes during office hours.`,
+    `Licensed by the Department of Tourist Services (DTS), Government of Pakistan, with ${site.stats[0].value} years of ${n} visa experience.`,
+    `Physical office in Blue Area, Islamabad — walk in for a face-to-face ${n} file review.`,
+    `Transparent ${n} visa price (${priceText}) agreed before you pay.`,
   ].filter(Boolean);
 
   const included = {
@@ -218,9 +233,32 @@ export function agencyContent(entry) {
   }[kind];
 
   const sections = [
+    notice && {
+      h2: `Authorized ${n} Visa Drop Box Agent in Islamabad`,
+      paragraphs: [
+        `${n} visa applications from Pakistan can be lodged through an embassy-approved drop box agent instead of an unknown middleman. O.S Travel & Tours holds that authorization for ${n}: our Blue Area office receives, checks and submits ${n} visa files and returns your passport once the embassy has decided.`,
+        `Using an authorized agent does not change the embassy's decision or its fee — it means your documents go through an officially recognised channel, with a file check before submission and status updates on WhatsApp.`,
+      ],
+    },
     {
       h2: `Why O.S Travel & Tours Is the Best Travel Agency for ${n} Visa`,
       list: reasons,
+    },
+    {
+      h2: `${n} Visa Facts Our Desk Works With`,
+      table: glanceRows(entry).filter((r) => !/^O\.S price/.test(r.label)),
+    },
+    where && {
+      h2: `Where ${n} Visa Applications Are Lodged`,
+      paragraphs: [`${where}. We prepare the file before your submission date and tell you exactly what to bring.`],
+    },
+    docs.length > 0 && {
+      h2: `Documents We Check Before Submitting Your ${n} File`,
+      list: docs.slice(0, 9),
+    },
+    details?.tip && {
+      h2: `${n} Visa — Our Expert Tip`,
+      paragraphs: [details.tip],
     },
     {
       h2: `What's Included in Our ${n} Visa Service`,
@@ -232,34 +270,27 @@ export function agencyContent(entry) {
       paragraphs: price && price.note ? [price.note] : [],
     },
     {
-      h2: `Applying Yourself vs. Through O.S Travel & Tours`,
-      compare: {
-        head: ["", "Applying yourself", "With O.S Travel & Tours"],
-        rows: [
-          ["Document checklist", "Search & guess", "Tailored to your profile"],
-          ["File review", "None", "Full pre-submission audit"],
-          ["Cover letter & itinerary", "Write yourself", "Prepared by our visa desk"],
-          ["Flight & hotel reservations", "Book separately", "Included"],
-          ["Support", "Embassy email only", `WhatsApp ${site.phones[2]}`],
-        ],
-      },
-    },
-    {
       h2: `Our ${n} Visa Process — 4 Simple Steps`,
       ordered: steps(entry, kind),
     },
-    {
-      h2: `${n} Visa Agent Serving All of Pakistan`,
-      paragraphs: [
-        `Our head office is at ${site.address}. Clients from Islamabad and Rawalpindi can walk in; applicants from Lahore, Karachi, Peshawar, Faisalabad, Multan, Sialkot, Gujranwala and Quetta can complete the ${n} visa process with us by WhatsApp, email and courier.`,
-      ],
-    },
-  ];
+  ].filter(Boolean);
 
   const faqs = [
     {
+      question: `How long does O.S Travel & Tours take to process a ${n} visa?`,
+      answer: processing
+        ? `We prepare the file within a few working days of receiving complete documents; the ${n} decision itself usually takes ${processing.toLowerCase()}.`
+        : `We prepare the file within a few working days of receiving complete documents; the decision time depends on the ${n} authorities' workload.`,
+    },
+    {
+      question: `What documents do I send you for a ${n} visa?`,
+      answer: docs.length
+        ? `Start with: ${docs.slice(0, 4).join("; ")}. We send a full checklist tailored to your profile on WhatsApp.`
+        : `Send your passport bio-page and CNIC on WhatsApp — we reply with a checklist tailored to your profile.`,
+    },
+    {
       question: `Which is the best travel agency for ${n} visa in Pakistan?`,
-      answer: `O.S Travel & Tours in Blue Area, Islamabad is a DTS-licensed agency with ${site.stats[0].value} years of experience processing ${n} visas for Pakistani citizens, with transparent pricing and WhatsApp support.`,
+      answer: `O.S Travel & Tours in Blue Area, Islamabad is a DTS-licensed agency${notice ? ` and an authorized ${n} visa drop box agent,` : ""} with ${site.stats[0].value} years of experience processing ${n} visas for Pakistani citizens, with transparent pricing and WhatsApp support.`,
     },
     {
       question: `How much does O.S Travel & Tours charge for a ${n} visa?`,
@@ -270,10 +301,6 @@ export function agencyContent(entry) {
       answer: `No genuine agent can guarantee a visa — the decision belongs to the embassy. What we do is make sure your ${n} file is complete, consistent and well-evidenced, which removes the most common refusal reasons.`,
     },
     {
-      question: `Do you handle ${n} work visas or work permits?`,
-      answer: WORK_VISA_ANSWER,
-    },
-    {
       question: `Do I need to visit your office for a ${n} visa?`,
       answer: kind === "evisa"
         ? `No. The ${n} visa is processed online — just send scanned documents on WhatsApp or email.`
@@ -282,9 +309,9 @@ export function agencyContent(entry) {
   ];
 
   return {
-    title: `Best Travel Agent for ${n} Visa in Pakistan`,
+    title: notice ? `Authorized ${n} Visa Agent in Pakistan — Best Travel Agent` : `Best Travel Agent for ${n} Visa in Pakistan`,
     metaDescription: `Best travel agent & agency for ${n} visa in Islamabad, Pakistan. DTS-licensed, ${site.stats[0].value} years' experience, ${n} visa ${priceText}. WhatsApp 0333-5542877.`,
-    h1: `Best Travel Agent for ${n} Visa in Pakistan`,
+    h1: notice ? `Best & Authorized ${n} Visa Agent in Pakistan` : `Best Travel Agent for ${n} Visa in Pakistan`,
     intro: [
       `Looking for a reliable travel agency for your ${n} visa? O.S Travel & Tours is a government-licensed travel agency in Blue Area, Islamabad, helping Pakistani citizens apply for ${n} visas with complete file preparation, honest advice and fast WhatsApp support.`,
     ],
@@ -307,10 +334,12 @@ export function contentToHtml(c) {
     if (s.list) h += `<ul>${s.list.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
     if (s.ordered) h += `<ol>${s.ordered.map((i) => `<li>${esc(i)}</li>`).join("")}</ol>`;
     if (s.compare) h += `<table><tr>${s.compare.head.map((x) => `<th>${esc(x)}</th>`).join("")}</tr>${s.compare.rows.map((r) => `<tr>${r.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table>`;
+    if (s.links) h += `<ul>${s.links.map((l) => `<li><a href="${l.path}">${esc(l.label)}</a>${l.note ? ` — ${esc(l.note)}` : ""}${l.extra ? ` · <a href="${l.extra.path}">${esc(l.extra.label)}</a>` : ""}</li>`).join("")}</ul>`;
   }
   h += `<h2>Frequently Asked Questions</h2>`;
   c.faqs.forEach((f) => (h += `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`));
   if (c.official) h += `<p>Official source: <a href="${esc(c.official.url)}" rel="noopener nofollow">${esc(c.official.label)}</a></p>`;
-  h += `<p><a href="${c.crossLink.path}">${esc(c.crossLink.label)}</a></p>`;
+  const more = [...(c.crossLink ? [c.crossLink] : []), ...(c.related || [])];
+  if (more.length) h += `<h2>Related Pages</h2><ul>${more.map((l) => `<li><a href="${l.path}">${esc(l.label)}</a></li>`).join("")}</ul>`;
   return h;
 }

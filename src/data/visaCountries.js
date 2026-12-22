@@ -1,5 +1,6 @@
 import { visaCountriesRaw } from "./visaCountries.raw.js";
 import { newVisaCountriesRaw } from "./newVisaCountries.raw.js";
+import { moreVisaCountriesRaw } from "./moreCountries.raw.js";
 import { osPrices, priceFacts, stripOldFeeFacts } from "./pricing.js";
 import { officialSources } from "./officialSources.js";
 
@@ -42,7 +43,10 @@ const countryImages = {
 
 // "Visa" category — original /visa/ slugs plus the countries added in 2026.
 // Prices come from pricing.js and replace any fee rows scraped from the old site.
-const allVisaRaw = [...visaCountriesRaw, ...newVisaCountriesRaw];
+const allVisaRaw = [...visaCountriesRaw, ...newVisaCountriesRaw, ...moreVisaCountriesRaw];
+
+// Generic travel photo for destinations without a dedicated landmark shot yet.
+const GENERIC_IMAGE = "https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=65&w=600&auto=format&fit=crop";
 
 function withPricing(c) {
   const entry = osPrices[c.slug];
@@ -57,7 +61,7 @@ function withPricing(c) {
 export const visaCountries = allVisaRaw.map((c) => ({
   ...withPricing(c),
   summary: c.description[0] || c.metaDescription,
-  image: countryImages[c.slug] || `https://picsum.photos/seed/${c.slug}/1200/800`,
+  image: countryImages[c.slug] || GENERIC_IMAGE,
 }));
 
 // Countries that appear in the "Visa" nav menu on the original site,
@@ -92,6 +96,6 @@ export const visaCountryCards = allVisaRaw.map((c) => {
     overview: extractOverview(c.metaDescription),
     price,
     pricePeriod,
-    img: countryImages[c.slug] || `https://picsum.photos/seed/${c.slug}/1200/800`,
+    img: countryImages[c.slug] || GENERIC_IMAGE,
   };
 });

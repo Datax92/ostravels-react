@@ -9,11 +9,14 @@ export default function DropboxCard({ country, img, flag, accent, href }) {
       className="dropbox-card"
       style={{ "--accent": accent }}
     >
-      <div
+      <img
+        src={img}
+        alt={`Best ${country} authorized visa drop box agent — O.S Travel & Tours Islamabad`}
         className="dropbox-card__bg"
-        role="img"
-        aria-label={`Best ${country} authorized visa drop box agent — O.S Travel & Tours Islamabad`}
-        style={{ backgroundImage: `url(${img})` }}
+        loading="lazy"
+        decoding="async"
+        width="480"
+        height="600"
       />
       <div className="dropbox-card__overlay" />
 

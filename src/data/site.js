@@ -10,11 +10,14 @@ export const site = {
   emailAlt: "info@ostravels.com",
   facebook: "https://www.facebook.com/ostravels/",
   youtube: "https://www.youtube.com/@obrehman84",
-  // Sister / partner websites shown in the footer and on the ticketing page.
+  // Our network of websites — shown in the footer, on the homepage and in llms.txt.
   partners: [
-    { name: "BookMyFlight.pk", url: "https://bookmyflight.pk/", note: "Flight search & booking" },
-    { name: "OS Consultants", url: "https://osconsultants.pk/", note: "Study abroad & immigration consultancy" },
+    { name: "OS Consultants", url: "https://osconsultants.pk/", note: "Our flagship consultancy — visas, appointments, profile assessment and immigration advice." },
+    { name: "Visa Consultancy", url: "https://www.visaconsultancy.pk/", note: "Visa requirements, fees and consultants for every country, for Pakistani passport holders." },
+    { name: "OS Travel Pakistan", url: "https://ostravel.pk/", note: "Domestic and international ticketing, Umrah packages and tours for Pakistan." },
+    { name: "BookMyFlight.pk", url: "https://bookmyflight.pk/", note: "Search and book cheap domestic and international flights online." },
   ],
+
   dtsGovUrl: "http://dts.gov.pk/Detail/NDAyY2I2ZWItYTMzNC00MWMwLThkYjktZjk0ZDliZjUwYTRj",
   address: "Office No. 03, Aaly Plaza, 44-East, Fazal-e-Haq Road, Block E, G-6/2, Blue Area, Islamabad",
   stats: [

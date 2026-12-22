@@ -107,7 +107,7 @@ export default function BranchIslamabad() {
             </div>
 
             <aside className="detail__side">
-              <h4>Branch Information</h4>
+              <h2 className="side__title">Branch Information</h2>
               <div className="stat"><span>City</span><span>Islamabad</span></div>
               <div className="stat"><span>Area</span><span>Blue Area (G-6/2)</span></div>
               <div className="stat"><span>Building</span><span>Office # 3, Aaly Plaza</span></div>
