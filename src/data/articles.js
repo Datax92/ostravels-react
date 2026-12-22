@@ -11,7 +11,7 @@
 
 import { site } from "./site.js";
 import { formatPrice, PRICES_UPDATED } from "./pricing.js";
-import { countryDirectory, guidePath, agencyPath } from "./countryDirectory.js";
+import { countryDirectory, guidePath, agencyPath, consultantPath } from "./countryDirectory.js";
 import { routeOf, ROUTE_LABEL, byKeys, byRoute } from "./countryRoutes.js";
 
 const YEAR = PRICES_UPDATED.split(" ")[1];
@@ -59,7 +59,53 @@ function hubs() {
   const cheapest = byKeys(["sri-lanka", "azerbaijan", "vietnam", "cambodia", "thailand", "malaysia", "nepal", "kyrgyzstan", "uzbekistan", "georgia", "egypt", "maldives"]);
   const easiest = [...byRoute("voa", "visafree"), ...byKeys(["sri-lanka", "azerbaijan", "cambodia", "vietnam", "kenya", "ethiopia", "uganda", "tanzania", "malaysia", "thailand", "georgia", "qatar", "bahrain"])];
 
+  const consultLinks = (entries) => entries.map((e) => {
+    const r = routeOf(e);
+    const visit = r === "embassy" || r === "schengen";
+    return {
+      label: `${e.name} ${visit ? "visit visa" : "visa"} consultant in Islamabad`,
+      path: consultantPath(e.key),
+      note: `${ROUTE_LABEL[r]} · O.S ${priceOf(e)}`,
+    };
+  });
+  const inGroups = new Set([...asia, ...central, ...gulf, ...europeNon, ...western, ...africa, ...schengen].map((e) => e.key));
+  const middleEast = [...gulf, ...countryDirectory.filter((e) => !inGroups.has(e.key))];
+
   return [
+    {
+      slug: "visa-consultant-in-islamabad",
+      kind: "hub",
+      title: `Visa Consultant in Islamabad — ${countryDirectory.length} Countries`,
+      h1: "Visa Consultant in Islamabad for Every Country",
+      metaDescription: `Find a visa consultant in Islamabad for ${countryDirectory.length} countries — Malaysia, Thailand, UK, Schengen & more. Free profile check at our Blue Area office or on WhatsApp.`,
+      intro: [
+        `O.S Travel & Tours runs a visa consultancy desk in Blue Area, Islamabad for Pakistani travellers. Pick your destination below to see what our consultant reviews for that country, which visa fits your trip, the usual refusal reasons and a realistic timeline.`,
+        `We focus on Asian destinations — Malaysia, Thailand, Singapore, Indonesia, Vietnam and the rest of the region — and also advise on UK, Schengen, USA, Canada and Australia visit visas. ${workNote}`,
+      ],
+      sections: [
+        { h2: "Asia Visa Consultants", links: consultLinks(asia) },
+        { h2: "Central Asia & Caucasus Visa Consultants", links: consultLinks(central) },
+        { h2: "Gulf & Middle East Visa Consultants", links: consultLinks(middleEast) },
+        { h2: "UK & Non-Schengen Europe Visit Visa Consultants", links: consultLinks(europeNon) },
+        { h2: "Schengen Visit Visa Consultants", links: consultLinks(schengen) },
+        { h2: "USA, Canada & Australia Visit Visa Consultants", links: consultLinks(western) },
+        { h2: "Africa Visa Consultants", links: consultLinks(africa) },
+        {
+          h2: "How a Visa Consultation Works",
+          ordered: [
+            "Message us on WhatsApp or walk into our Blue Area office with your passport and travel plan.",
+            "The consultant assesses your profile and tells you honestly whether to apply now or strengthen the file first.",
+            "If you go ahead, we prepare the file, book appointments and submit — you pay the service charge only at this stage.",
+            "We track the application and update you on WhatsApp until the decision.",
+          ],
+        },
+      ],
+      faqs: [
+        { question: "Which is the best visa consultant in Islamabad?", answer: `Choose a DTS-licensed agency with a physical office, written prices and no "guaranteed visa" promises. O.S Travel & Tours meets all three and has ${site.stats[0].value} years of experience. ${contactPara}` },
+        { question: "Is the first visa consultation free?", answer: "Yes. The first assessment on WhatsApp or at our office costs nothing; you pay only if you decide to apply through us." },
+        { question: "Do you have visa consultants outside Islamabad?", answer: "Our only office is in Blue Area, Islamabad. Clients in other cities consult on WhatsApp or video call." },
+      ],
+    },
     {
       slug: "e-visa-countries-for-pakistani",
       kind: "hub",

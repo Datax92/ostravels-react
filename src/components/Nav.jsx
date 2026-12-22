@@ -101,6 +101,7 @@ function MegaPanel({ menu, onNavigate }) {
         <div className="snav__side-links">
           <Link to={menu.all.to} onClick={onNavigate} className="snav__all">{menu.all.label} <i className="ri-arrow-right-line"></i></Link>
           {menu.id === "visa" && <Link to="/visa-guides/" onClick={onNavigate}>Visa price list</Link>}
+          {menu.id === "visa" && <Link to="/visa-consultant-in-islamabad/" onClick={onNavigate}>Visa consultants by country</Link>}
           <Link to="/tools/visa-finder-pakistani-passport/" onClick={onNavigate}>Visa finder tool</Link>
           {menu.id === "file" && <Link to="/tools/schengen-90-180-calculator/" onClick={onNavigate}>Schengen 90/180 calculator</Link>}
         </div>

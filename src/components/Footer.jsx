@@ -46,6 +46,7 @@ export default function Footer() {
             <li><Link to="/reviews/">Client Reviews</Link></li>
             <li><Link to="/blog/">Travel Blog</Link></li>
             <li><Link to="/visa-guides/">Visa Price List 2026</Link></li>
+            <li><Link to="/visa-consultant-in-islamabad/">Visa Consultants by Country</Link></li>
             <li><Link to="/tools/">Free Travel Tools</Link></li>
           </ul>
           <h2 className="footer__partners-title">Our Network of Websites</h2>

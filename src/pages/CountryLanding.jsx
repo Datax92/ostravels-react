@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { countryByKey, guidePath, agencyPath } from "../data/countryDirectory";
+import { countryByKey, guidePath, agencyPath, consultantPath } from "../data/countryDirectory";
+import { consultantContent } from "../data/consultantContent";
 import { guideContent, agencyContent } from "../data/landingContent";
 import { site } from "../data/site";
 import { baseKeywords } from "../data/seoKeywords";
@@ -12,21 +13,30 @@ import NotFound from "./NotFound";
 // Renders both keyword landing pages:
 //   type="guide"  → /{key}-visa-for-pakistani/
 //   type="agency" → /best-travel-agency-for-{key}-visa/
+//   type="consultant" → /{key}-visa-consultant-in-islamabad/
 export default function CountryLanding({ type, countryKey }) {
   const entry = countryByKey[countryKey];
   if (!entry) return <NotFound />;
 
-  const c = type === "agency" ? agencyContent(entry) : guideContent(entry);
-  const path = type === "agency" ? agencyPath(entry.key) : guidePath(entry.key);
+  const c = type === "agency" ? agencyContent(entry) : type === "consultant" ? consultantContent(entry) : guideContent(entry);
+  const path = type === "agency" ? agencyPath(entry.key) : type === "consultant" ? consultantPath(entry.key) : guidePath(entry.key);
   const n = entry.name;
 
-  const keywords = type === "agency"
+  const keywords = type === "consultant"
+    ? [
+        `${n} Visa Consultant in Islamabad`,
+        `${n} Visa Consultant in Pakistan`,
+        `${n} Visit Visa Consultant`,
+        `${n} Visa Consultancy Islamabad`,
+        `${n} Visa Advice Pakistan`,
+        ...baseKeywords,
+      ]
+    : type === "agency"
     ? [
         `Best Travel Agent for ${n} Visa`,
         `Best Travel Agency for ${n} Visa`,
         `${n} Visa Agent in Pakistan`,
         `${n} Visa Agent Islamabad`,
-        `${n} Visa Consultant Pakistan`,
         `Best ${n} Visa Agent in Pakistan`,
         `${n} Visa Service Islamabad`,
         ...baseKeywords,
@@ -53,7 +63,9 @@ export default function CountryLanding({ type, countryKey }) {
         path={path}
         breadcrumbs={[
           { name: "Home", url: "/" },
-          { name: "Visa Guides", url: "/visa-guides/" },
+          type === "consultant"
+            ? { name: "Visa Consultants", url: "/visa-consultant-in-islamabad/" }
+            : { name: "Visa Guides", url: "/visa-guides/" },
           { name: c.h1 },
         ]}
       />
@@ -80,7 +92,9 @@ export default function CountryLanding({ type, countryKey }) {
             <ol className="breadcrumb__list">
               <li><Link to="/">Home</Link></li>
               <li>/</li>
-              <li><Link to="/visa-guides/">Visa Guides</Link></li>
+              <li>{type === "consultant"
+                ? <Link to="/visa-consultant-in-islamabad/">Visa Consultants</Link>
+                : <Link to="/visa-guides/">Visa Guides</Link>}</li>
               <li>/</li>
               <li aria-current="page">{n}</li>
             </ol>
@@ -124,6 +138,17 @@ export default function CountryLanding({ type, countryKey }) {
               )}
 
               <FAQAccordion items={c.faqs} id={`landing-${type}-${entry.key}`} />
+
+              {c.related?.length > 0 && (
+                <section>
+                  <h2>Related Pages</h2>
+                  <ul className="req__list">
+                    {[c.crossLink, ...c.related].map((l) => (
+                      <li key={l.path}><i className="ri-arrow-right-circle-fill"></i> <Link to={l.path}>{l.label}</Link></li>
+                    ))}
+                  </ul>
+                </section>
+              )}
             </article>
 
             <aside className="detail__side">

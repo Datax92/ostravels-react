@@ -6,7 +6,8 @@ import { visaCountries } from "../src/data/visaCountries.js";
 import { fileProcessingCountries } from "../src/data/fileProcessingCountries.js";
 import { blogPosts } from "../src/data/blogPosts.js";
 import { site } from "../src/data/site.js";
-import { countryDirectory, guidePath, agencyPath } from "../src/data/countryDirectory.js";
+import { countryDirectory, guidePath, agencyPath, consultantPath } from "../src/data/countryDirectory.js";
+import { consultantContent } from "../src/data/consultantContent.js";
 import { guideContent, agencyContent, contentToHtml } from "../src/data/landingContent.js";
 import { countryMetaDescription, formatPrice, PRICES_UPDATED, PRICES_UPDATED_ISO } from "../src/data/pricing.js";
 import { countryMeta, defaultMeta } from "../src/data/fileProcessingMeta.js";
@@ -36,6 +37,7 @@ const SITE_LINKS = `<nav aria-label="Site sections"><h2>Explore O.S Travel &amp;
   link("/visa/", "Visa Services"),
   link("/schengen-visa-file-processing/", "Visa File Processing (Schengen, UK, USA, Canada)"),
   link("/visa-guides/", `Visa Price List ${PRICES_UPDATED}`),
+  link("/visa-consultant-in-islamabad/", "Visa Consultants in Islamabad by Country"),
   link("/tools/", "Free Travel Tools (Visa Fee Calculator, Schengen 90/180)"),
   link("/air-ticketing/", "Air Ticketing & Flight Booking"),
   link("/travel-insurance/", "Travel Insurance"),
@@ -76,7 +78,7 @@ function countryHtml(country, kind = "visa") {
   if (country.officialSite) h += `<p>Official source: <a href="${esc(country.officialSite.url)}" rel="noopener nofollow">${esc(country.officialSite.label)}</a></p>`;
   const dir = directoryEntryForName(country.name);
   const related = [];
-  if (dir) related.push(link(guidePath(dir.key), `${dir.name} visa for Pakistani citizens`), link(agencyPath(dir.key), `Best travel agent for ${dir.name} visa`));
+  if (dir) related.push(link(guidePath(dir.key), `${dir.name} visa requirements for Pakistani citizens`), link(consultantPath(dir.key), `${dir.name} visa consultant in Islamabad`), link(agencyPath(dir.key), `Best travel agent for ${dir.name} visa`));
   related.push(link("/visa-guides/", `Visa price list ${PRICES_UPDATED}`), link("/contact/", "Book a consultation"));
   h += `<h2>Related Pages</h2>${ul(related)}`;
   return h;
@@ -316,7 +318,7 @@ routes.push({
       .map((c) => {
         const p = c.data.priceEntry;
         const price = p ? `${p.options ? "From " : ""}${formatPrice(p.price, p.currency)}` : "On request";
-        return `<tr><td><a href="${c.servicePath}">${esc(c.name)} Visa</a></td><td>${esc(price)}</td><td><a href="${guidePath(c.key)}">${esc(c.name)} visa for Pakistani</a> · <a href="${agencyPath(c.key)}">Best agency for ${esc(c.name)} visa</a></td></tr>`;
+        return `<tr><td><a href="${c.servicePath}">${esc(c.name)} Visa</a></td><td>${esc(price)}</td><td><a href="${guidePath(c.key)}">${esc(c.name)} visa for Pakistani</a> · <a href="${consultantPath(c.key)}">${esc(c.name)} visa consultant</a> · <a href="${agencyPath(c.key)}">Best agency for ${esc(c.name)} visa</a></td></tr>`;
       })
       .join("") +
     "</table>" +
@@ -358,20 +360,20 @@ for (const country of fileProcessingCountries) {
 
 // Keyword landing pages: "{country} visa for Pakistani" + "best travel agency for {country} visa"
 for (const entry of countryDirectory) {
-  for (const [type, build, pathFn] of [["guide", guideContent, guidePath], ["agency", agencyContent, agencyPath]]) {
+  for (const [type, build, pathFn] of [["guide", guideContent, guidePath], ["agency", agencyContent, agencyPath], ["consultant", consultantContent, consultantPath]]) {
     const c = build(entry);
     routes.push({
       path: pathFn(entry.key),
       title: c.title,
       description: c.metaDescription,
       image: entry.image,
-      priority: type === "guide" ? "0.80" : "0.75",
+      priority: type === "agency" ? "0.75" : "0.80",
       changefreq: "monthly",
       h1: c.h1,
       content: contentToHtml(c),
       faqs: c.faqs,
-      crumbs: [["Visa Guides", "/visa-guides/"], [c.h1]],
-      section: type === "guide" ? "visa-guides" : "travel-agents",
+      crumbs: type === "consultant" ? [["Visa Consultants", "/visa-consultant-in-islamabad/"], [c.h1]] : [["Visa Guides", "/visa-guides/"], [c.h1]],
+      section: { guide: "visa-guides", agency: "travel-agents", consultant: "visa-consultants" }[type],
     });
   }
 }
@@ -620,6 +622,7 @@ function generateLlmsTxt() {
     ["Clients in Other Cities", "locations"],
     ["Visa Requirements for Pakistani Citizens", "visa-guides"],
     ["Visa Agent Pages by Country", "travel-agents"],
+    ["Visa Consultants in Islamabad by Country", "visa-consultants"],
   ];
   const sections = {};
   for (const r of routes) (sections[sitemapSection(r)] ||= []).push(r);
@@ -656,6 +659,7 @@ function sitemapSection(route) {
   if (p.startsWith("/schengen-visa-file-processing/") && p !== "/schengen-visa-file-processing/") return "file-processing";
   if (p.endsWith("-visa-for-pakistani/")) return "visa-guides";
   if (p.startsWith("/best-travel-agency-for-")) return "travel-agents";
+  if (p.endsWith("-visa-consultant-in-islamabad/")) return "visa-consultants";
   return "pages";
 }
 
@@ -675,7 +679,7 @@ function generateSitemap() {
   const sections = {};
   for (const route of routes) (sections[sitemapSection(route)] ||= []).push(route);
 
-  const order = ["pages", "visas", "file-processing", "visa-guides", "travel-agents", "visa-hubs", "services", "locations", "tools", "blog"];
+  const order = ["pages", "visas", "file-processing", "visa-guides", "travel-agents", "visa-consultants", "visa-hubs", "services", "locations", "tools", "blog"];
   const written = [];
 
   for (const name of order) {

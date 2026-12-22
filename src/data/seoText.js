@@ -35,3 +35,15 @@ export const isAuthorizedVisa = (slug) => Boolean(dropboxNotices[slug]);
 export const visaPageTitle = (c) => `${isAuthorizedVisa(c.slug) ? "Authorized" : "Best"} ${c.name} Visa Services in Islamabad`;
 export const visaFeeHeading = (name, updated) => `${name} Visit Visa Fee from Pakistan (${updated})`;
 export const filePageTitle = (c) => `${c.name} Visa File Processing in Islamabad`;
+
+// First candidate that still fits with the brand after it — so the company
+// name stays in the title ("… | O.S Travel & Tours") for long country names.
+export function fitTitle(candidates) {
+  return candidates.find((c) => `${c} | ${SHORT_BRAND}`.length <= TITLE_MAX) || candidates[candidates.length - 1];
+}
+
+// "December 2026" → "2026-27" (the season people search for: "visa requirements 2026-27").
+export const seasonLabel = (updated) => {
+  const y = Number(String(updated).match(/\d{4}/)?.[0]);
+  return y ? `${y}-${String((y + 1) % 100).padStart(2, "0")}` : "";
+};

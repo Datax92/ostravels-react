@@ -66,6 +66,13 @@ export default function App() {
               element={<CountryLanding type="agency" countryKey={key} />}
             />
           ))}
+          {landingKeys.map((key) => (
+            <Route
+              key={`consultant-${key}`}
+              path={`/${key}-visa-consultant-in-islamabad`}
+              element={<CountryLanding type="consultant" countryKey={key} />}
+            />
+          ))}
           {articleSlugs.map((slug) => (
             <Route key={`article-${slug}`} path={`/${slug}`} element={<ArticlePage slug={slug} />} />
           ))}

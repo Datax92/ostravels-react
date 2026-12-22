@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { countryDirectory, guidePath, agencyPath } from "../data/countryDirectory";
+import { countryDirectory, guidePath, agencyPath, consultantPath } from "../data/countryDirectory";
 import { formatPrice, PRICES_UPDATED } from "../data/pricing";
 import { baseKeywords } from "../data/seoKeywords";
 import SEO from "../components/SEO";
@@ -117,6 +117,7 @@ export default function VisaGuides() {
                     </td>
                     <td className="guides__links">
                       <Link to={guidePath(c.key)}>{c.name} visa for Pakistani</Link>
+                      <Link to={consultantPath(c.key)}>{c.name} visa consultant</Link>
                       <Link to={agencyPath(c.key)}>Best agency for {c.name} visa</Link>
                     </td>
                   </tr>

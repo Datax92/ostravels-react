@@ -11,7 +11,8 @@
 import { site } from "./site.js";
 import { formatPrice, PRICES_UPDATED } from "./pricing.js";
 import { dropboxNotices } from "./dropboxNotices.js";
-import { guidePath, agencyPath } from "./countryDirectory.js";
+import { guidePath, agencyPath, consultantPath } from "./countryDirectory.js";
+import { fitTitle, seasonLabel } from "./seoText.js";
 import { countryDetails } from "./fileProcessingDetails.js";
 
 // Arrival rules for countries that don't need a visa in advance.
@@ -170,14 +171,19 @@ export function guideContent(entry) {
   ];
 
   return {
-    title: `${n} Visa Requirements for Pakistani Citizens ${PRICES_UPDATED.split(" ")[1]}`,
-    metaDescription: `${n} visa for Pakistani citizens: requirements, documents, processing time & price (${priceText}). Apply from Islamabad with O.S Travel & Tours.`,
-    h1: `${n} Visa Requirements for Pakistani Citizens`,
+    title: fitTitle([
+      `${n} Visa Requirements for Pakistani Citizens ${seasonLabel(PRICES_UPDATED)}`,
+      `${n} Visa Requirements for Pakistani ${seasonLabel(PRICES_UPDATED)}`,
+      `${n} Visa Requirements ${seasonLabel(PRICES_UPDATED)}`,
+    ]),
+    metaDescription: `${n} visa requirements for Pakistani citizens ${seasonLabel(PRICES_UPDATED)}: documents, processing time & price (${priceText}). Apply from Islamabad with O.S Travel & Tours.`,
+    h1: `${n} Visa Requirements for Pakistani Citizens ${seasonLabel(PRICES_UPDATED)}`,
     intro,
     sections,
     faqs,
     official: officialLine(entry),
     crossLink: { label: `Best travel agent for ${n} visa`, path: agencyPath(entry.key) },
+    related: [{ label: `Talk to a ${n} visa consultant in Islamabad`, path: consultantPath(entry.key) }],
   };
 }
 
@@ -244,17 +250,22 @@ export function agencyContent(entry) {
       h2: `Why O.S Travel & Tours Is the Best Travel Agency for ${n} Visa`,
       list: reasons,
     },
-    {
-      h2: `${n} Visa Facts Our Desk Works With`,
-      table: glanceRows(entry).filter((r) => !/^O\.S price/.test(r.label)),
-    },
     where && {
       h2: `Where ${n} Visa Applications Are Lodged`,
       paragraphs: [`${where}. We prepare the file before your submission date and tell you exactly what to bring.`],
     },
-    docs.length > 0 && {
-      h2: `Documents We Check Before Submitting Your ${n} File`,
-      list: docs.slice(0, 9),
+    {
+      h2: `Agency or DIY? Applying for a ${n} Visa`,
+      compare: {
+        head: ["", "Through O.S Travel & Tours", "Applying yourself"],
+        rows: [
+          ["File check before submission", "Every document reviewed by our visa desk", "You rely on your own reading of the rules"],
+          ["Flight & hotel reservations", "Prepared for the application", "You book or arrange them"],
+          [kind === "evisa" ? "Online application" : "Appointment / submission", kind === "evisa" ? "We fill and submit it on the official portal" : "We book and brief you", kind === "evisa" ? "You fill the portal yourself" : "You find and book slots yourself"],
+          ["Status updates", "On WhatsApp until the decision", "You track it yourself"],
+          ["Cost", `Service charge ${priceText} + official fee`, "Official fee only"],
+        ],
+      },
     },
     details?.tip && {
       h2: `${n} Visa — Our Expert Tip`,
@@ -266,12 +277,7 @@ export function agencyContent(entry) {
     },
     {
       h2: `${n} Visa Service Price (${PRICES_UPDATED})`,
-      table: priceRows(entry),
-      paragraphs: price && price.note ? [price.note] : [],
-    },
-    {
-      h2: `Our ${n} Visa Process — 4 Simple Steps`,
-      ordered: steps(entry, kind),
+      paragraphs: [`Our ${n} visa service is ${priceText}${price && price.note ? ` — ${price.note.replace(/\.$/, "")}` : ""}. The price is agreed before you pay; see the ${n} visa page for every option.`],
     },
   ].filter(Boolean);
 
@@ -319,6 +325,7 @@ export function agencyContent(entry) {
     faqs,
     official: officialLine(entry),
     crossLink: { label: `${n} visa requirements for Pakistani citizens`, path: guidePath(entry.key) },
+    related: [{ label: `${n} visa consultant in Islamabad — free profile check`, path: consultantPath(entry.key) }],
   };
 }
 

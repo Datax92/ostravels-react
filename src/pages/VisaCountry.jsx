@@ -11,7 +11,7 @@ import { countryMetaDescription, PRICES_UPDATED } from "../data/pricing";
 import { visaPageTitle, visaFeeHeading } from "../data/seoText";
 import { formatPrice } from "../data/pricing";
 import { countryFaqs as searchFaqs } from "../data/countryFaqs";
-import { directoryEntryForName, guidePath, agencyPath } from "../data/countryDirectory";
+import { directoryEntryForName, guidePath, agencyPath, consultantPath } from "../data/countryDirectory";
 import { routeOf } from "../data/countryRoutes";
 
 export default function VisaCountry() {
@@ -191,6 +191,10 @@ export default function VisaCountry() {
                     <>
                       <Link to={guidePath(dir.key)} style={{ fontSize: "0.85rem", color: "#b45309", textDecoration: "underline" }}>
                         {country.name} Visa for Pakistani Citizens — Full Guide
+                      </Link>
+                      <span>•</span>
+                      <Link to={consultantPath(dir.key)} style={{ fontSize: "0.85rem", color: "#b45309", textDecoration: "underline" }}>
+                        {country.name} Visa Consultant in Islamabad
                       </Link>
                       <span>•</span>
                       <Link to={agencyPath(dir.key)} style={{ fontSize: "0.85rem", color: "#b45309", textDecoration: "underline" }}>

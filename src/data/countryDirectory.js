@@ -24,6 +24,7 @@ export function countryKey(name) {
 
 export const guidePath = (key) => `/${key}-visa-for-pakistani/`;
 export const agencyPath = (key) => `/best-travel-agency-for-${key}-visa/`;
+export const consultantPath = (key) => `/${key}-visa-consultant-in-islamabad/`;
 
 const seen = new Set();
 export const countryDirectory = [];
