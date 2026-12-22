@@ -42,6 +42,17 @@ export function fitTitle(candidates) {
   return candidates.find((c) => `${c} | ${SHORT_BRAND}`.length <= TITLE_MAX) || candidates[candidates.length - 1];
 }
 
+// Processing-time fact → text that reads well after "usually" / "is":
+// "Usually 7–15 working days" → "7–15 working days", "15 Working Days" → "15 working days".
+export const processingText = (v) => {
+  const t = v
+    .replace(/^(usually|officially|typically|allow|about)\s+/i, "")
+    .replace(/^about\s+/i, "")
+    .replace(/\b(Working|Days?|Weeks?|Hours?|Months?|Business|Calendar)\b/g, (w) => w.toLowerCase());
+  return t.charAt(0).toLowerCase() + t.slice(1);
+};
+export const lowerFirst = (v) => v.charAt(0).toLowerCase() + v.slice(1);
+
 // "December 2026" → "2026-27" (the season people search for: "visa requirements 2026-27").
 export const seasonLabel = (updated) => {
   const y = Number(String(updated).match(/\d{4}/)?.[0]);

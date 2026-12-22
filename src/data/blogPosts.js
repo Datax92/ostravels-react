@@ -232,26 +232,27 @@ const basePosts = [
   {
     slug: "umrah-visa-guide-pakistan",
     category: "Umrah & Ziyarat",
-    title: "Umrah Visa from Pakistan: Documents, Fees & Package Guide",
+    title: "Umrah Visa from Pakistan: Documents, Rules & 2027 Dates",
     excerpt:
-      "A complete walkthrough of the Umrah visa process for Pakistani pilgrims — from Nusuk registration to package selection, Ziyarat planning and what to pack.",
+      "The Umrah visa process for Pakistani pilgrims in the 1448 season: documents, vaccination, Nusuk hotels, last dates in 2027, women travelling alone and Ziyarat.",
     image:
       "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=1400&auto=format&fit=crop",
     author: "O.S Travel & Tours Desk",
     date: "2026-06-02",
-    readTime: "9 mins read",
+    updated: "2026-12-22",
+    readTime: "5 mins read",
     tags: [
       "Umrah Visa Pakistan",
       "Best Umrah Services Islamabad",
       "Umrah Package Price Pakistan",
       "Umrah Visa Requirements",
       "Ziyarat Makkah Madinah",
-      "Authorized Umrah Agent Islamabad",
+      "Umrah Season 1448",
     ],
     content: [
       {
         type: "p",
-        text: "For most Pakistani families, an Umrah journey is planned with as much care as it is anticipated. Since visa issuance moved fully onto Saudi Arabia's Nusuk platform, the process has become faster — but it also means every document has to be right the first time, because there's no manual counter to fix errors at.",
+        text: "For most Pakistani families, an Umrah journey is planned with as much care as it is anticipated. Since visa issuance moved fully onto Saudi Arabia's Nusuk platform, the process has become faster — but it also means every document has to be right the first time.",
       },
       { type: "h2", text: "Umrah Visa Requirements" },
       {
@@ -259,11 +260,21 @@ const basePosts = [
         items: [
           "Passport valid for at least six months from the date of travel",
           "Recent passport-size photograph on a white background",
-          "Proof of vaccination as required by the Saudi Ministry of Health at the time of travel",
+          "Meningitis (ACWY) and polio vaccination certificates",
           "Confirmed return flight booking",
-          "Hotel accommodation in Makkah and Madinah, or a package booking that includes it",
-          "For women under 45, a mahram or an approved group booking arrangement",
+          "Hotels in Makkah and Madinah that are registered in the Nusuk system",
+          "FRC or marriage certificate for families travelling together",
         ],
+      },
+      { type: "h2", text: "Last Dates for Umrah in 2027" },
+      {
+        type: "p",
+        text: "The Saudi Ministry of Hajj and Umrah has fixed the end of the 1448 season. Umrah visas are issued until 9 March 2027, pilgrims must enter by 23 March and everyone must leave by 7 April 2027. Ramadan is expected to begin about 8 February 2027.",
+      },
+      { type: "h2", text: "Can Women Go Without a Mahram?" },
+      {
+        type: "p",
+        text: "Yes. Women aged 18 and over may perform Umrah without a mahram. Older guides that mention an age limit of 45 describe a rule that no longer applies.",
       },
       { type: "h2", text: "Choosing an Umrah Package" },
       {
@@ -275,20 +286,20 @@ const basePosts = [
         type: "p",
         text: "Most pilgrims set aside a day in each city for Ziyarat — in Makkah this typically includes Jabal al-Noor and the Cave of Hira, while Madinah visits usually cover Masjid Quba, Mount Uhud and the Baqi cemetery. Booking a guided Ziyarat tour through your agency saves the hassle of arranging transport locally, especially during peak season when taxis are in high demand.",
       },
-      { type: "h2", text: "Why Book Through an Authorised Agent" },
+      { type: "h2", text: "Check Who Issues the Visa" },
       {
         type: "p",
-        text: "Saudi Arabia's Ministry of Hajj and Umrah only recognises visas issued through Nusuk-authorised travel companies. Booking through an authorised agent like O.S Travel & Tours means your visa, hotel vouchers and flight tickets are verified as a package rather than assembled piecemeal, which significantly reduces the risk of last-minute complications at the airport.",
+        text: "Umrah visas come from licensed Umrah operators, and many travel agencies book through one of them. Ask any agency, including O.S Travel & Tours, for the operator's name, the hotel names and the refund terms in writing before you pay.",
       },
     ],
     faqs: [
       {
         q: "How long is an Umrah visa valid for?",
-        a: "Umrah visas are generally valid for a set window from issuance and permit a stay of up to 30 days per visit, though exact terms are set by Saudi authorities and can change seasonally.",
+        a: "The visa shows its own entry deadline and permitted stay, so read both before you book flights. Whatever it shows, pilgrims on Umrah visas must leave by 7 April 2027 this season.",
       },
       {
         q: "Do women need a mahram for Umrah?",
-        a: "Women under 45 generally need to travel with a mahram or as part of an approved organised group; current rules should always be confirmed with your agent before booking.",
+        a: "No. Women aged 18 and over can perform Umrah without a mahram under current Saudi rules. Confirm the operator's own conditions when you book.",
       },
       {
         q: "What is included in an O.S Travel & Tours Umrah package?",

@@ -32,6 +32,8 @@ const POPULAR_VISAS = [
 const SERVICES = [
   { to: "/air-ticketing/", icon: "ri-flight-takeoff-line", label: "Air Ticketing", note: "Domestic & international flights" },
   { to: "/umrah-packages/", icon: "ri-moon-clear-line", label: "Umrah Packages", note: "Visa, flights & hotels" },
+  { to: "/ramadan-umrah-packages/", icon: "ri-moon-clear-line", label: "Ramadan Umrah 2027", note: "Dates, deadlines & costs" },
+  { to: "/hajj-packages/", icon: "ri-government-line", label: "Hajj 2027", note: "Government & private schemes" },
   { to: "/hotel-booking/", icon: "ri-hotel-line", label: "Hotel Booking", note: "Confirmed stays worldwide" },
   { to: "/travel-insurance/", icon: "ri-shield-check-line", label: "Travel Insurance", note: "Schengen-compliant cover" },
   { to: "/embassy-appointment-booking/", icon: "ri-calendar-check-line", label: "Embassy Appointments", note: "VFS & embassy slots" },
@@ -43,6 +45,7 @@ const COMPANY = [
   { to: "/branches/islamabad-blue-area/", icon: "ri-map-pin-line", label: "Our Office", note: "Blue Area, Islamabad" },
   { to: "/reviews/", icon: "ri-star-line", label: "Client Reviews", note: "What travellers say" },
   { to: "/about/registrations-and-licenses/", icon: "ri-government-line", label: "Licenses & DTS", note: "Verify our registration" },
+  { to: "/careers/", icon: "ri-briefcase-line", label: "Careers & Training", note: "Visa & ticketing courses" },
   { to: "/contact/", icon: "ri-customer-service-2-line", label: "Contact Us", note: "Call, WhatsApp or visit" },
 ];
 

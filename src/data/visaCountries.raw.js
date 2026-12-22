@@ -1,289 +1,1071 @@
+// ============================================================================
+// Core visa destinations. Rewritten 22 December 2026: the text scraped from the
+// old WordPress site (contradictory validity periods, embassy phone numbers in
+// the document lists, COVID rules) was replaced with checked facts.
+//
+// Fields
+//   route        how Pakistanis get the visa (see countryRoutes.js)
+//   facts        "Visa Snapshot" rows; labels are read by the page builders
+//   requirements documents only, one per line
+//   description  overview paragraphs on /visa/{slug}/
+//   more         extra sections on /visa/{slug}/ only
+//   guide        extra sections on /{key}-visa-for-pakistani/ only
+//                (keep the two different, so the pages never repeat each other)
+//
+// Prices live in pricing.js. Rules change: re-check against `officialSources`
+// before editing, and never state a rule we could not confirm.
+// ============================================================================
+
+const NON_REFUNDABLE = "In case of visa refusal / rejection, embassy fee and service charges are not refundable";
+const POLIO = "Polio vaccination certificate (checked when leaving Pakistan)";
+const PASSPORT = "Passport valid for at least 6 months, with blank pages";
+const terms = { label: "Terms and Conditions", value: NON_REFUNDABLE };
+
 export const visaCountriesRaw = [
+  // ── South-East Asia & Gulf ────────────────────────────────────────────────
   {
     slug: "malaysia-visa",
     name: "Malaysia",
-    metaDescription: "Get the complete guide on how to apply for a Malaysia visa for Pakistani citizen. Learn about the requirements, documents, and process. Apply",
-    facts: [{ label: "Malaysia Sticker Visa Fee", value: "18000 /Pkr" }, { label: "Embassy Fee", value: "12900 /Pkr" }, { label: "Service Charges", value: "1600 /Pkr" }, { label: "Visa Validity", value: "3 Months" }, { label: "Duration Of Stay", value: "1 Months { Visa Is Extendable In Malaysia }" }, { label: "Processing Time", value: "12-15 Working Days" }, { label: "Terms and Conditions", value: "In Case Of Visa Refuse / Rejection Fee and Services Charges Will Not Be Refundable" }, { label: "Malaysia E-Visa Fee", value: "15000/- Pkr" }, { label: "Validity", value: "6 Months" }, { label: "Duration Of Stay", value: "1 Months" }],
-    requirements: ["Original Passport { Validity At least 9 Months }", "04 Pictures with White Background", "Bank Accounts Maintenance Letter", "Visa Request Letter", "NTN { National Tax No.} (If Applicable )", "Return Air Ticket", "Passport 1st & 2nd Page Scan Copy { Validity At least 9 Months }", "04 Pictures with White Background { 35mm x 50mm }", "CNIC Photo Copy", "Return Air Ticket (for E-Visa only )", "Malaysia sticker visa from Malaysia Embassy or Malaysia consulate in Pakistan.", "Malaysia E-visa for Pakistani"],
+    route: "evisa",
+    metaDescription: "e-Visa or sticker visa through an authorized drop box agent in Islamabad. Documents, 30-day stay, MDAC and processing time.",
+    facts: [
+      { label: "Visa Type", value: "Tourist e-Visa (online) or sticker visa (High Commission)" },
+      { label: "Application", value: "Online on the official Malaysia eVisa portal, or by sticker visa through our authorized drop box in Islamabad" },
+      { label: "Visa Validity", value: "e-Visa: 3 months from issue. Sticker visa: usually up to 6 months" },
+      { label: "Duration Of Stay", value: "Up to 30 days per visit" },
+      { label: "Processing Time", value: "Usually 7–15 working days" },
+      { label: "Arrival Card", value: "MDAC, free, within 3 days before landing" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Scan of the passport bio-page (e-Visa) or the original passport (sticker visa)",
+      "Recent photograph, white background, 35 × 50 mm",
+      "CNIC copy",
+      "Bank statement with account maintenance letter",
+      "Confirmed return air ticket",
+      "Hotel booking, or the host's address and ID copy",
+      "Employment letter, or NTN / business registration",
+      "Visa request letter with travel dates",
+      POLIO,
+    ],
     description: [
-      "The Malaysian tourist visa or Malaysia evisa for Pakistani permits travel in Malaysia for up to 30 consecutive days, with the possibility to extend. The Malaysia eVisa can be used for tourism or business reasons and can be used within 3 months of its issue date.",
-      "O.S Travel & Tours is the official Approved travel agent to apply Malaysia E-visa. Just send us the scan documents through email. We will apply it within hour on behalf of you to avoid and hassle.",
-      "Malaysia Embassy Address : Plot No. 144-150 Street No. 17 ,Sector G-5, Diplomatic EnclaveIslamabad Pakistan.",
-      "The process of obtaining a Malaysia visa as a Pakistani citizen may require some effort but with proper preparation, it can be straightforward and stress-free. There are several types of visas, including tourist visas, work visas, and student visas. Each visa has its own requirements and conditions, so it’s important to research and understand which visa best suits your specific needs and circumstances.",
-      "There are two ways to get Malaysia visa for Pakistani national",
-      "O.S. Travel & Tours is approved as an official drop‑box agent and e‑Visa facilitator by the Malaysian High Commission Islamabad, offering complete support for visa document submission and processing. Apply through us for Malaysia single-entry sticker visas (30‑day tourist visa valid for 6 months) or convenient e‑Visa processing—with turnaround in 7‑10 working days, clients can send all the necessary documents via email to OS Travel & Tours. The process generally takes around 7-10 working days. The visa issued is a sticker visa, which is valid for 6 months and allows the holder to stay in Malaysia for up to 30 days. You can extend the visa for an additional month or convert it into a work visa."
+      "Pakistani passport holders need a visa before flying to Malaysia; there is no visa on arrival. Two routes exist. The e-Visa is applied for online with scanned documents and suits most holidaymakers. The sticker visa is placed in your passport by the High Commission of Malaysia and is submitted through an approved drop box agent.",
+      "Both allow a tourist visit of up to 30 days. The difference is how long you have to use the visa: an e-Visa must be used within three months of issue, while a sticker visa usually gives a longer window. If your travel dates are not fixed yet, ask us which is safer for your plan.",
+      "Malaysia is an easy first trip abroad for Pakistani families. Halal food is everywhere, English is widely spoken, and a direct flight takes about six hours.",
+    ],
+    more: [
+      {
+        h2: "Malaysia e-Visa or Sticker Visa: Which Should You Choose?",
+        compare: {
+          head: ["", "e-Visa", "Sticker visa"],
+          rows: [
+            ["How you apply", "Online, scanned documents", "Original passport through our drop box"],
+            ["Use it within", "3 months of issue", "Usually up to 6 months"],
+            ["Stay", "Up to 30 days", "Up to 30 days"],
+            ["Best for", "Fixed dates, clients outside Islamabad", "Flexible dates, travellers who prefer a visa in the passport"],
+          ],
+        },
+      },
+      {
+        h2: "Planning a Malaysia Trip From Pakistan",
+        list: [
+          "Kuala Lumpur, Genting Highlands and Langkawi fit comfortably into 7 nights.",
+          "The west coast (Langkawi, Penang) is driest from December to April.",
+          "Adding Singapore needs a separate visa; apply for both before you book the bus or flight between them.",
+          "Cameron Highlands and Penang work well for families who have already seen Kuala Lumpur.",
+        ],
+      },
+    ],
+    guide: [
+      {
+        h2: "Malaysia Digital Arrival Card (MDAC) for Pakistanis",
+        paragraphs: [
+          "The MDAC is a free online declaration that visitors file within three days before landing. It is separate from the visa: the visa lets you travel, and the MDAC tells immigration when and where you are arriving. Use the official immigration website only, and keep the confirmation on your phone.",
+        ],
+      },
+      {
+        h2: "What to Have Ready for Immigration in Kuala Lumpur",
+        list: [
+          "The printed e-Visa, or the sticker visa in your passport",
+          "Your return ticket, dated within 30 days",
+          "A hotel booking that covers every night",
+          "Enough money for the trip, in cash or on a card",
+        ],
+      },
     ],
   },
   {
     slug: "saudi-arabia-visa",
     name: "Saudi Arabia",
-    metaDescription: "A step-by-step guide to applying for a Saudi Arabia visit visa for Pakistani citizens. Learn about the application process and requirements.",
-    facts: [{ label: "Visa Fee", value: "115,000 /Pkr" }, { label: "Visa Validity", value: "01 Year" }, { label: "Visa Category", value: "Multiple Entry" }, { label: "Duration Of Stay", value: "Stay 90 Days" }, { label: "Processing Time", value: "05 to 7 Working Days" }, { label: "Terms and Conditions", value: "In Case Of Visa Refuse / Rejection Fee and Services Charges Will Not Be Refundable" }, { label: "Telephones", value: "Tel: (+92-51) 2600900Fax: (+92-51) 2600901" }],
-    requirements: ["Original Passport { Validity At least 6 Months }", "04 Pictures with White Background { 35mm x 50mm }", "Invitation Letter", "ID card Copy", "AddressNo. 14, North Service Road, Diplomatic Enclave,G-4, Islamabad"],
+    route: "embassy",
+    metaDescription: "family visit, business and tourist visas explained, plus Umrah. Who can use the e-visa, documents, biometrics and stay.",
+    facts: [
+      { label: "Visa Type", value: "Family visit, business visit, tourist e-visa (conditional) or Umrah visa" },
+      { label: "Submission", value: "Visit visas go through the Saudi visa centre in Pakistan with biometrics; the tourist e-visa is online for eligible travellers" },
+      { label: "Duration Of Stay", value: "Up to 90 days, depending on the visa issued" },
+      { label: "Processing Time", value: "Usually 5–10 working days after biometrics" },
+      { label: "Vaccination", value: "Polio certificate; meningitis (ACWY) for Umrah" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Recent photographs with white background",
+      "CNIC copy",
+      "Visit visa approval number issued to the host in Saudi Arabia (family or business visit)",
+      "Host's Iqama copy and proof of relationship (family visit)",
+      "Valid US, UK or Schengen visa (only for the tourist e-visa)",
+      "Return air ticket",
+      POLIO,
+    ],
     description: [
-      "Yes Saudi Arabia e-visa is available for Pakistani citizens with special conditions.",
-      "Kingdom Saudi Arabia offers various types of visit visas, including multiple-entry visas for different durations, including one year. Here’s a general overview of the process to obtain a Saudi Arabia visit visa for one year for Pakistani nationals.",
-      "Eligibility: Ensure you meet the eligibility criteria for the visit visa, which typically includes having a valid passport with at least six months of validity remaining.",
-      "Invitation Letter : If you have a sponsor in Saudi Arabia, they may need to provide you with an invitation letter.",
-      "Apply Through an Agent: In most cases, visit visas to Saudi Arabia are processed through an authorized visa agent.O.S Travel & Tours is here to assist you every step of the way with your Saudi Arabia visa process.",
-      "Submit Documents: Gather all required documents, which may include a completed application form, passport-sized photographs, a copy of your passport bio-data page, a copy of the invitation letter."
+      "Saudi Arabia has several visas, and choosing the right one saves weeks. If a relative lives in the Kingdom, they apply for a family visit approval and you complete the visa in Pakistan. If a Saudi company invites you, the business visit visa works the same way.",
+      "The tourist e-visa is not open to every Pakistani passport holder. It is mainly for travellers who already hold a valid US, UK or Schengen visa that has been used at least once. If you qualify, it is the quickest route, and it also lets you perform Umrah outside the Hajj season.",
+      "If your only purpose is Umrah, you need an Umrah visa, which is issued as part of a package through licensed operators. See our Umrah packages page for this season's dates.",
+    ],
+    more: [
+      {
+        h2: "Which Saudi Visa Do You Need?",
+        table: [
+          { label: "Visiting parents, spouse or children", value: "Family visit visa, started by the relative in Saudi Arabia" },
+          { label: "Meetings, exhibitions, suppliers", value: "Business visit visa with a Saudi company's invitation" },
+          { label: "Holiday, and you hold a US, UK or Schengen visa", value: "Tourist e-visa, applied for online" },
+          { label: "Umrah only", value: "Umrah visa, booked with a Nusuk-registered hotel" },
+          { label: "Hajj", value: "Hajj visa only, through the government scheme or an approved private company" },
+        ],
+      },
+      {
+        h2: "Umrah and Hajj From Pakistan",
+        links: [
+          { label: "Umrah packages from Islamabad", path: "/umrah-packages/", note: "season dates, what is included, how to compare quotes" },
+          { label: "Ramadan Umrah 2027", path: "/ramadan-umrah-packages/", note: "when to go and the Saudi deadlines" },
+          { label: "Hajj 2027 from Pakistan", path: "/hajj-packages/", note: "government and private schemes, cost and how to apply" },
+        ],
+      },
+    ],
+    guide: [
+      {
+        h2: "Can You Perform Umrah on a Saudi Visit Visa?",
+        paragraphs: [
+          "Yes. Outside the Hajj season, visitors who hold a valid Saudi visit or tourist visa can book an Umrah permit in the Nusuk app. During the Hajj season entry to Makkah is restricted, and a visit visa never allows you to perform Hajj.",
+        ],
+      },
+      {
+        h2: "Family Visit Visa: Who Does What",
+        ordered: [
+          "Your relative in Saudi Arabia applies for the visit approval on the Ministry of Foreign Affairs visa platform.",
+          "They send you the approval number.",
+          "We prepare your application and documents in Pakistan and book your biometrics appointment.",
+          "You give biometrics, and the passport comes back with the decision.",
+        ],
+      },
     ],
   },
   {
     slug: "singapore-visa",
     name: "Singapore",
-    metaDescription: "Discover the requirements and process for getting a Singapore visa as a Pakistani citizen. Step-by-step instructions and expert tips. Apply",
-    facts: [{ label: "Singapore Visa Fee", value: "18000 /Pkr" }, { label: "Visa Validity", value: "1 Months" }, { label: "Visa Category", value: "Single Entry" }, { label: "Duration Of Stay", value: "1 Months" }, { label: "Processing Time", value: "7-10 Working Days" }, { label: "Terms and Conditions", value: "In Case Of Visa Refuse / Rejection Fee and Services Charges Will Not Be Refundable" }, { label: "Visa Validity", value: "35 Days" }, { label: "Duration Of Stay", value: "Each Stay 1 Months" }, { label: "Processing Time", value: "10 – 15 Working Days { Days Might Be Increased Depend on Case To Case }" }, { label: "ADDRESS", value: "Lakson Square Building, 2 Sarwar Shaheed Road," }],
-    requirements: ["Original Passport { Validity At least 6 Months }", "04 Pictures with White Background { 35mm x 50mm }", "CNIC Photo Copy", "Bank Accounts Maintenance Letter", "Visa Request Letter", "Invitation Letter From Singaporean Citizen / Company", "NTN { National Tax No.} (If Applicable )", "Return Air Ticket", "Passport 1st & 2nd Page Scan Copy { Validity At least 6 Months }", "01 Pictures with White Background { 35mm x 50mm }", "NTN", "Tax Returns ( If variable )", "Company letter head", "Employee Letter ( If Employee )", "Last three month Salary Slips ( If Employee )", "1. Online through portal/Travel Agency"],
+    route: "evisa",
+    metaDescription: "why you must apply through an authorised agent or local contact, documents, 30-day stay, SG Arrival Card and timing.",
+    facts: [
+      { label: "Visa Type", value: "Electronic entry visa (tourist, family or business visit)" },
+      { label: "Application", value: "Online to Singapore's ICA through an authorised visa agent or a local contact in Singapore" },
+      { label: "Duration Of Stay", value: "Up to 30 days, decided by the officer on arrival" },
+      { label: "Processing Time", value: "Usually 7–15 working days" },
+      { label: "Arrival Card", value: "SG Arrival Card, free, within 3 days before arrival" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Scan of the passport bio-page",
+      "One recent photograph with white background (35 × 45 mm)",
+      "Completed Form 14A",
+      "CNIC copy",
+      "Bank statement with account maintenance letter",
+      "Employment letter and last three salary slips, or NTN, tax returns and company letterhead",
+      "Return flight booking and hotel booking",
+      "Letter of introduction from a Singapore contact (family or business visits)",
+      POLIO,
+    ],
     description: [
-      "Singapore visa for Pakistani citizens is a necessary document required for those who wish to visit Singapore for either business or leisure purposes. The process of obtaining a Singapore visa is straightforward and can be completed online. Pakistani citizens must provide relevant documents such as passport, travel itinerary, proof of financial support and a recent passport-sized photograph. A letter of invitation from a host in Singapore is also required. The processing time for a Singapore visa for Pakistani citizens is typically within a few working days. Once the visa is approved, it can be collected from the nearest Singaporean embassy or can download from the ICA official website. With a valid Singapore visa, Pakistani citizens can enjoy the city-state’s many attractions, from its vibrant food scene to its bustling shopping districts and iconic landmarks",
-      "This method is called online evisa for Singapore. Singapore Visa for Pakistan ,Unfortunately you can not apply on your own through the portal . Singapore Immigration & checkpoints Authority ( ICA) have given that authority only to local citizens and ICA authorized travel agent. So therefore you must apply through Singaporean national or through a ICA authorized travel agents We can help you for this because we M/S O.S Travel & Tours have the authorized ID from Singapore ICA.O.S Travel & Tours will brings to you the most effective, satisfactory result because we are quick, economical, and Safe.You do not need to send your original documents in hardcopy like Passport, ID , Picture Etc. You will just send us all documents through email. Once you will send us all the documents and payment. We will apply the visa and you will get the reference number within 24 hour.",
-      "This is a traditional way, you have to submit your passport, Pictures, ID, Letter of invitation (LOI) from Singapore, Confirmed Return Air ticket, Visa application, Bank statement, and Visa Fees to Singapore Embassy or Singapore Karachi Consulate in Pakistan. It is very hard and difficult to commentate with consulate if you are living far from the Singapore consulate in Pakistan. Which is only available in Karachi not in other cities of Pakistan. This way takes you a lot of time for applying and waiting. You don’t know how the progress of your application is going on. In addition, you cannot restrain expenses and have to pay the additional cost . So therefore we recommend you that you should apply online from any ICA authorized agent.",
-      ".We Deal in different countries visas like Malaysia Visa , Thailand Visa , Singapore Visa , Indonesia Visa ,China Visa , HongKong Visa , Azerbaijan Visa , Vietnam Visa , Egypt Visa , Nepal Visa , Sri Lanka Visa , Turkey Visa , Kyrgyztan Visa , Tajikistan Visa , Cambodia Visa , Uzbekistan Visa , and many more"
+      "Pakistani citizens cannot file a Singapore visa on their own. The Immigration & Checkpoints Authority (ICA) accepts applications only from an authorised visa agent or a local contact in Singapore, so the choice of agent matters more here than for most Asian destinations.",
+      "Nothing is stuck in your passport. An approved visa is electronic: you print it, travel with it, and the officer at Changi decides your length of stay, up to 30 days for most visitors.",
+      "Singapore looks closely at finances and travel history. A steady bank statement, proof of work and a clear plan carry the file, and earlier trips to Malaysia, the Gulf or Europe help. Some of our clients report getting the visa within two or three days, but plan for the longer time shown here.",
+    ],
+    more: [
+      {
+        h2: "Singapore Trip Ideas for Pakistani Families",
+        list: [
+          "Four nights cover Marina Bay, Gardens by the Bay, Sentosa and Universal Studios.",
+          "Halal food is easy to find around Arab Street, Kampong Glam and Geylang Serai.",
+          "Kuala Lumpur is about one hour away by air, so many families see both countries in one trip.",
+          "Singapore is one of the most expensive stops in the region; budget for hotels first.",
+        ],
+      },
+      {
+        h2: "Singapore With Malaysia: The Order That Works",
+        paragraphs: [
+          "Apply for Singapore first, because an agent must file it and the decision is harder to predict. File the Malaysia e-Visa once your dates are firm. Each country also has its own arrival card. We match the bookings in both applications so the dates never contradict each other.",
+        ],
+      },
+    ],
+    guide: [
+      {
+        h2: "Weak Points in a Singapore Visa File",
+        list: [
+          "A bank balance that appeared just before the application",
+          "No proof of a job, business or studies to return to",
+          "A hotel or flight booking that cannot be verified",
+          "A local contact who does not know the applicant or cannot be reached",
+        ],
+      },
+      {
+        h2: "SG Arrival Card",
+        paragraphs: [
+          "Once the visa is approved, file the SG Arrival Card on the ICA website within three days before you land. It is free, and it is not a visa. Travellers entering from Malaysia by bus need it too.",
+        ],
+      },
     ],
   },
   {
     slug: "kazakhstan",
     name: "Kazakhstan",
-    metaDescription: "Discover the process and requirements for obtaining a Kazakhstan visa for Pakistan. Types of visas available, Fee and Kazakhstan embassy.",
-    facts: [{ label: "Kazakhstan Visa Fee", value: "60 /USD" }, { label: "Visa Validity", value: "30 Days" }, { label: "Visa Category", value: "Single Entry" }, { label: "Duration Of Stay", value: "Stay 30 Days" }, { label: "Processing Time", value: "03 to 5 Working Days" }, { label: "Terms and Conditions", value: "In Case Of Visa Refuse / Rejection Fee and Services Charges Will Not Be Refundable" }, { label: "Telephones", value: "Tel: +92 51 226 29 20 (ext. 107)Fax: +92 51 226 28 06" }, { label: "Email", value: "islamabad@mfa.kz" }, { label: "", value: "Original Passport (minimum 6 months valid)" }, { label: "", value: "Personal Bank statement (6 months)" }],
-    requirements: ["Original Passport { Validity At least 6 Months }", "04 Pictures with White Background { 35mm x 50mm }", "Online visa application", "Bank Statment", "Visa Request Letter", "Return Air Ticket", "Hotel Booking", "Visa Support number from the Ministry of Internal Affairs of Kazakhstan.", "ID Card copy", "Four passport size pictures (white background 33×48 mm size)", "Bank account maintenance covering letter", "Visa Request letter to Embassy (preferably on company letterhead)", "Chamber of commerce certificate", "Police Character certificate", "Air Ticket (reservation only)"],
+    route: "embassy",
+    metaDescription: "invitation number, Embassy of Kazakhstan in Islamabad, documents and timing. Why the e-visa is not open to Pakistanis.",
+    facts: [
+      { label: "Visa Type", value: "Single-entry tourist or business visa (sticker)" },
+      { label: "Submission", value: "Embassy of Kazakhstan, Islamabad, after an invitation is approved in Kazakhstan" },
+      { label: "Duration Of Stay", value: "Up to 30 days" },
+      { label: "Processing Time", value: "About 10–15 working days at the embassy, after the invitation is ready" },
+      { label: "e-Visa", value: "Not open to Pakistani passports" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Invitation (visa support) number approved in Kazakhstan",
+      "Completed visa application form",
+      "Recent photographs with white background",
+      "CNIC copy",
+      "Bank statement (last 6 months) with maintenance letter",
+      "Request letter to the embassy, on company letterhead if employed",
+      "Flight reservation and hotel booking",
+      "Travel insurance",
+      POLIO,
+    ],
     description: [
-      "Kazakhstan e-visa is not available for Pakistani citizens",
-      "Embassy of KazakhstanHouse 11, Street 45, Sector F-8/1, Islamabad, Islamic Republic of Pakistan",
-      "Pakistani citizens need a visa to visit Kazakhstan. Applications require a visa support (invitation) number issued through the Migration Service of the Ministry of Internal Affairs of Kazakhstan, followed by submission to the Embassy of Kazakhstan in Islamabad. O.S Travel & Tours arranges the invitation, prepares your file and handles submission and collection.",
-      "O.S Travel & Tours as the best agent for Kazakhstan visa in Pakistan. They have a team of experts who will guide you through the process and ensure that your application is handled correctly and efficiently.",
-      "We Deal in different countries visas like Malaysia Visa , Thailand Visa , Singapore Visa , Indonesia Visa ,China Visa , HongKong Visa , Azerbaijan Visa , Vietnam Visa , Egypt Visa , Nepal Visa , Sri Lanka Visa , Turkey Visa , Kyrgyztan Visa , Tajikistan Visa , Cambodia Visa , Uzbekistan Visa , and many more"
+      "Kazakhstan runs an e-visa system, but Pakistan is one of the few nationalities it does not cover. Pakistanis need a sticker visa from the Embassy of Kazakhstan in Islamabad, and the embassy accepts the file only after an invitation has been approved in Kazakhstan.",
+      "That invitation is the real first step. A host, a company or a licensed Kazakh tour operator requests it, and you receive a number to quote in your application. O.S Travel & Tours arranges the invitation, prepares the embassy file and handles submission and collection.",
+    ],
+    more: [
+      {
+        h2: "What to See in Kazakhstan",
+        list: [
+          "Almaty: the Medeu ice rink, Shymbulak cable car and Big Almaty Lake",
+          "Charyn Canyon and the Kolsai Lakes, a two-day trip from Almaty",
+          "Astana's modern architecture, best from May to September",
+        ],
+      },
+    ],
+    guide: [
+      {
+        h2: "Kazakhstan Visa Timeline for Pakistanis",
+        ordered: [
+          "Send your passport scan and travel dates so the invitation can be requested.",
+          "Wait for the invitation number. This stage can take longer than the embassy itself.",
+          "We submit the file to the embassy in Islamabad with the number.",
+          "Collect the passport, then buy the final ticket.",
+        ],
+        paragraphs: ["Start at least five to six weeks before travel, and do not pay for non-refundable flights until the visa is issued."],
+      },
     ],
   },
   {
     slug: "indonesia-visa",
     name: "Indonesia",
-    metaDescription: "Discover everything you need to know to get your Indonesia visa for Pakistani citizen. Our guide covers all the requirements and process",
-    facts: [{ label: "Indonesia Visa Fee", value: "105 / USD" }, { label: "Service charges", value: "10 / USD" }, { label: "Visa Validity", value: "03 Months" }, { label: "Visa Category", value: "Single Entry" }, { label: "Duration Of Stay", value: "Stay 1 Months" }, { label: "Processing Time", value: "03-05 Working Days { Varies Case To Case }" }, { label: "ADDRESS", value: "Diplomatic Enclave I Street 5 , Ramna G 5/4 , P.O. Box 1019" }, { label: "EMAIL", value: "islamabad.kbri@kemlu.go.id" }, { label: "PHONE", value: "(+92) (51) 283-2017 to 20" }, { label: "FAX", value: "(+92) (51) 283-2013" }],
-    requirements: ["Original Passport { Validity At least 8 Months }", "04 Pictures with White Background { 35mm x 50mm }", "CNIC Photo Copy", "Bank Accounts Maintenance Letter", "Visa Request Letter", "NTN { National Tax No.} (If Applicable )", "Return Air Ticket", "Covid Vaccine Certificate With Booster Dose", "The processing time for an Indonesia visa for Pakistani citizens can take up to 3 to 5 working days."],
+    route: "evisa",
+    metaDescription: "Bali e-Visa and sticker visa through an authorized agent. USD 2,000 statement rule, 60-day stay, levy and arrival form.",
+    facts: [
+      { label: "Visa Type", value: "Single-entry tourist e-Visa (C1) or sticker visa" },
+      { label: "Application", value: "Online on Indonesia's official e-Visa portal, or by sticker visa through our authorized drop box" },
+      { label: "Visa Validity", value: "Enter within 90 days of issue" },
+      { label: "Duration Of Stay", value: "Up to 60 days" },
+      { label: "Processing Time", value: "Usually 3–7 working days" },
+      { label: "Visa On Arrival", value: "Not available to Pakistani passports" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Colour scan of the passport bio-page",
+      "Recent photograph with white background",
+      "Bank statement for the last 3 months showing at least USD 2,000 or the equivalent",
+      "Confirmed return air ticket",
+      "Hotel booking in Bali, Jakarta or your first stop",
+      "CNIC copy",
+      "Employment letter or business proof",
+      POLIO,
+    ],
     description: [
-      "Indonesia tourist visa is required for Pakistani citizens. The stay is usually short with a period of 60 days and visa expires in 90 days. Tourist visa can extend for two months further in Indonesia .",
-      "We O.S Travel & Tours can help you to issue the online tourist Evisa for Indonesia.",
-      "Indonesia tourist visa is required for Pakistani citizens. The stay is usually short with a period of 60 days and visa expires in 90 days. You can extend Indonesia Business visa up to 8 months further in Indonesia .",
-      "We O.S Travel & Tours can help you to issue the online Business Visit E-visa for Indonesia.",
-      "Indonesia visa for Pakistani citizens is a necessary requirement for those who wish to travel to Indonesia for various reasons such as business, leisure, or visiting family. There are several types of Indonesian visas available to Pakistani citizens. Applying for an Indonesia visa for Pakistani citizens is a simple and straightforward process. You must first submit your visa application along with required documents to the Indonesian embassy in Pakistan. The documents required for an Indonesian visa include a passport with a validity of at least six months, two passport-sized pictures, a confirmed return ticket, and proof of sufficient financial means such as bank statement for the duration of their stay.",
-      "Getting an Indonesia visa through the embassy in Pakistan can be a lengthy and costly process if you do it yourself. However, if you use the services of an authorized travel agency, such as O.S Travel & Tours, the process can be faster and less expensive. O.S Travel & Tours, we are proud to be officially approved by the Indonesian Embassy in Islamabad to process your e‑Visa and sticker visa applications smoothly and securely."
+      "Bali is a favourite with Pakistani honeymooners, and the visa has to be ready before you fly. Indonesia offers a visa on arrival to many nationalities, but Pakistan is not on that list, so you need an approved e-Visa or sticker visa to board.",
+      "The tourist e-Visa allows a single stay of up to 60 days. The key document is a bank statement for the last three months showing at least USD 2,000 or its equivalent in rupees. If a spouse or parent is paying, send their statement with proof of relationship.",
+      "O.S Travel & Tours is an authorized drop box agent for Indonesia, so we can file the e-Visa online or submit a sticker visa in Islamabad.",
+    ],
+    more: [
+      {
+        h2: "Planning Bali From Pakistan",
+        list: [
+          "Flights need at least one stop, usually Kuala Lumpur, Singapore, Bangkok or a Gulf airport, and take about 10–12 hours.",
+          "April to October is the dry season, and July and August are the most expensive months.",
+          "Split the stay between Ubud for rice terraces and the south coast for beaches.",
+          "If you plan to leave the airport during a stop, you need that country's visa too.",
+        ],
+      },
+      {
+        h2: "Bali Tourist Levy",
+        paragraphs: ["Bali charges foreign visitors a separate provincial levy. Pay it online on the official Love Bali website before you fly and keep the QR code with your visa. It is not part of the visa fee."],
+      },
+    ],
+    guide: [
+      {
+        h2: "Bank Statement for an Indonesia Visa",
+        paragraphs: [
+          "The statement covers three months of activity, not one closing figure. A salary that arrives every month and a balance that stays above the limit are stronger than a single large deposit. We check your statement before the fee is paid, because it is not refunded if the visa is refused.",
+        ],
+      },
+      {
+        h2: "Before You Land in Indonesia",
+        list: [
+          "Print the approved e-Visa",
+          "Fill in the All Indonesia arrival declaration online shortly before travel",
+          "Pay the Bali levy if you are going to Bali",
+          "Keep the return ticket and hotel address within reach",
+        ],
+      },
     ],
   },
   {
     slug: "thailand-visa",
     name: "Thailand",
-    metaDescription: "Find out what are the requirements of Thailand eVisa for Pakistan , including documents and processing time. Apply here now",
-    facts: [{ label: "Thailand Tourist Visa Fee", value: "15000 / Pkr" }, { label: "Embassy Fee for tourist visa", value: "13000 / Pkr" }, { label: "Our visa Service Charges", value: "2000 / Pkr" }, { label: "Visa Validity", value: "03 Months" }, { label: "Duration Of Stay", value: "02 Months" }, { label: "Visa Processing Time", value: "08 Working Days" }, { label: "Terms and Conditions", value: "In Case Of Visa Refuse / Rejection Fee and Services Charges Will Not Be Refundable" }, { label: "E-mail", value: "royalthaiembassyislamabad@gmail.com" }, { label: "Website", value: "http://www.thaiembassy.org/islamabad" }, { label: "", value: "Last Six Month Bank Statement" }],
-    requirements: ["Original Passport { Validity At least 6 Months }", "04 Pictures with White Background", "CNIC Photo Copy", "Bank Accounts Maintenance Letter", "NTN { National Tax No.}", "Visa Request Letter", "Confirm Return Air Ticket ( We ‘ll Arrange For You )", "Hotel Booking ( We Can Arrange For You )", "Visa Application Form ( We ‘ll Arrange For You )", "For 3 months and 6 months, multiple visa requirments and other details Click Here. Transit Visa", "Participate in a sports competition.", "To study in government or private educational institution", "to contact a private company.", "to work for a private company.", "Bank statement or proof of earnings (equivalent to 500,000 Pak Rupees for individuals).", "Yes, you are required to show proof of funds amounting to $1,000 USD or the equivalent in Thai Baht."],
+    route: "evisa",
+    metaDescription: "e-Visa through an authorized agent in Islamabad. Documents, proof of residence, 60-day stay, 14-working-day timing and TDAC.",
+    facts: [
+      { label: "Visa Type", value: "Single-entry tourist e-Visa (TR)" },
+      { label: "Application", value: "Online at thaievisa.go.th, to the Royal Thai Embassy Islamabad or the Consulate-General Karachi" },
+      { label: "Visa Validity", value: "3 months from issue" },
+      { label: "Duration Of Stay", value: "Up to 60 days" },
+      { label: "Processing Time", value: "About 14 working days after the fee is received" },
+      { label: "Arrival Card", value: "TDAC, free, within 3 days before arrival" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Scan of the passport bio-page",
+      "Photograph taken within the last 6 months (JPG)",
+      "Proof that you are in Pakistan now, such as a utility bill or rental agreement",
+      "Bank statement (last 6 months) with account maintenance letter",
+      "Confirmed return air ticket",
+      "Hotel bookings for every night",
+      "CNIC copy",
+      "Employment letter, or NTN and business registration",
+      "Visa request letter with your itinerary",
+      POLIO,
+    ],
     description: [
-      "Great news! Starting January 1, 2025, Thailand eVisa will be available for Pakistani citizens. This new online eVisa platform will simplify the visa application process, allowing you to apply online without the need to submit your passport or original documents in person.",
-      "O.S. Travel and Tours, authorized by the Thailand Embassy in Islamabad, will handle your eVisa application. This means you can avoid the hassle of applying yourself and focus on planning your exciting trip to Thailand. Keep an eye out for updates on the eVisa service launch, and remember, we’ve got you covered when it does.",
-      "In the meantime, Pakistani citizens can still obtain a visa through the Thailand Embassy in Pakistan. Enjoy your upcoming travels!",
-      "Plots No.1 – 20 Diplomatic Enclave-1Sector G-5/4 Islamabad, Pakistan",
-      "Tel. (92-51) 8431270 – 80 For Visa Section Ext. 1122,1166",
-      "Monday to Friday 9.00-12.00 hrs. and 14.00 -17.00 hrs."
+      "Since 1 January 2025 Thai visas for people in Pakistan are applied for online. You no longer hand in your passport: documents are uploaded to Thailand's official e-Visa website, the fee is paid, and the approved visa arrives by email.",
+      "Two rules catch people out. You must be physically in Pakistan during the whole application and upload proof of it. The embassy also rejects any file with a fake ticket or hotel booking, and says it may blacklist both the applicant and the agent. We use only real, verifiable bookings.",
+      "O.S Travel & Tours is an authorized drop box agent for Thailand. The embassy also lets you apply yourself on the official website; clients use us to have the documents checked and to avoid a refusal over a small mismatch.",
+    ],
+    more: [
+      {
+        h2: "Thailand Itineraries to Consider",
+        list: [
+          "Bangkok and Pattaya, 5–6 nights: the simplest first trip, with a two-hour road transfer",
+          "Bangkok and Phuket, 7 nights: city and beach, with a domestic flight of about 90 minutes",
+          "Phuket and Krabi, 7 nights: islands and boat trips, best from November to March",
+        ],
+        paragraphs: ["A direct flight from Pakistan to Bangkok takes about five hours. Schedules change by season, so ask us for current options."],
+      },
+      {
+        h2: "How the Thailand e-Visa Fee Is Paid",
+        paragraphs: ["In the Islamabad jurisdiction, the Thai government fee is paid at the embassy after the online form is complete. It is not refunded after a refusal or a withdrawal. Our price is shown above; ask us on WhatsApp exactly what it covers before you pay."],
+      },
+    ],
+    guide: [
+      {
+        h2: "Why Thailand Visas Are Refused",
+        list: [
+          "Hotel names or dates that differ between the form, the bookings and the cover letter",
+          "No proof of current residence in Pakistan",
+          "A bank statement with little activity or one sudden deposit",
+          "Tickets or hotel vouchers the embassy cannot verify",
+        ],
+      },
+      {
+        h2: "Printing the e-Visa and Filing the TDAC",
+        paragraphs: [
+          "The Thai embassy says mobile copies of the e-Visa are not accepted, so print it. You show it at check-in in Pakistan and again to immigration in Thailand. Within three days before arrival, fill in the free Thailand Digital Arrival Card (TDAC) on the official immigration website.",
+        ],
+      },
     ],
   },
   {
     slug: "azerbaijan-visa",
     name: "Azerbaijan",
-    metaDescription: "Azerbaijan Visa for Pakistani Citizen Step by Step Guide Line, Requirements and process for Azerbaijan online evisa. Apply Here",
-    facts: [{ label: "Azerbaijan Visa Fee", value: "8000 /Pkr" }, { label: "Visa Validity", value: "1 Months" }, { label: "Visa Category", value: "Single Entry" }, { label: "Duration Of Stay", value: "Each Stay 1 Months" }, { label: "Processing Time", value: "10-15 Working Days" }, { label: "Terms and Conditions", value: "In Case Of Visa Refuse / Rejection Fee and Services Charges Will Not Be Refundable" }, { label: "Azerbaijan eVisa Validity", value: "35 Days" }, { label: "eVisa Category", value: "Single Entry" }, { label: "Processing Time", value: "3 – 5 Working Days" }, { label: "", value: "Last Six Month Bank Statement" }],
-    requirements: ["Original Passport { Validity At least 6 Months }", "04 Pictures with White Background { 35mm x 50mm }", "CNIC Photo Copy", "Bank Accounts Maintenance Letter", "Visa Request Letter", "Invitation Letter From Azerbaijan Telex", "NTN { National Tax No.} (If Applicable )", "Return Air Ticket"],
+    route: "evisa",
+    metaDescription: "Baku e-visa, normal and urgent. Documents, 30-day stay, the 15-day registration rule and flights from Pakistan.",
+    facts: [
+      { label: "Visa Type", value: "Single-entry tourist e-Visa (ASAN)" },
+      { label: "Application", value: "Online on the official ASAN Visa portal (evisa.gov.az)" },
+      { label: "Duration Of Stay", value: "Up to 30 days" },
+      { label: "Processing Time", value: "About 3–5 working days; an urgent option is available" },
+      { label: "Registration", value: "Needed if you stay more than 15 days" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Colour scan of the passport bio-page",
+      "CNIC scan",
+      "Address of your hotel in Azerbaijan",
+      "Email address and phone number",
+      "Return air ticket and hotel booking (carried for check-in and arrival)",
+      "Proof of funds for the trip",
+      POLIO,
+    ],
     description: [
-      "Passport 1st & 2nd Page Scan Copy { Validity At least 6 Months }",
-      "Phone:+9251-260-07-04; +9251-260-07-03Fax:+9251 260-07-20email:islamabad@mission.mfa.gov.az",
-      "Azerbaijan visa for Pakistani citizen are required visa. The type of visa required will depend on the purpose of your visit, such as tourism, business, or work. As a pakistani national you can get the sticker visa from embassy and evisa through online portal. Azerbaijan sticker visa is a hard way to get the visa.",
-      "Yes,Pakistan has been added once again to the eligible countries list, all Pakistani visitors wishing to travel to Azerbaijan will need to apply the evisa first. You can apply through O.S Travel & Tours Islamabad.",
-      "Pakistani citizens with an Azerbaijan eVisa will be able to stay in the Azerbaijan for a maximum of 30 days in Total and they have a Single Entry.",
-      "Online Application Form, Passport first page scan , ID Card Scan."
+      "Azerbaijan has one of the lightest visa processes open to Pakistanis. The ASAN e-Visa needs little more than a passport scan and a hotel address, and it usually arrives in three to five working days. If you are leaving this week, the urgent service costs more but is issued much faster.",
+      "A direct flight to Baku takes about three and a half hours, which makes it a realistic long-weekend trip. The old sticker visa through the embassy is rarely worth the extra time.",
+      "Apply only on evisa.gov.az or through an agent you trust. Look-alike websites sell the same visa for several times the official fee.",
+    ],
+    more: [
+      {
+        h2: "Normal or Urgent Azerbaijan e-Visa?",
+        paragraphs: ["Choose normal processing if you have a week or more. Choose urgent only when the flight is a few days away: the visa is the same, and you are paying for speed. Check the name and passport number carefully in either case, because a mistake can mean a new application and a new fee."],
+      },
+      {
+        h2: "Five Days in Azerbaijan",
+        list: [
+          "Baku Old City, the Flame Towers and the seaside boulevard",
+          "Gobustan rock carvings and mud volcanoes, a half-day trip",
+          "Gabala or Shahdag for mountains, and for snow in winter",
+          "Tbilisi in Georgia as an add-on; Georgia has its own entry rules",
+        ],
+      },
+    ],
+    guide: [
+      {
+        h2: "Staying More Than 15 Days in Azerbaijan",
+        paragraphs: [
+          "Foreign visitors who stay longer than 15 days must be registered with the State Migration Service. Hotels normally do this for their guests. If you rent an apartment or stay with friends, ask the host to register you, because people who miss it can be fined on departure.",
+        ],
+      },
+      {
+        h2: "Mistakes That Delay an Azerbaijan e-Visa",
+        list: [
+          "Entering the surname and given names in the wrong boxes",
+          "A blurred scan with the machine-readable lines cut off",
+          "An arrival date earlier than the visa start date",
+          "Paying a copycat website instead of the official portal",
+        ],
+      },
     ],
   },
   {
     slug: "nepal",
     name: "Nepal",
-    metaDescription: "How to obtain a Nepal visit visa from Pakistan hassle-free. Find the latest application process, requirements and Nepal embassy Address.",
-    facts: [{ label: "Nepal Visa Fee", value: "15,000 /Pkr" }, { label: "Visa Validity", value: "30 Days" }, { label: "Visa Category", value: "Single Entry" }, { label: "Duration Of Stay", value: "Stay 30 Days" }, { label: "Processing Time", value: "03 to 5 Working Days" }, { label: "Terms and Conditions", value: "In Case Of Visa Refuse / Rejection Fee and Services Charges Will Not Be Refundable" }, { label: "Telephones", value: "Tel: (+92-51) 2610317, 2610318 Fax: (+92-51) 2610320" }, { label: "Email", value: "eonislamabad@mofa.gov.np, eonislamabad@gmail.com" }, { label: "", value: "Original Passport (minimum 6 months valid)" }, { label: "", value: "Personal Bank statement (6 months)" }],
-    requirements: ["Original Passport { Validity At least 6 Months }", "04 Pictures with White Background { 35mm x 50mm }", "Online visa application", "Bank Statment", "Visa Request Letter", "Return Air Ticket", "Hotel Booking", "ID Card copy", "Four passport size pictures (white background 33×48 mm size)", "Bank account maintenance covering letter", "Visa Request letter to Embassy (preferably on company letterhead)", "Chamber of commerce certificate", "Police Character certificate", "Official invitation letter from Nepal Ministry", "Air Ticket (reservation only)"],
+    route: "voa",
+    metaDescription: "visa on arrival in Kathmandu, one free 30-day visa a year for Pakistanis, online form and embassy option in Islamabad.",
+    facts: [
+      { label: "Visa Type", value: "Tourist visa on arrival, or in advance from the Embassy of Nepal, Islamabad" },
+      { label: "Free Visa", value: "One free 30-day tourist visa per calendar year for Pakistani passports" },
+      { label: "Duration Of Stay", value: "30 days on the free visa; paid visas and extensions are available" },
+      { label: "Processing Time", value: "3–5 working days through the embassy; no wait for the visa on arrival" },
+      { label: "Where", value: "Tribhuvan International Airport, Kathmandu" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Completed online arrival form (Nepal Department of Immigration)",
+      "Recent photograph",
+      "Return air ticket",
+      "Hotel booking or host's address in Nepal",
+      "Money for the trip, and US dollars if a visa fee applies",
+      "Transit visa for the connecting country, if you leave the airport there",
+      POLIO,
+    ],
     description: [
-      "Nepal e-visa is not available for Pakistani citizens",
-      "Embassy of Nepal House No. 6 Gomal Road, Sector E-7, Islamabad Pakistan",
-      "If you are a Pakistani traveler looking to explore Nepal’s beautiful landscapes, vibrant culture, and friendly people, you are in the right place. We are here to help you with the important details about getting your Nepal visa for Pakistan. Nepal visa requirements from Pakistan can be different according to the travel purpose and duration of stay. Here we are going to share some important type of documents required for Nepal visa from Pakistan.For document requirements, please visit the ‘Visa Requirements’ section located on the top left side.",
-      "O.S Travel & Tours as the best agent for Nepal visa in Pakistan. They have a team of experts who will guide you through the process and ensure that your application is handled correctly and efficiently.",
-      "As a trusted, authorized, O.S Travel & Tours offers hassle-free visa application services for Pakistani citizens.From guiding you through the embassy’s online visa form to preparing and submitting your documents, our experienced team ensures efficient processing and clear communication.Enjoy government-standard visa fees with honest service pricing and reliable delivery within 3–5 business days.",
-      ".We Deal in different countries visas like Malaysia Visa , Thailand Visa , Singapore Visa , Indonesia Visa ,China Visa , HongKong Visa , Azerbaijan Visa , Vietnam Visa , Egypt Visa , Nepal Visa , Sri Lanka Visa , Turkey Visa , Kyrgyztan Visa , Tajikistan Visa , Cambodia Visa , Uzbekistan Visa , and many more"
+      "The Embassy of Nepal in Islamabad confirms that Pakistani passport holders can get a visa on arrival, and that a 30-day tourist visa is free once in each calendar year. You pay only for further visits in the same year.",
+      "So why do some travellers still arrange the visa first? Most trips involve a connecting airport, and some travellers prefer to have the visa in hand before they check in. An embassy visa settles that before you leave. We will tell you honestly if you don't need it.",
+    ],
+    more: [
+      {
+        h2: "Visa on Arrival or Embassy Visa?",
+        compare: {
+          head: ["", "On arrival", "Embassy, before travel"],
+          rows: [
+            ["Cost", "30 days free once each year", "Our service price applies"],
+            ["Time", "Queue at Kathmandu airport", "A few working days in Islamabad"],
+            ["Best for", "Tourists with a hotel and return ticket", "Complicated connections, groups, first-time travellers"],
+          ],
+        },
+      },
+      {
+        h2: "When to Go to Nepal",
+        paragraphs: ["October and November have the clearest mountain views; March and April are warmer, with rhododendrons in bloom. Everest and Annapurna treks need separate permits, which your trekking company arranges."],
+      },
+    ],
+    guide: [
+      {
+        h2: "Getting the Nepal Visa on Arrival: Step by Step",
+        ordered: [
+          "Fill in the online form on the immigration website shortly before you fly and save the receipt.",
+          "At Kathmandu airport, go to the visa counter with your passport, form and photo.",
+          "Tell the officer it is your first visit this calendar year, so the free visa applies.",
+          "Collect the visa and continue to immigration.",
+        ],
+      },
     ],
   },
   {
     slug: "egypt-visa",
     name: "Egypt",
-    metaDescription: "A step-by-step guide on how to get an Egypt visa for Pakistani Citizen. Learn about the application process, required documents, and tips.",
-    facts: [{ label: "Egypt Visa Fee", value: "20000 /Pkr" }, { label: "Visa Validity", value: "3 Months" }, { label: "Visa Category", value: "Single Entry" }, { label: "Duration Of Stay", value: "Max 1 Months ( Depend On Your Schedule & Embassy )" }, { label: "Processing Time", value: "4- 6 Weeks Working Days { Varies Case to Case }" }, { label: "Terms and Conditions", value: "In Case Of Visa Refuse / Rejection Fee and Services Charges Will Not Be Refundable" }, { label: "ADDRESS", value: "Plot no. 38-51, UN Boulevard, Diplomatic Enclave , P.O. Box 2088, Ramna 5-4," }, { label: "EMAIL", value: "Egynet@isb.comsats.net.pk" }, { label: "PHONE", value: "+92 (51) 2209072 or 2209082" }, { label: "FAX", value: "(+92) 51 2279552" }],
-    requirements: ["Original Passport { Validity At least 6 Months }", "04 Pictures with White Background { 35mm x 50mm }", "CNIC Photo Copy", "Bank Accounts Maintenance Letter", "Visa Request Letter", "Invitation Letter From Egypt or Hotel Booking", "NTN { National Tax No.} (If Applicable )", "Return Air Ticket", "Dengue test", "This type of visa is for tourists who want to visit Egypt for tourisum purposes", "Business Visa", "Transit Visa", "Student Visa"],
+    route: "embassy",
+    metaDescription: "embassy tourist visa from Islamabad, documents and 4–6 week timing. When a US, UK or Schengen visa makes it easier.",
+    facts: [
+      { label: "Visa Type", value: "Single-entry tourist visa" },
+      { label: "Submission", value: "Embassy of Egypt, Islamabad" },
+      { label: "Visa Validity", value: "Usually 3 months" },
+      { label: "Duration Of Stay", value: "Up to 30 days" },
+      { label: "Processing Time", value: "Usually 4–6 weeks" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Recent photographs with white background",
+      "CNIC copy",
+      "Bank statement with account maintenance letter",
+      "Hotel bookings, Nile cruise booking or an invitation from Egypt",
+      "Return air ticket",
+      "Employment letter, or NTN and business registration",
+      "Visa request letter with a day-by-day plan",
+      POLIO,
+    ],
     description: [
-      "Egypt visa for Pakistani citizens is a requirement for those wishing to visit Egypt for tourism, work or business purposes.Egypt is a popular tourist destination with an ancient history, majestic structures, and breathtaking natural scenery, Egypt is a admired tourist destination. Pakistani nationals can apply for an Egypt visa By walk in to the consulate in Karachi or the embassy in Islamabad. Obtaining an Egypt visa as a Pakistani citizen is not a easy process. By choosing a reputable travel agent like O.S Travel and Tours, you can ensure a hassle-free and enjoyable trip to Egypt. There are several types of Egypt visas available for Pakistani citizens, depending on the purpose and length of your visit.",
-      "Why Choose for O.S Travel & Tours to Apply for an Egypt Visa?",
-      "O.S Travel and Tours is a wise choice if you’re seeking for a dependable and effective travel agency to assist you with your Egypt visa. O.S Travel & Tours, a company with years of experience in the travel business, provides a variety of services to assist you in organizing and planning your trip, such as assistance with obtaining visas, flight reservations, and travel insurance. Our team of professionals will walk you through every step of the visa application procedure and make sure you have all the paperwork and information required to submit a successful application",
-      ".We Deal in different countries visas like Malaysia Visa , Thailand Visa , Singapore Visa , Indonesia Visa ,China Visa , HongKong Visa , Azerbaijan Visa , Vietnam Visa , Egypt Visa , Nepal Visa , Sri Lanka Visa , Turkey Visa , Kyrgyztan Visa , Tajikistan Visa , Cambodia Visa , Uzbekistan Visa , and many more",
-      "If you’re a Pakistani citizen planning to visit Egypt, here’s the procedure to obtain a visa.",
-      "Obtain an Egyptian visa application form from the Egyptian embassy or consulate in Pakistan. We will fill out the visa form on your behalf."
+      "Pakistani tourists apply for Egypt through the embassy in Islamabad, and it takes longer than most holiday visas. Four to six weeks is normal, so Egypt suits people who plan early.",
+      "If you already hold a valid US, UK or Schengen visa, you may qualify for an easier route on arrival. The conditions change, so send us a copy of the visa and we will check before you file anything.",
+    ],
+    more: [
+      {
+        h2: "A First Trip to Egypt",
+        list: [
+          "Cairo and Giza, 3 nights: the Pyramids, the Grand Egyptian Museum and Islamic Cairo",
+          "Luxor and Aswan, 4 nights: temples and a Nile cruise",
+          "Sharm El Sheikh or Hurghada, 3 nights: Red Sea beaches",
+        ],
+        paragraphs: ["October to April is the comfortable season. Summer in Luxor and Aswan is extremely hot."],
+      },
+    ],
+    guide: [
+      {
+        h2: "Making an Egypt Visa File Stronger",
+        paragraphs: ["A confirmed Nile cruise or tour booking gives the embassy a dated plan it can check. Match it with hotel bookings in Cairo and a return ticket, and explain in the request letter who is paying. If you have no travel history, add stronger proof of your job, business or family in Pakistan."],
+      },
     ],
   },
   {
     slug: "vietnam-visa",
     name: "Vietnam",
-    metaDescription: "Vietnam visa for Pakistani citizen. Step by Step Guide Line including the necessary documents and procedures for Indonesia visa.",
-    facts: [{ label: "Vietnam Visa Fee", value: "25,000 /Pkr" }, { label: "Visa Validity", value: "15 Days" }, { label: "Visa Category", value: "Single Entry" }, { label: "Duration Of Stay", value: "Stay 30 Days" }, { label: "Processing Time", value: "07 Working Days" }, { label: "Terms and Conditions", value: "In Case Of Visa Refuse / Rejection Fee and Services Charges Will Not Be Refundable" }, { label: "", value: "Last Six Month Bank Statement" }],
-    requirements: ["Original Passport { Validity At least 6 Months }", "04 Pictures with White Background { 35mm x 50mm }", "Visa Approval Letter from Vietnam", "CNIC Photo Copy", "Bank Accounts Maintenance Letter", "Visa Request Letter", "NTN { National Tax No.} (If Applicable )", "Return Air Ticket"],
+    route: "evisa",
+    metaDescription: "e-visa up to 90 days or sticker visa through an authorized agent. USD 25 fee, documents, entry ports and processing time.",
+    facts: [
+      { label: "Visa Type", value: "e-Visa, single or multiple entry, or a sticker visa" },
+      { label: "Application", value: "Online at evisa.gov.vn, or by sticker visa through our authorized drop box in Islamabad" },
+      { label: "Visa Validity", value: "e-Visa: up to 90 days, for the dates you request" },
+      { label: "Duration Of Stay", value: "Up to 90 days on the e-Visa" },
+      { label: "Processing Time", value: "Officially about 3 working days; allow 7" },
+      { label: "Official e-Visa Cost", value: "USD 25 single entry, USD 50 multiple entry" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Colour scan of the passport bio-page",
+      "Portrait photo, 4 × 6 cm, white background, no glasses",
+      "Travel dates and the airport where you will enter",
+      "Hotel address in Vietnam",
+      "Return air ticket and hotel booking",
+      "CNIC copy and bank statement (for our file check and sticker visas)",
+      "Approval letter from a Vietnamese host or company (sticker visa only)",
+      POLIO,
+    ],
     description: [
-      "Vietnamese visa is a kind of travel documents granted by Vietnamese competent authorities, providing permission to travel to and enter Vietnam. An electronic visa (E-visa) is one of visa types issued to foreigners by Vietnamese Immigration Department via electronic system. Vietnam E-visa is valid for maximum of 30 days, single entry.",
-      "Outside Vietnam foreigners who want to enter Vietnam can personally apply for E-visa or through the inviting/guaranteeing agencies and organizations-visa fee is paid via electronic payment gateway as prescribed by the Immigration Department. The fee will not be refunded if the application is refused.",
-      "As a Pakistani citizen, it is mandatory to have a Vietnam visa to enter the country. The process of getting a Vietnam visa can be confusing, but with the right guidance, it can be a straightforward process. O.S Travel & Tour is proud to offer the official drop box service for the Vietnam embassy. We have an officially approved Drop Box from Vietnam Embassy Islamabad Pakistan. making the visa application process quick, easy, and stress free. With years of experience in the travel industry,Visa processing and a commitment to customer satisfaction, O.S Travel & Tour is the best option for anyone seeking a Vietnam visa.Let us take care of the paperwork so you can focus on enjoying all that Vietnam has to offer.",
-      "At O.S Travel & Tours, we’re proud to be an embassy-endorsed visa service provider in Islamabad. With verified authorization, we guide you through each step: document collection, visa application, submission to the Vietnamese Embassy and streamline your e‑Visa or Visa, and tracking until final visa approval.Benefit from fixed costs, embassy-level accuracy, and a turnaround of typically 7 working days—all without surprises. Apply through a trusted, authorized agent and travel with peace of mind.",
-      "Contact us today to get started! 📞 0333‑5542877",
-      "Visa invitation letter is mandatory for Pakistani citizens to obtain a Vietnam visa, whether they are applying through an embassy or consulate or through a visa agency. This letter is an official document that is issued by a sponsor in Vietnam, such as a hotel or a company, and it confirms that the sponsor is inviting the Pakistani citizen to Vietnam and is willing to take responsibility for them during their stay in the country. This letter is required as part of the visa application process and is necessary to prove the purpose of the trip and the applicant’s ability to support themselves while in Vietnam. It’s important to mention it as it is one of the mandatory document to get Vietnam visa for Pakistani."
+      "Vietnam opened its e-visa to every nationality in August 2023, and Pakistanis can now stay up to 90 days on one application. The government fee is USD 25 for a single entry or USD 50 for multiple entries, and it is not refunded if the visa is refused.",
+      "The sticker visa still exists for travellers who need it, for example for a business invitation or an entry point the e-visa does not cover. It requires an approval letter from Vietnam. O.S Travel & Tours is an authorized drop box agent for the Embassy of Vietnam in Islamabad and handles both.",
+      "Vietnam is good value once you arrive. The flight, with one stop, is usually the largest cost of the trip.",
+    ],
+    more: [
+      {
+        h2: "Vietnam e-Visa or Sticker Visa?",
+        table: [
+          { label: "Holiday with fixed dates", value: "e-Visa, single entry" },
+          { label: "Vietnam, then Cambodia, then back to Vietnam", value: "e-Visa, multiple entry" },
+          { label: "Business visit with a Vietnamese sponsor", value: "Sticker visa with approval letter, or an e-Visa if the sponsor agrees" },
+          { label: "Phu Quoc island only, flying in from abroad", value: "A 30-day visa exemption exists; check the conditions before you rely on it" },
+        ],
+      },
+      {
+        h2: "One Week in Vietnam",
+        list: [
+          "Hanoi and a Ha Long Bay cruise, 3–4 nights",
+          "Da Nang and Hoi An for beaches and the old town, 3 nights",
+          "Ho Chi Minh City and the Mekong Delta for a second trip",
+          "Halal restaurants are easiest to find in Ho Chi Minh City, Hanoi and Da Nang",
+        ],
+      },
+    ],
+    guide: [
+      {
+        h2: "Filling In the Vietnam e-Visa Without Mistakes",
+        list: [
+          "Copy your name exactly as it appears in the passport, including middle names.",
+          "Pick the airport where you will really land, because the e-visa names your entry point.",
+          "Request dates a few days wider than your trip in case a flight moves.",
+          "Use evisa.gov.vn. Private websites with similar names add their own charges.",
+        ],
+      },
+      {
+        h2: "Do Pakistanis Need an Invitation Letter for Vietnam?",
+        paragraphs: ["Not for the tourist e-visa. An approval letter from Vietnam is needed for a sticker visa and some business visits. Older guides say every Pakistani needs one; they were written before the e-visa opened to all nationalities."],
+      },
     ],
   },
+  // ── Central Asia ──────────────────────────────────────────────────────────
   {
     slug: "tajikistan-visa",
     name: "Tajikistan",
-    metaDescription: "Learn about the requirements for Tajikistan visa for Pakistani citizen, including documents, fees, and processing time. Apply here",
-    facts: [{ label: "Tajikistan Visa Fee", value: "10,500 / Pkr" }, { label: "Visa Validity", value: "3 Months" }, { label: "Visa Category", value: "Single Entry" }, { label: "Duration Of Stay", value: "Stay 45 Days" }, { label: "Processing Time", value: "07-10 Working Days" }, { label: "Terms and Conditions", value: "In Case Of Visa Refuse / Rejection Fee and Services Charges Will Not Be Refundable" }, { label: "ADDRESS", value: "House# 295, Street# 35, F 11/3, Islamabad 44000, Pakistan" }, { label: "EMAIL", value: "tajemb_islamabad@inbox.ru, info@tajikembassy.pk" }, { label: "PHONE", value: "(0092) 051-2293462" }, { label: "FAX", value: "(0092) 051-2299710" }],
-    requirements: ["Original Passport { Validity At least 6 Months }", "04 Pictures with White Background { 35mm x 50mm }", "CNIC Photo Copy", "Bank Accounts Maintenance Letter", "Visa Request Letter", "NTN { National Tax No.} (If Applicable )", "Return Air Ticket", "Ivitation Letter", "Id Card Scan Copy", "1 White Background Picture", "Tajikistan evisa through online portal"],
+    route: "evisa",
+    metaDescription: "e-visa for Dushanbe and the Pamir Highway, GBAO permit, documents and timing. Applied online from Islamabad.",
+    facts: [
+      { label: "Visa Type", value: "Single-entry tourist e-Visa" },
+      { label: "Application", value: "Online on Tajikistan's official e-Visa portal (evisa.tj)" },
+      { label: "Duration Of Stay", value: "Up to 60 days, as printed on the visa" },
+      { label: "Processing Time", value: "About 7–10 working days" },
+      { label: "Pamir Permit", value: "GBAO permit, requested on the same form" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Colour scan of the passport bio-page",
+      "Recent photograph with white background",
+      "CNIC scan",
+      "Travel dates and address in Tajikistan",
+      "Return ticket or onward route",
+      "GBAO permit request, if you will enter the Pamirs",
+      POLIO,
+    ],
     description: [
-      "O.S Travel & Tours Islamabad Can Help You to procced Online Evisa for Tajikistan .",
-      "If you are a Pakistani citizen and want to visit Tajikistan. Obtaining your Tajikistan visa is one of the first things you must do. In this page, we will cover everything about the Tajikistan visa for Pakistani citizens. Like visa process, required documents, fees, duration of visa and stay."
+      "Only the narrow Wakhan Corridor separates Tajikistan from Pakistan, yet few Pakistanis have seen it. The e-visa is applied for online and covers Dushanbe, the Fann Mountains and Iskanderkul.",
+      "The Pamir Highway is different. It runs through the Gorno-Badakhshan region, which needs a GBAO permit on top of the visa. Tick that box in the original application, because adding it later usually means applying again.",
+    ],
+    more: [
+      {
+        h2: "Seasons and Routes in Tajikistan",
+        paragraphs: ["June to September is the travel season; snow closes high passes for much of the year. A short trip can stay around Dushanbe and Iskanderkul. The Pamir Highway from Dushanbe to Osh in Kyrgyzstan needs at least eight days, a hired vehicle and visas for both countries."],
+      },
+    ],
+    guide: [
+      {
+        h2: "GBAO Permit: Do You Need It?",
+        table: [
+          { label: "Dushanbe, Khujand, Iskanderkul, Fann Mountains", value: "No permit needed" },
+          { label: "Khorog, Murghab, Wakhan Valley, Pamir Highway", value: "GBAO permit needed" },
+        ],
+      },
     ],
   },
   {
     slug: "kyrgyzstan-visa",
     name: "Kyrgyzstan",
-    metaDescription: "Kyrgyzstan visa for Pakistani citizen. Step by Step guide line including necessary documents, visa fee and procedures to follow.",
-    facts: [{ label: "Embassy Address", value: "House No.12, 33 Street, Sector F-8/1, Islamabad, Pakistan" }, { label: "Phone", value: "+ (92 51) 2250010, 2250020" }, { label: "Fax", value: "+ (92 51) 2250030" }, { label: "Emergency Phone", value: "+(92) 333 5070460" }, { label: "Email Address", value: "kgembassy.pk@mfa.gov.kg" }, { label: "Working hours", value: "09.00 – 18:00, Monday – Friday." }, { label: "Visa Fee Payment Receipt", value: "Visa fee payment receipt." }, { label: "Passport Bio Page (Scan Copy)", value: "Passport first page Scan copy" }],
-    requirements: ["A completed visa application form.", "Proof of travel arrangements, such as a flight itinerary or hotel reservation.", "Proof of sufficient funds to cover your stay in Kyrgyzstan.", "A letter of invitation from a Kyrgyzstan-based organization, if applicable.", "ID Card Copy", "Picture with white background", "Hotel booking", "Return air ticket booking", "Invitation Letter"],
+    route: "evisa",
+    metaDescription: "Bishkek visit visa for tourists and parents of students. e-Visa, embassy route, documents, processing and stay.",
+    facts: [
+      { label: "Visa Type", value: "Tourist or guest visa: e-Visa or embassy sticker" },
+      { label: "Application", value: "Online on the official Kyrgyz e-Visa portal, or at the Embassy of Kyrgyzstan, Islamabad" },
+      { label: "Duration Of Stay", value: "30 to 60 days, depending on the visa issued" },
+      { label: "Processing Time", value: "About 5–10 working days" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Colour scan of the passport bio-page",
+      "Recent photograph with white background",
+      "CNIC copy",
+      "Hotel booking, or invitation from a host in Kyrgyzstan",
+      "Return air ticket",
+      "Bank statement",
+      "Student's university letter and card (parents visiting a student)",
+      POLIO,
+    ],
     description: [
-      "A letter of invitation from a Kyrgyzstan-based organization, if applicable.",
-      "Operation hours are subject to change due to Covid-19 situation. Prior enquiry by phone is required",
-      "If you are a Pakistani citizen and planning to travel to Kyrgyzstan.you will need to do is obtain a visa.There are two options available to you.applying for a visa at the Kyrgyz embassy or obtaining an eVisa online.",
-      "Applying for a Kyrgyz visa from the embassy is not a straightforward process.By submit your passport, a passport-sized pictures, and an application form. You can also be asked to submit additional paperwork, such as verification of your trip plans or financial support for your stay in Kyrgyzstan and the most importent visa invitation letter from Kyrgyzstan. It’s recommended to apply well in advance of your intended travel dates because the processing time for visas can vary based on the embassy’s demand.",
-      "Alternatively, Pakistani citizens can also apply for an eVisa for Kyrgyzstan.The eVisa application process is entirely online and can be completed from the comfort of your own home.Without an expert with small mistake the visa could be reject so therfore we suggest that O.S Travel & Tours is one of the best travel agency in Islamabad Pakistan for Kyrgyzstan visa.",
-      "An invitation letter is typically required as part of the visa application process for pakistani national."
+      "Two kinds of Pakistani visitor travel to Kyrgyzstan: tourists heading for the lakes and mountains, and parents visiting children who study in Bishkek. The documents differ, so tell us which you are.",
+      "The e-visa is applied for online, but some applicants are asked for an invitation or directed to the embassy in Islamabad. Pakistanis who hold a residence permit from a Gulf country may have an easier route. We check your case before you pay the fee.",
+    ],
+    more: [
+      {
+        h2: "Where to Go in Kyrgyzstan",
+        list: [
+          "Ala-Archa National Park, about an hour from Bishkek",
+          "Issyk-Kul, a vast mountain lake with summer resorts",
+          "Song-Kol for yurt stays and horse riding from June to September",
+        ],
+      },
+    ],
+    guide: [
+      {
+        h2: "Visiting a Son or Daughter Studying in Bishkek",
+        paragraphs: ["Attach the student's enrolment letter, student card and Kyrgyz visa or residence copy, together with an FRC that proves the relationship. These documents explain the purpose of the trip far better than a hotel booking does."],
+      },
     ],
   },
   {
     slug: "uzbekistan-visa",
     name: "Uzbekistan",
-    metaDescription: "Uzbekistan Visa for Pakistani Citizen Step by Step guide Line. fees, costs and process. Uzbekistan Embassy address in Islamabad Pakistan",
-    facts: [{ label: "Visa Validity", value: "1 Months" }, { label: "Category", value: "Single Entry" }, { label: "Duration Of Stay", value: "As per your request" }, { label: "Processing Time", value: "12-15 Working Days" }, { label: "Terms and Conditions", value: "In Case Of Visa Refuse / Rejection Fee and Services Charges Will Not Be Refundable" }, { label: "Email", value: "uzbekembassy@gmail.com" }, { label: "Phone", value: "+92 51 2264746" }, { label: "Work time", value: "Mon-Fri, 9:00 – 16:00" }, { label: "", value: "Last Six Month Bank Statement" }],
-    requirements: ["Original Passport { Validity more then 06 Months }", "04 Pictures with White Background { 35mm x 50mm }", "Bank Accounts Maintenance Letter", "NTN { National Tax No.}", "Visa Request Letter", "CNIC Photo Copy", "Return Air Ticket", "Visa form duly fill", "Telex from Uzbekistan", "Tourist visa", "business visa"],
+    route: "embassy",
+    metaDescription: "Tashkent and Samarkand tourist visa: telex invitation, embassy submission in Islamabad, documents and timing.",
+    facts: [
+      { label: "Visa Type", value: "Single-entry tourist or business visa" },
+      { label: "Submission", value: "Embassy of Uzbekistan, Islamabad, with a telex (invitation) approved in Tashkent" },
+      { label: "Duration Of Stay", value: "Up to 30 days, for the dates requested" },
+      { label: "Processing Time", value: "About 12–15 working days including the telex" },
+      { label: "e-Visa", value: "Reports conflict for Pakistani passports; we check the official portal for you" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Telex / invitation from Uzbekistan (we arrange it)",
+      "Completed visa form",
+      "Recent photographs with white background",
+      "CNIC copy",
+      "Bank statement with account maintenance letter",
+      "Employment letter or NTN",
+      "Return air ticket and hotel bookings",
+      POLIO,
+    ],
     description: [
-      "Uzbekistan Visa Fee : 85 /USD the embassy fee only not include the telex and our services charges .",
-      "Uzbekistan E -visa not available for Pakistani national Yet",
-      "Pakistan is not on the list of eligible countries for visa exemption or electronic visas, which means that the embassy is your best choice for visa.",
-      "Uzbekistan embassy Address : House no 40, Khayaban-e-Iqbal Road, Sector F-8/3, Islamabad, Pakistan",
-      "Uzbekistan visa for Pakistani citizens can be obtained if you have a telex from Uzbekistan .If you can not get the telex from Uzbekistan for visa, Then Top‑Ranked Uzbekistan Visa Agent in Islamabad — O.S Travel & Tours can help you for Uzbekistan visa. As we are one of the few agencies in Islamabad with a strong track record in handling Uzbekistan tourist and business visa requests, we simplify complex embassy procedures and invitation (telex) coordination from Uzbekistan. We assist with application preparation, document guidance, embassy submission, and timely follow-ups—making the process smooth and dependable. Trusted by travelers nationwide You just Provide us your Passport, Pictures and ID Card Copy and get your visa. Specially if you are not from Islamabad and live far from Islamabad, we can proceed your visa from Uzbekistan embassy in Islamabad Pakistan.",
-      "Are you searching for a trusted travel agent to assist with your Uzbekistan visa application? Look to O.S. Travel & Tours. With our wealth of experience and commitment to customer service, we stand out as one of the top choices in the industry. Our friendly and knowledgeable team will walk you through the visa process smoothly, ensuring a stress-free experience from beginning to end. Count on O.S. Travel & Tours to make your journey to Uzbekistan effortless and unforgettable.O.S Travel & Tours is Well known for Uzbekistan Torist visa processing . So you can trust blindly and process your visa for uzbekistan."
+      "Samarkand, Bukhara and the mausoleum of Imam al-Bukhari give Uzbekistan a special pull for Pakistani visitors, and a direct flight to Tashkent takes only about two hours.",
+      "The visa route we use is the telex: an inviting company in Uzbekistan gets approval in Tashkent, and the Embassy of Uzbekistan in Islamabad issues the visa against it. We arrange the telex and the embassy file together.",
+      "You may read that Pakistanis can use Uzbekistan's e-visa. Sources disagree and the rules have changed several times, so we check the official portal on the day and tell you if the cheaper route is open for your passport.",
+    ],
+    more: [
+      {
+        h2: "Seven Days on the Silk Road",
+        list: [
+          "Tashkent, 2 nights: the Hazrati Imam complex and Chorsu bazaar",
+          "Samarkand, 2 nights: the Registan, Shah-i-Zinda and Imam al-Bukhari's mausoleum",
+          "Bukhara, 2 nights: the old city and the Naqshbandi shrine",
+          "The Afrosiyob high-speed train links all three; seats sell out in spring and autumn",
+        ],
+      },
+    ],
+    guide: [
+      {
+        h2: "What Is a Telex for an Uzbekistan Visa?",
+        paragraphs: ["A telex is an approval sent from Uzbekistan to its embassy in Islamabad. It confirms that a registered company or host has invited you. The embassy issues the visa against it, so it is the first thing to arrange and usually the part that takes the longest."],
+      },
+    ],
+  },
+  // ── East & South Asia ─────────────────────────────────────────────────────
+  {
+    slug: "china-visa",
+    name: "China",
+    route: "embassy",
+    metaDescription: "tourist (L) and business (M) visas, Canton Fair invitations, fingerprints, documents and processing in Pakistan.",
+    facts: [
+      { label: "Visa Type", value: "L (tourist), M (business), Q or S (family visit)" },
+      { label: "Submission", value: "Chinese Visa Application Service Centre in Pakistan, with an online form and fingerprints" },
+      { label: "Visa Validity", value: "Usually 3 months for a single entry" },
+      { label: "Duration Of Stay", value: "Usually 30 days per entry, as granted" },
+      { label: "Processing Time", value: "About 7–15 working days" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Online application form, printed and signed",
+      "Photograph to the Chinese visa specification",
+      "CNIC copy",
+      "Invitation letter from the Chinese company or trade fair (M visa)",
+      "Hotel bookings and return ticket (L visa)",
+      "Bank statement with account maintenance letter",
+      "Company letterhead, NTN and chamber of commerce certificate (business applicants)",
+      POLIO,
+    ],
+    description: [
+      "Many Pakistani travellers go to China for trade: suppliers in Guangzhou and Yiwu, factory visits in Shenzhen, and the Canton Fair each spring and autumn. They need an M visa with an invitation. Tourists apply for an L visa with hotel and flight bookings instead.",
+      "Applications start with a detailed online form and finish at the visa application centre, where fingerprints are taken. The form asks for past employers, education and travel, and a gap or mismatch can send the file back. We complete it with you.",
+    ],
+    more: [
+      {
+        h2: "Canton Fair Visa From Pakistan",
+        ordered: [
+          "Register as an overseas buyer on the official Canton Fair website and download the invitation.",
+          "Book a hotel in Guangzhou early, because prices rise sharply during the fair.",
+          "Apply for the M visa four to six weeks before the phase you want to attend.",
+          "Carry business cards and your buyer registration when you travel.",
+        ],
+      },
+      {
+        h2: "China With Hong Kong",
+        paragraphs: ["A China visa does not cover Hong Kong. If your supplier trip includes Hong Kong, you need a separate Hong Kong visa, and going back into China afterwards uses a second entry. Ask for a double-entry China visa from the start."],
+      },
+    ],
+    guide: [
+      {
+        h2: "Chinese Visa Categories Explained",
+        table: [
+          { label: "L", value: "Tourism" },
+          { label: "M", value: "Trade and business visits" },
+          { label: "Q1 / Q2", value: "Visiting relatives who are Chinese citizens or permanent residents" },
+          { label: "S1 / S2", value: "Visiting family members who work or study in China" },
+          { label: "G", value: "Transit" },
+        ],
+        paragraphs: ["We handle visit, tourist, family and business-visit categories only, not work (Z) or study (X) visas."],
+      },
     ],
   },
   {
-  slug: "china-visa",
-  name: "China",
-  metaDescription: "China Visa for Pakistani Citizen Step by step guide line. requirements and the process for obtaining a China tourist visa for Pakistani",
-  facts: [{ label: "China Visa Fee", value: "Nill /Pkr" }, { label: "File Preparation", value: "5000 /Pkr" }, { label: "Visa Validity", value: ": 3 Months" }, { label: "Visa Category", value: ": Single Entry" }, { label: "Duration Of Stay", value: ": Stay 1 Months" }, { label: "Processing Time", value: ": 15 Working Days" }, { label: "Terms and Conditions", value: "In Case Of Visa Refuse / Rejection Fee and Services Charges Will Not Be Refundable" }, { label: "Address", value: "No.1 Zhou Enlai Avenue, Diplomatic Enclave,Islamabad,Pakistan" }, { label: "Inquiry Number", value: "0092-51-8496178" }, { label: "Fax", value: "0092-51-8738767" }],
-  requirements: ["Original Passport { Validity At least 6 Months }", "04 Pictures with White Background { 35mm x 50mm }", "CNIC Photo Copy", "Bank Accounts Maintenance Letter", "Visa Request Letter", "Invitation Letter From China { Duely", "NTN { National Tax No.} (If Applicable )", "Return Air Ticket", "F/M for business", "L for tourism", "Z for Employment", "X for Study", "S1/S2 for Family Visiting", "G for Transit"],
-  description: [
-    "Inquiry Time: Monday to Friday, 9:00 am to 12:00 am, and 2:30 pm to 4:30 pm(except holidays)",
-    "The office of consular section will be closed in the afternoon from Monday to Friday.",
-    "The China Paper Visa is a visa authorization document that allows entry for citizens of Pakistan for any tourism or business visit purposes. Pakistani National can apply for a single or multiple-entry type of visa; both type of visas only will enable you to stay in the country for a maximum of 60 days per entry.",
-    "To get the China Paper Visa you need to follow these 4 steps:",
-    ".We Deal in different countries visas like Malaysia Visa , Thailand Visa , Singapore Visa , Indonesia Visa ,China Visa , HongKong Visa , Azerbaijan Visa , Vietnam Visa , Egypt Visa , Nepal Visa , Sri Lanka Visa , Turkey Visa , Kyrgyztan Visa , Tajikistan Visa , Cambodia Visa , Uzbekistan Visa , and many more"
-  ],
-},
-{
-  slug: "philippine-visa",
-  name: "Philippines",
-  metaDescription: "Philippine Visa for Pakistani Citizen Guide Line Step by Step. Requirements and process for Azerbaijan evisa . Apply Here",
-  facts: [{ label: "Single Entry Visa Fee", value: "12000 /Pkr" }, { label: "Multiple Entry (6 Months)", value: "20000 /Pkr" }, { label: "Multiple Entry (1 Year)", value: "26600 /Pkr" }, { label: "Address", value: "Zhou-Enlai Avenue, Plot Nos. 3, 4 and 5, Diplomatic Enclave, Sector G-5, Islamabad" }, { label: "Document Release Hours", value: "3:00 PM – 5:00 PM" }],
-  requirements: ["Original bank statement attested by the Ministry of Foreign Affairs", "2 passport-size photographs", "Return air ticket booking. Itinerary flight details", "Hotel booking", "Business Letter Head ( IF employed Certificate of Employment issued by employer)", "NTN", "Visa application"],
-  description: [
-    "Single entry valid for three (3) months",
-    "Multiple entry valid for six (6) months",
-    "Multiple entry valid for one (1) Year",
-    "Are you a Pakistani citizen looking to travel to the Philippines? If so, you will need to obtain a Philippine visa before your trip. The visa process can be complicated and time-consuming, but with the help of O.S Travel & Tours, it can be a smooth and stress-free experience. In this article, we will provide a comprehensive guide on how to obtain a Philippine visa for Pakistani citizens"
-  ],
-},
-{
-  slug: "sri-lanka-visa",
-  name: "Sri Lanka",
-  metaDescription: "Sri Lanka Visa for Pakistani Citizen — ETA process, requirements, and embassy details for Pakistani travelers.",
-  facts: [{ label: "Visa Type", value: "ETA (Electronic Travel Authorization)" }, { label: "Duration Of Stay", value: "30 Days" }, { label: "Terms and Conditions", value: "In Case Of Visa Refuse / Rejection Fee and Services Charges Will Not Be Refundable" }, { label: "High Commission Address", value: "House No.24 Street No.89 G 6/3, Islamabad, Pakistan" }, { label: "Tel", value: "0092-51-2828723" }, { label: "Office Hours", value: "Monday to Friday, 8:45 am – 4:30 pm" }],
-  requirements: ["Original Passport { Validity At least 6 Months }", "01 Picture with White Background", "CNIC Photo Copy"],
-  description: [
-    "If you are planning a visit to Sri Lanka and you are a Pakistani citizen, look no further than O.S Travel & Tours for your visa process. O.S Travel & Tours is renowned as one of the best and finest travel agencies, specializing in facilitating Sri Lanka visit visas for Pakistani citizens.",
-    "Visa fee once deposited shall NOT BE refunded in case of visa application is rejected/denied by the authorities in Sri Lanka.",
-    ".We Deal in different countries visas like Malaysia Visa , Thailand Visa , Singapore Visa , Indonesia Visa ,China Visa , HongKong Visa , Azerbaijan Visa , Vietnam Visa , Egypt Visa , Nepal Visa , Sri Lanka Visa , Turkey Visa , Kyrgyztan Visa , Tajikistan Visa , Cambodia Visa , Uzbekistan Visa , and many more"
-  ],
-},
-{
-  slug: "cambodia-visa",
-  name: "Cambodia",
-  metaDescription: "Cambodia Visa for Pakistani Citizen — e-Visa process since there is no Cambodia embassy in Pakistan.",
-  facts: [{ label: "Visa Type", value: "E-Visa Only" }, { label: "Terms and Conditions", value: "All Documents Required In Scan Copy Through E-Mail. In Case Of Visa Refuse / Rejection Fee And Services Charges Will Not Be Refundable" }, { label: "Embassy", value: "There is no Cambodia Embassy in Pakistan" }],
-  requirements: ["Original Passport { Validity At least 6 Months }", "Passport-sized photo (scan copy)", "Online e-Visa application form"],
-  description: [
-    "There is no embassy or consulate of Cambodia in Pakistan. Cambodia visa for Pakistani citizens is very simple and straightforward — it is important to know that you will need a visa to enter the country. Cambodia offers e-Visa online options for Pakistani citizens.",
-    "It's crucial to keep in mind that there is neither a Cambodian embassy nor consulate in Pakistan if you are a citizen of Pakistan and intend to visit Cambodia. As a result, getting a visa on your own can be difficult for you. O.S Travel and Tours can assist you in obtaining an e-visa for Cambodia, keeping you updated on the progress and ensuring your application is completed appropriately and quickly.",
-    ".We Deal in different countries visas like Malaysia Visa , Thailand Visa , Singapore Visa , Indonesia Visa ,China Visa , HongKong Visa , Azerbaijan Visa , Vietnam Visa , Egypt Visa , Nepal Visa , Sri Lanka Visa , Turkey Visa , Kyrgyztan Visa , Tajikistan Visa , Cambodia Visa , Uzbekistan Visa , and many more"
-  ],
-},
-{
-    slug: "turkey-visa",
-    name: "Turkey",
-    metaDescription: "how to apply for a Turkey visit visa from Pakistan, including Turkey visa fees and requirements.visa application process through O.S Travels",
+    slug: "philippine-visa",
+    name: "Philippines",
+    route: "evisa",
+    metaDescription: "the new e-visa for Pakistan since December 2026. Who can apply, documents, embassy route, eTravel form and timing.",
     facts: [
-      { label: "Turkey Visa Fee", value: "55,000 /Pkr" },
-      { label: "Visa Validity", value: "90 Days" },
-      { label: "Visa Category", value: "Single Entry" },
-      { label: "Duration Of Stay", value: "As per your schedule itinerary" },
-      { label: "Processing Time", value: "15 to 18 Working Days" },
-      { label: "Note", value: "In Case Of Visa Refuse / Rejection Fee and Services Charges Will Not Be Refundable" },
-      { label: "Email", value: "embassy.islamabad@mfa.gov.tr" },
-      { label: "Passport Requirement", value: "Original Passport (minimum 6 months valid)" },
-      { label: "Bank Statement", value: "Personal Bank statement (6 months)" },
+      { label: "Visa Type", value: "Tourist e-Visa, or a sticker visa from the embassy" },
+      { label: "Application", value: "Online at evisa.gov.ph for eligible residents of Pakistan; other purposes at the Embassy of the Philippines, Islamabad" },
+      { label: "Duration Of Stay", value: "As granted; an e-Visa stay cannot be extended" },
+      { label: "Processing Time", value: "Allow 10–15 working days" },
+      { label: "Arrival Form", value: "eTravel, free, within 72 hours before arrival" },
+      terms,
     ],
-    requirements: ["Original Passport { Validity At least 6 Months }", "04 Pictures with White Background { 35mm x 50mm }", "Online visa application", "Bank Statment with account maintenance certificate", "Visa Request Letter", "Return Air Ticket", "Hotel Booking", "FRC or MRC", "Travel insurance", "ID Card copy", "Four passport size pictures (white background 33×48 mm size)", "Bank account maintenance covering letter", "Visa Request letter to Embassy (preferably on company letterhead)", "Chamber of commerce certificate ( If available )", "Polio vaccination certificate", "Air Ticket (reservation only)"],
+    requirements: [
+      PASSPORT,
+      "Colour scan of the passport bio-page",
+      "Recent photograph with white background",
+      "Bank statement with account maintenance letter",
+      "Return air ticket",
+      "Hotel booking or host's invitation",
+      "Certificate of employment, or business registration and NTN",
+      "CNIC copy",
+      POLIO,
+    ],
     description: [
-      "Pakistani citizens are eligible to apply for a Turkey e-Visa if they hold a valid visa or residence permit from one of the following countries: USA, UK, Canada, or any Schengen country.",
-      "Embassy of the Republic of Türkiye: Street 1, Diplomatic Enclave, G-5, 44000 Islamabad – Pakistan",
-      "Telephones:Tel: +92 51 831 98 00 / +92 51 831 98 10Fax: +92 51 227 76 71 / +92 51 227 87 52",
-      "If you are a Pakistani traveler looking to explore Turkey’s beautiful landscapes, vibrant culture, and friendly people, you are in the right place. We are here to help you with the important details about getting your Turkey visa for Pakistan. Turkey visa requirements from Pakistan can be different according to the travel purpose and duration of stay. Here we are going to share some important type of documents required for Turkey visa from Pakistan.For document requirements, please visit the ‘Visa Requirements’ section located on the top left side.",
-      "O.S Travel & Tours as the best agent for Turkey visa in Pakistan. They have a team of experts who will guide you through the process and ensure that your application is handled correctly and efficiently.",
-      ".We Deal in different countries visas like Malaysia Visa , Thailand Visa , Singapore Visa , Indonesia Visa ,China Visa , HongKong Visa , Azerbaijan Visa , Vietnam Visa , Egypt Visa , Nepal Visa , Sri Lanka Visa , Turkey Visa , Kyrgyztan Visa , Tajikistan Visa , Cambodia Visa , Uzbekistan Visa , and many more"
+      "The Philippines has changed its visa process for Pakistan. The embassy in Islamabad opened the e-visa on a limited basis in October 2026 and put it fully into service on 1 December 2026. Eligible tourists can now apply online, and an approved visa is shown on your phone or on paper instead of being stuck in the passport.",
+      "Not everyone qualifies automatically: the portal checks eligibility, and people travelling for work, study or another non-tourist reason still apply to the embassy for a sticker visa. An e-visa cannot be converted to another visa or extended after you arrive.",
+    ],
+    more: [
+      {
+        h2: "Island Planning in the Philippines",
+        list: [
+          "Palawan (El Nido and Coron) for lagoons and boat trips",
+          "Boracay for an easy beach holiday",
+          "Cebu and Bohol for waterfalls and the Chocolate Hills",
+          "December to May is the dry season; typhoons are most likely from July to October",
+        ],
+      },
+    ],
+    guide: [
+      {
+        h2: "How the Philippines e-Visa Works for Pakistanis",
+        ordered: [
+          "Create an account on evisa.gov.ph and choose the temporary visitor category.",
+          "Upload your passport, photo, financial and booking documents.",
+          "Pay by bank transfer or at the embassy, as the system instructs.",
+          "Download the approved e-visa.",
+          "Fill in the eTravel form only after the visa is issued, within 72 hours before you land.",
+        ],
+      },
     ],
   },
-{
+  {
+    slug: "sri-lanka-visa",
+    name: "Sri Lanka",
+    route: "evisa",
+    metaDescription: "ETA online in 1–3 working days, 30-day stay, documents and Colombo travel tips for Pakistani families.",
+    facts: [
+      { label: "Visa Type", value: "ETA (Electronic Travel Authorisation), tourist or business" },
+      { label: "Application", value: "Online on Sri Lanka's official ETA portal (eta.gov.lk)" },
+      { label: "Duration Of Stay", value: "30 days, with extensions possible in Colombo" },
+      { label: "Processing Time", value: "Usually 1–3 working days" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Colour scan of the passport bio-page",
+      "CNIC scan",
+      "Travel dates and first address in Sri Lanka",
+      "Return air ticket",
+      "Hotel booking",
+      "Proof of funds for the stay",
+      POLIO,
+    ],
+    description: [
+      "Sri Lanka is one of the simplest holidays a Pakistani passport allows. The ETA is approved online, usually within three working days, and a direct flight to Colombo takes about four hours.",
+      "The ETA fee has been changed several times, and SAARC nationals have often had a lower rate. We check the amount on the official portal on the day we apply, so you pay the right one.",
+    ],
+    more: [
+      {
+        h2: "A Week in Sri Lanka",
+        list: [
+          "Kandy and the hill-country train to Ella",
+          "Sigiriya Rock and the Dambulla caves",
+          "Galle Fort and the south-coast beaches, best from December to April",
+          "Malé in the Maldives is about 90 minutes from Colombo if you want to combine the two",
+        ],
+      },
+    ],
+    guide: [
+      {
+        h2: "ETA Approved: What to Carry",
+        paragraphs: ["Print the approval email. Airline staff in Pakistan look for it at check-in, and immigration in Colombo may ask for your return ticket and hotel booking. Make sure the passport number on the ETA matches the passport you travel on, especially if you renewed it recently."],
+      },
+    ],
+  },
+  {
+    slug: "cambodia-visa",
+    name: "Cambodia",
+    route: "evisa",
+    metaDescription: "e-visa for Siem Reap and Phnom Penh, 30-day stay, documents, e-Arrival card and official portal warning.",
+    facts: [
+      { label: "Visa Type", value: "Tourist e-Visa, single entry" },
+      { label: "Application", value: "Online on Cambodia's official e-Visa portal; there is no Cambodian embassy in Pakistan" },
+      { label: "Visa Validity", value: "3 months from issue" },
+      { label: "Duration Of Stay", value: "Up to 30 days" },
+      { label: "Processing Time", value: "Usually about 3–5 working days" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Colour scan of the passport bio-page",
+      "Passport-size photo (digital)",
+      "Travel dates and entry point",
+      "Hotel address in Cambodia",
+      "Return or onward ticket",
+      POLIO,
+    ],
+    description: [
+      "Cambodia has no embassy in Pakistan, so the online visa is the practical way in. It is quick, needs little more than a passport scan and a photo, and covers the airports most tourists use.",
+      "Few people fly from Pakistan for Cambodia alone. It works best as the second half of a Thailand or Vietnam trip, with three nights in Siem Reap for Angkor Wat.",
+    ],
+    more: [
+      {
+        h2: "Adding Cambodia to a Thailand or Vietnam Trip",
+        paragraphs: ["Bangkok to Siem Reap is about an hour by air. Check the state of the Thailand–Cambodia land border before planning to cross by road, because crossings have been closed during border tensions. If you return to Vietnam afterwards, choose a multiple-entry Vietnam e-visa."],
+      },
+    ],
+    guide: [
+      {
+        h2: "Avoid Fake Cambodia Visa Websites",
+        list: [
+          "The official portal ends in .gov.kh. Anything else is a private reseller.",
+          "Resellers often charge several times the government fee.",
+          "Check that the e-visa is valid for the entry point you will actually use.",
+          "Air passengers also complete Cambodia's free e-Arrival form shortly before landing.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "turkey-visa",
+    name: "Turkey",
+    route: "embassy",
+    metaDescription: "sticker visa file and conditional e-visa. Bank statement, documents, visa centre appointment and timing from Pakistan.",
+    facts: [
+      { label: "Visa Type", value: "Sticker tourist visa, or a conditional e-Visa" },
+      { label: "Submission", value: "Türkiye's appointed visa application centre in Pakistan" },
+      { label: "Duration Of Stay", value: "Usually up to 30 days on a single entry" },
+      { label: "Processing Time", value: "Usually 10–18 working days" },
+      { label: "e-Visa", value: "Usually only if you hold a valid US, UK, Irish or Schengen visa or residence permit" },
+      terms,
+    ],
+    requirements: [
+      PASSPORT,
+      "Completed application form and photographs",
+      "CNIC copy and FRC (families: MRC as well)",
+      "Bank statement (last 6 months) with account maintenance letter",
+      "Employment letter and salary slips, or NTN, tax returns and chamber certificate",
+      "Return flight reservation",
+      "Hotel bookings for every night",
+      "Travel insurance",
+      "Cover letter with a day-by-day plan",
+      POLIO,
+    ],
+    description: [
+      "There are two ways to get a Turkey visa on a Pakistani passport. Most people apply for a sticker visa through the visa application centre. If you already hold a valid visa or residence permit from the US, UK, Ireland or a Schengen country, you can usually skip that and get an e-visa online.",
+      "The sticker visa is judged on paperwork. Regular income, a six-month statement that supports it, and bookings with no missing nights matter most. We prepare the file, check it against the current checklist and book the appointment.",
+    ],
+    more: [
+      {
+        h2: "Sticker Visa or e-Visa for Turkey?",
+        compare: {
+          head: ["", "Sticker visa", "Conditional e-visa"],
+          rows: [
+            ["Who can apply", "Any Pakistani passport holder", "Holders of a valid US, UK, Irish or Schengen visa or residence permit"],
+            ["Where", "Visa application centre", "Türkiye's official e-visa website"],
+            ["Time", "Usually 10–18 working days", "Usually the same day"],
+            ["Main risk", "Weak finances, gaps in bookings", "The supporting visa expires before you arrive"],
+          ],
+        },
+      },
+      {
+        h2: "Istanbul, Cappadocia and Antalya",
+        paragraphs: ["Seven nights are enough for Istanbul and Cappadocia; add three for Antalya. Include the domestic flights or buses in your plan, so the hotel nights and the route between cities add up."],
+      },
+    ],
+    guide: [
+      {
+        h2: "Documents That Decide a Turkey Visa",
+        paragraphs: ["Three documents carry most of the weight: the bank statement, the proof of income behind it and the itinerary. If a relative is paying, add their statement, a sponsorship letter and an FRC. If you are travelling as a family, apply together so the bookings and finances are read as one file."],
+      },
+    ],
+  },
+  {
     slug: "hongkong-visa",
     name: "Hong Kong",
-    metaDescription: "Discover the latest Hong Kong visa requirements for Pakistani citizens with this comprehensive guide. document preparation to visa processing",
+    route: "evisa",
+    metaDescription: "visit visa from the Immigration Department: sponsor, documents, 4–6 week timing and why a China visa doesn't cover it.",
     facts: [
-      { label: "Hong Kong Visa Fee", value: "230/HK Dollars" },
-      { label: "Visa Service Charges", value: "On Call /Pkr" },
-      { label: "Visa Validity", value: "03 Months" },
-      { label: "Duration Of Stay", value: "According to your itinerary" },
-      { label: "Processing Time", value: "04-05 Weeks" },
-      { label: "Note", value: "In Case Of Visa Refuse / Rejection Fee and Services Charges Will Not Be Refundable" },
-      { label: "Bank Statement", value: "Last Six Month Bank Statement" },
+      { label: "Visa Type", value: "Visit visa, issued electronically" },
+      { label: "Application", value: "Directly to the Hong Kong Immigration Department, online or by post, usually with a local sponsor" },
+      { label: "Visa Validity", value: "Usually 3 months" },
+      { label: "Duration Of Stay", value: "As granted, often up to 14 days" },
+      { label: "Processing Time", value: "Usually 4–6 weeks" },
+      terms,
     ],
-    requirements: ["A valid passport or travel document", "A recent passport-sized photograph", "National identity card ( ID )", "A completed visa application form", "Proof of financial means (such as bank statements or credit card statements)", "Business registration and/or incorporation", "Business Letter Head", "NTN", "Chamber of commerce ( If Available )", "Tax Returns ( If Available )", "Proof of onward or return travel arrangements ( Tickets Etc )", "Hotel booking", "Passport 1st & 2nd Page Scan Copy { Validity At least 9 Months }", "04 Pictures with White Background { 35mm x 50mm }", "CNIC Photo Copy", "Bank Accounts Maintenance Letter"],
+    requirements: [
+      PASSPORT,
+      "Completed visit visa form",
+      "Recent photograph",
+      "CNIC copy",
+      "Bank statement with account maintenance letter",
+      "Employment letter, or business registration, NTN and tax returns",
+      "Sponsor's letter and ID or company documents from Hong Kong",
+      "Return ticket and hotel booking",
+      POLIO,
+    ],
     description: [
-      "It is important to note that visa requirements and documents needed can change, so it is best to check with the O.S Travel & Tours",
-      "HongKong Embassy or onsulate is not in Pakistan. For Special cases China embassy can intertain you on behalf of Hongkong .",
-      "To visit Hong Kong SAR, Pakistani citizens are required to obtain a visa before traveling. To apply for a visa, you can either visit a Chinese visa application service center or submit your application directly to the Hong Kong SAR Immigration Department by mail. Be sure to follow the guidelines and provide all necessary supporting documents. The processing time for your application can take up to one month. There may be fees associated with the visa application, which can be found on the Hong Kong SAR Immigration Department’s website. If you have any questions or need additional assistance, you can contact the O.S Travel & Tours.",
-      "There are two method for Hong Kong visa for Pakistani",
-      "In this method you may submit your application in person to Chinese Embassy (the Embassy will forward your application to the Immigration Department of HKSAR Government for processing) or mail your application directly to the Immigration Department of HKSAR Government.",
-      "Follow the guidelines for visa for Hong Kong SAR of China and prepare required supporting documents with your application. (Specific information please log onto HK Immigration Department of HKSAR Government website )"
+      "Hong Kong decides its own visas, and the application goes to its Immigration Department instead of an embassy in Islamabad. A sponsor in Hong Kong, such as a company, a trade-fair host or a relative, makes the case much stronger.",
+      "Allow four to six weeks. Business visitors often come for the electronics and jewellery fairs, and the usual mistake is to book the stand or the hotel first and apply too late.",
+    ],
+    more: [
+      {
+        h2: "Hong Kong for Business and Leisure",
+        list: [
+          "Major trade fairs run in spring and autumn, close to Canton Fair dates",
+          "Victoria Peak, Lantau and Disneyland fill three to four days",
+          "Kowloon Mosque in Tsim Sha Tsui has halal restaurants nearby",
+          "Ordinary Pakistani passports need a visa even for an airport transit",
+        ],
+      },
+    ],
+    guide: [
+      {
+        h2: "Who Can Sponsor a Hong Kong Visa?",
+        paragraphs: ["A resident of Hong Kong or a company registered there can act as sponsor. They provide ID or registration papers and a letter that explains how they know you, why you are visiting and who pays. If you have no sponsor, tell us your purpose and we will say honestly whether the application is realistic."],
+      },
     ],
   },
 ];

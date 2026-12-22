@@ -10,12 +10,10 @@
 import { countryDirectory } from "./countryDirectory.js";
 
 const ROUTES = {
-  malaysia: "evisa", singapore: "evisa", indonesia: "evisa", thailand: "evisa", azerbaijan: "evisa",
-  vietnam: "evisa", tajikistan: "evisa", kyrgyzstan: "evisa", uzbekistan: "evisa", "sri-lanka": "evisa",
-  cambodia: "evisa", kenya: "evisa", uganda: "evisa", ethiopia: "evisa", tanzania: "evisa", zambia: "evisa",
-  zimbabwe: "evisa", bahrain: "evisa", morocco: "evisa", "saudi-arabia": "evisa", turkey: "embassy",
-  kazakhstan: "embassy", china: "embassy", philippines: "embassy", "hong-kong": "embassy", japan: "embassy",
-  "south-korea": "embassy", "south-africa": "embassy", bangladesh: "embassy", egypt: "embassy", nepal: "embassy",
+  kenya: "evisa", uganda: "evisa", ethiopia: "evisa", tanzania: "evisa", zambia: "evisa",
+  zimbabwe: "evisa", bahrain: "evisa", morocco: "evisa",
+  japan: "embassy",
+  "south-korea": "embassy", "south-africa": "embassy", bangladesh: "embassy",
   uk: "embassy", usa: "embassy", canada: "embassy", australia: "embassy", "new-zealand": "embassy",
 };
 

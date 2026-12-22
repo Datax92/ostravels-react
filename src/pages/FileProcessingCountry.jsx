@@ -6,6 +6,7 @@ import { site } from "../data/site";
 import SEO from "../components/SEO";
 import FAQAccordion from "../components/FAQAccordion";
 import ServiceSchema from "../components/ServiceSchema";
+import ContentSections from "../components/ContentSections";
 import FileProcessingDetails from "../components/FileProcessingDetails";
 import { fileProcessingKeywords } from "../data/seoKeywords";
 import { countryMetaDescription, PRICES_UPDATED } from "../data/pricing";
@@ -123,6 +124,8 @@ export default function FileProcessingCountry() {
                   </ul>
                 </>
               )}
+
+              {country.more && <ContentSections sections={country.more} />}
 
               <FileProcessingDetails country={country} />
 

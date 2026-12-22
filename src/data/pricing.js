@@ -38,7 +38,7 @@ export const osPrices = {
   "vietnam-visa": { price: 15000, currency: "PKR", label: "Vietnam Visa" },
   "cambodia-visa": { price: 15000, currency: "PKR", label: "Cambodia e-Visa" },
   "sri-lanka-visa": { price: 10000, currency: "PKR", label: "Sri Lanka ETA" },
-  nepal: { price: 15000, currency: "PKR", label: "Nepal Visa" },
+  nepal: { price: 15000, currency: "PKR", label: "Nepal Visa", note: "This covers an embassy visa arranged before travel. Pakistanis can also get a visa on arrival, free for 30 days once a year." },
   "japan-visa": { price: 20000, currency: "PKR", label: "Japan Visa File Processing" },
   "south-korea-visa": { price: 25000, currency: "PKR", label: "South Korea Visa File Processing" },
   "bangladesh-visa": { price: 45000, currency: "PKR", label: "Bangladesh Visa" },

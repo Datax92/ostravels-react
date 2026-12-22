@@ -129,7 +129,7 @@ export default function VisaGuides() {
             </tbody>
           </table>
         </div>
-        {[["hub", "Visa Guides by Region"], ["service", "Travel Services"]].map(([kind, heading]) => (
+        {[["hub", "Visa Guides by Region"], ["pilgrimage", "Hajj & Umrah"], ["service", "Travel Services"]].map(([kind, heading]) => (
           <div className="section__container" key={kind}>
             <h2>{heading}</h2>
             <ul className="req__list">

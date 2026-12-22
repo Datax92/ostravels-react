@@ -8,6 +8,8 @@ import SchengenCalculator from "../components/tools/SchengenCalculator";
 import DocumentChecklist from "../components/tools/DocumentChecklist";
 import VisaFinder from "../components/tools/VisaFinder";
 import ApplyByPlanner from "../components/tools/ApplyByPlanner";
+import UmrahCalculator from "../components/tools/UmrahCalculator";
+import CurrencyConverter from "../components/tools/CurrencyConverter";
 
 // Widgets ship with the page (no second lazy load) so nothing shifts in.
 const WIDGETS = {
@@ -16,6 +18,8 @@ const WIDGETS = {
   "visa-document-checklist": DocumentChecklist,
   "visa-finder-pakistani-passport": VisaFinder,
   "visa-apply-by-date-planner": ApplyByPlanner,
+  "umrah-cost-calculator": UmrahCalculator,
+  "currency-converter": CurrencyConverter,
 };
 
 function Breadcrumb({ current }) {

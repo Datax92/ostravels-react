@@ -8,7 +8,7 @@ import { blogPosts } from "../src/data/blogPosts.js";
 import { site } from "../src/data/site.js";
 import { countryDirectory, guidePath, agencyPath, consultantPath } from "../src/data/countryDirectory.js";
 import { consultantContent } from "../src/data/consultantContent.js";
-import { guideContent, agencyContent, contentToHtml } from "../src/data/landingContent.js";
+import { guideContent, agencyContent, contentToHtml, sectionsToHtml } from "../src/data/landingContent.js";
 import { countryMetaDescription, formatPrice, PRICES_UPDATED, PRICES_UPDATED_ISO } from "../src/data/pricing.js";
 import { countryMeta, defaultMeta } from "../src/data/fileProcessingMeta.js";
 import { brandTitle, clampDescription, visaPageTitle, filePageTitle, visaFeeHeading } from "../src/data/seoText.js";
@@ -44,7 +44,12 @@ const SITE_LINKS = `<nav aria-label="Site sections"><h2>Explore O.S Travel &amp;
   link("/e-visa-countries-for-pakistani/", "E-Visa Countries for Pakistanis"),
   link("/gulf-visit-visa-from-pakistan/", "Gulf Visit Visas (Dubai, Saudi, Qatar, Oman)"),
   link("/asia-visa-from-pakistan/", "Asia Visas"),
+  link("/schengen-visa-ratio-from-pakistan/", "Schengen Visa Ratio from Pakistan"),
   link("/umrah-packages/", "Umrah Packages"),
+  link("/ramadan-umrah-packages/", "Ramadan Umrah 2027"),
+  link("/hajj-packages/", "Hajj 2027 from Pakistan"),
+  link("/careers/", "Careers & Training Courses"),
+  link("/digital-arrival-cards-asia/", "Asia Digital Arrival Cards"),
   link("/hotel-booking/", "Hotel Booking"),
   link("/embassy-appointment-booking/", "Embassy & VFS Appointments"),
   link("/blog/", "Travel & Visa Blog"),
@@ -71,6 +76,7 @@ function countryHtml(country, kind = "visa") {
   }
   h += `<h2>Overview</h2>${country.description.map((d) => `<p>${esc(d)}</p>`).join("")}`;
   if (country.requirements.length) h += `<h2>Required Documents</h2><ul>${country.requirements.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`;
+  if (country.more) h += sectionsToHtml(country.more);
   if (kind === "file") h += fileDetailsHtml(country);
   h += `<h2>${esc(country.name)} Visa — Frequently Asked Questions</h2>`;
   for (const f of countryFaqs(country, { isFile: kind === "file", route: routeFor(country) })) h += `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`;
@@ -323,6 +329,7 @@ routes.push({
       .join("") +
     "</table>" +
     `<h2>Visa Guides by Region</h2>${ul(articles.filter((a) => a.kind === "hub").map((a) => link(a.path, a.h1)))}` +
+    `<h2>Hajj &amp; Umrah</h2>${ul(articles.filter((a) => a.kind === "pilgrimage").map((a) => link(a.path, a.h1)))}` +
     `<h2>Travel Services</h2>${ul(articles.filter((a) => a.kind === "service").map((a) => link(a.path, a.h1)))}`,
 });
 
@@ -386,13 +393,14 @@ for (const a of articles) {
     title: a.title,
     description: a.metaDescription,
     image: a.image,
-    priority: a.kind === "hub" ? "0.80" : a.kind === "service" ? "0.80" : "0.65",
+    priority: a.kind === "hub" ? "0.80" : ["service", "pilgrimage", "career"].includes(a.kind) ? "0.80" : "0.65",
     changefreq: "monthly",
     h1: a.h1,
     content: contentToHtml(a),
     faqs: a.faqs,
     crumbs: [[sec.crumb, sec.crumbPath], [a.h1]],
-    section: { hub: "visa-hubs", service: "services", city: "locations" }[a.kind],
+    section: { hub: "visa-hubs", service: "services", city: "locations", pilgrimage: "hajj-umrah", career: "pages" }[a.kind],
+    schema: a.schema,
   });
 }
 
@@ -544,6 +552,7 @@ export function prerender() {
         mainEntity: route.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
       });
     }
+    if (route.schema) ld.push(...route.schema);
     const ldHtml = ld.map((o) => `<script type="application/ld+json" data-prerender>${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n  ");
     html = html.replace("</head>", () => `  ${ldHtml}\n</head>`);
 
@@ -617,6 +626,7 @@ function generateLlmsTxt() {
     ["Visa Services by Country", "visas"],
     ["Visa File Processing (Schengen, UK, USA, Canada, Australia)", "file-processing"],
     ["Visa Guides by Region", "visa-hubs"],
+    ["Hajj and Umrah", "hajj-umrah"],
     ["Travel Services", "services"],
     ["Free Travel Tools", "tools"],
     ["Clients in Other Cities", "locations"],
@@ -679,7 +689,7 @@ function generateSitemap() {
   const sections = {};
   for (const route of routes) (sections[sitemapSection(route)] ||= []).push(route);
 
-  const order = ["pages", "visas", "file-processing", "visa-guides", "travel-agents", "visa-consultants", "visa-hubs", "services", "locations", "tools", "blog"];
+  const order = ["pages", "visas", "file-processing", "visa-guides", "travel-agents", "visa-consultants", "visa-hubs", "hajj-umrah", "services", "locations", "tools", "blog"];
   const written = [];
 
   for (const name of order) {

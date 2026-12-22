@@ -19,7 +19,7 @@ import { dropboxNotices } from "./dropboxNotices.js";
 import { countryDirectory, guidePath, agencyPath, consultantPath } from "./countryDirectory.js";
 import { routeOf, ROUTE_LABEL } from "./countryRoutes.js";
 import { REGION_BY_KEY, processingDays } from "./toolData.js";
-import { fitTitle } from "./seoText.js";
+import { fitTitle, processingText, lowerFirst } from "./seoText.js";
 import { consultantNotes, schengenNotes } from "./consultantNotes.js";
 
 const fact = (entry, re) => {
@@ -27,7 +27,7 @@ const fact = (entry, re) => {
   return f ? f.value.replace(/\{\s*(.*?)\s*\}/g, "($1)").replace(/^:\s*/, "").replace(/\s+/g, " ").trim() : null;
 };
 
-const UK_IRELAND = new Set(["uk", "ireland", "cyprus", "russia", "serbia", "albania"]);
+const UK_IRELAND = new Set(["uk", "ireland", "cyprus", "russia", "serbia", "albania", "bosnia-and-herzegovina", "montenegro", "north-macedonia", "belarus"]);
 function regionOf(entry) {
   if (REGION_BY_KEY[entry.key]) return REGION_BY_KEY[entry.key];
   return "Europe";
@@ -53,6 +53,8 @@ const ARRIVAL_CARD = {
   singapore: "SG Arrival Card",
   indonesia: "All Indonesia arrival declaration",
   maldives: "IMUGA traveller declaration",
+  philippines: "Philippines eTravel form",
+  cambodia: "Cambodia e-Arrival form",
 };
 
 // Popular multi-country trips our consultants plan together.
@@ -60,6 +62,13 @@ const COMBOS = {
   malaysia: ["singapore", "thailand", "indonesia"],
   singapore: ["malaysia", "indonesia", "thailand"],
   thailand: ["malaysia", "vietnam", "cambodia"],
+  brunei: ["malaysia", "singapore"],
+  turkmenistan: ["uzbekistan", "kazakhstan"],
+  kuwait: ["bahrain", "qatar", "saudi-arabia"],
+  "bosnia-and-herzegovina": ["croatia", "montenegro", "serbia"],
+  montenegro: ["bosnia-and-herzegovina", "albania", "croatia"],
+  "north-macedonia": ["albania", "serbia", "bulgaria"],
+  belarus: ["russia", "poland"],
   indonesia: ["malaysia", "singapore"],
   vietnam: ["cambodia", "thailand"],
   cambodia: ["vietnam", "thailand"],
@@ -181,11 +190,11 @@ function purposes(entry, kind) {
   const n = entry.name;
   const stay = fact(entry, /duration of stay|stay allowed/i);
   const rows = [
-    { label: "Holiday / tourism", value: `${n} tourist or visit visa${stay ? ` — usual stay ${stay.toLowerCase()}` : ""}. Hotel bookings and a return ticket carry the file.` },
+    { label: "Holiday / tourism", value: `${n} tourist or visit visa${stay ? ` — stay: ${lowerFirst(stay)}` : ""}. Hotel bookings and a return ticket carry the file.` },
     { label: "Visiting family or friends", value: `Visit visa supported by an invitation letter and your host's ID / residence proof in ${n}.` },
     { label: "Business meetings / exhibitions", value: `Business visit visa with an invitation from the ${n} company or event organiser and a cover letter from your employer or chamber.` },
   ];
-  if (kind === "arrival") rows[0].value = `No visa in advance — show the return ticket, hotel booking and funds on arrival${stay ? ` (stay ${stay.toLowerCase()})` : ""}.`;
+  if (kind === "arrival") rows[0].value = `No visa in advance — show the return ticket, hotel booking and funds on arrival${stay ? ` (stay ${lowerFirst(stay)})` : ""}.`;
   return rows;
 }
 
@@ -249,7 +258,7 @@ function timeline(entry, kind, processing) {
       "Day 1 — free first assessment on WhatsApp or at our Blue Area office.",
       kind === "online" ? "Day 1–2 — you send scans; we check them and prepare the application." : "Days 2–5 — you collect documents; we audit them, write the cover letter and prepare the file.",
       kind === "online" ? `Day 2–3 — application submitted on the official ${n} portal.` : kind === "schengen" ? `Appointment — biometrics at the ${n} visa application centre.` : `Submission — the file is lodged with the ${n} embassy or visa centre.`,
-      processing ? `Decision — usually ${processing.toLowerCase()} after submission.` : `Decision — depends on the ${n} authorities' workload; we track it for you.`,
+      processing ? `Decision — usually ${processingText(processing)} after submission.` : `Decision — depends on the ${n} authorities' workload; we track it for you.`,
     ],
     note: lead
       ? `Start at least ${lead} working days (about ${Math.ceil(lead / 5)} weeks) before you fly — longer in peak season.`
@@ -314,7 +323,7 @@ export function consultantContent(entry) {
     `Looking for a ${n} ${l} in Islamabad? The visa desk at O.S Travel & Tours in Blue Area (G-6/2) advises Pakistani travellers on ${n} visits — from the first profile check to the day you submit. ${routeLine}`,
     notice
       ? `We are also an authorized ${n} visa drop box agent, so after the consultation your file can be lodged through our office.`
-      : `We are licensed by the Department of Tourist Services (DTS), Government of Pakistan, and have advised on ${n} trips for ${site.stats[0].value} years.`,
+      : `We are licensed by the Department of Tourist Services (DTS), Government of Pakistan, and have advised Pakistani travellers for ${site.stats[0].value} years.`,
   ];
 
   const sections = [

@@ -1,6 +1,7 @@
 import { visaCountriesRaw } from "./visaCountries.raw.js";
 import { newVisaCountriesRaw } from "./newVisaCountries.raw.js";
 import { moreVisaCountriesRaw } from "./moreCountries.raw.js";
+import { decemberCountriesRaw } from "./decemberCountries.raw.js";
 import { osPrices, priceFacts, stripOldFeeFacts } from "./pricing.js";
 import { officialSources } from "./officialSources.js";
 
@@ -43,7 +44,7 @@ const countryImages = {
 
 // "Visa" category — original /visa/ slugs plus the countries added in 2026.
 // Prices come from pricing.js and replace any fee rows scraped from the old site.
-const allVisaRaw = [...visaCountriesRaw, ...newVisaCountriesRaw, ...moreVisaCountriesRaw];
+const allVisaRaw = [...visaCountriesRaw, ...newVisaCountriesRaw, ...moreVisaCountriesRaw, ...decemberCountriesRaw];
 
 // Generic travel photo for destinations without a dedicated landmark shot yet.
 const GENERIC_IMAGE = "https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=65&w=600&auto=format&fit=crop";

@@ -13,6 +13,9 @@ import { site } from "./site.js";
 import { formatPrice, PRICES_UPDATED } from "./pricing.js";
 import { countryDirectory, guidePath, agencyPath, consultantPath } from "./countryDirectory.js";
 import { routeOf, ROUTE_LABEL, byKeys, byRoute } from "./countryRoutes.js";
+import { pilgrimagePages } from "./pilgrimage.js";
+import { asiaExtraPages } from "./asiaExtras.js";
+import { careerPages } from "./careers.js";
 
 const YEAR = PRICES_UPDATED.split(" ")[1];
 const WA = site.phones[2];
@@ -46,13 +49,14 @@ const workNote = "O.S Travel & Tours handles visit, tourist, family and business
 
 // ═══════════════════════════════ HUBS ═══════════════════════════════
 function hubs() {
-  const evisa = byRoute("evisa", "sponsor");
+  // Kuwait needs a personal or company sponsor, so it is not an e-visa for tourists.
+  const evisa = byRoute("evisa", "sponsor").filter((e) => e.key !== "kuwait");
   const voa = byRoute("voa", "visafree");
-  const gulf = byKeys(["dubai-uae", "saudi-arabia", "qatar", "oman", "bahrain"]);
-  const central = byKeys(["uzbekistan", "kazakhstan", "kyrgyzstan", "tajikistan", "azerbaijan", "georgia"]);
-  const asia = byKeys(["malaysia", "thailand", "singapore", "indonesia", "vietnam", "cambodia", "philippines", "china", "hong-kong", "japan", "south-korea", "sri-lanka", "nepal", "bangladesh", "maldives", "bhutan"]);
+  const gulf = byKeys(["dubai-uae", "saudi-arabia", "qatar", "oman", "bahrain", "kuwait"]);
+  const central = byKeys(["uzbekistan", "kazakhstan", "kyrgyzstan", "tajikistan", "turkmenistan", "azerbaijan", "georgia"]);
+  const asia = byKeys(["malaysia", "thailand", "singapore", "indonesia", "vietnam", "cambodia", "philippines", "china", "hong-kong", "japan", "south-korea", "sri-lanka", "nepal", "bangladesh", "maldives", "bhutan", "brunei"]);
   const africa = byKeys(["kenya", "uganda", "tanzania", "rwanda", "ethiopia", "zambia", "zimbabwe", "south-africa", "seychelles", "egypt", "morocco", "tunisia"]);
-  const europeNon = byKeys(["uk", "ireland", "cyprus", "turkey", "georgia", "serbia", "albania", "russia"]);
+  const europeNon = byKeys(["uk", "ireland", "cyprus", "turkey", "georgia", "serbia", "albania", "bosnia-and-herzegovina", "montenegro", "north-macedonia", "belarus", "russia"]);
   const western = byKeys(["usa", "canada", "australia", "new-zealand", "mexico", "brazil"]);
   const schengen = countryDirectory.filter((e) => e.category === "schengen");
   const honeymoon = byKeys(["maldives", "seychelles", "indonesia", "thailand", "malaysia", "turkey", "georgia", "azerbaijan", "sri-lanka", "switzerland", "greece", "bhutan"]);
@@ -163,7 +167,7 @@ function hubs() {
       kind: "hub",
       title: `Visa on Arrival Countries for Pakistani Passport ${YEAR}`,
       h1: `Visa on Arrival Countries for Pakistanis (${YEAR})`,
-      metaDescription: `Which countries give Pakistanis a visa on arrival in ${YEAR}? Maldives, Rwanda, Seychelles and more — what immigration checks, plus the fastest e-visa alternatives.`,
+      metaDescription: `Which countries give Pakistanis a visa on arrival in ${YEAR}? Maldives, Nepal, Rwanda, Seychelles — what immigration checks, plus the fastest e-visa alternatives.`,
       intro: [
         "Very few countries issue a genuine visa on arrival to Pakistani passport holders, and many lists online are out of date. The destinations below are the ones where Pakistanis can currently arrive without applying in advance — provided they carry the documents immigration checks at the airport.",
         "If your destination is not here, an e-visa is usually the next-fastest option; see our e-visa list.",
@@ -240,10 +244,10 @@ function hubs() {
       slug: "gulf-visit-visa-from-pakistan",
       kind: "hub",
       title: `Gulf Visit Visa from Pakistan ${YEAR} — Dubai, Saudi, Qatar, Oman`,
-      h1: "Gulf Visit Visas for Pakistanis — Dubai, Saudi Arabia, Qatar, Oman & Bahrain",
-      metaDescription: `Compare UAE (Dubai), Saudi Arabia, Qatar, Oman and Bahrain visit visas for Pakistanis in ${YEAR}: route, stay, processing time and what Gulf immigration checks.`,
+      h1: "Gulf Visit Visas for Pakistanis — Dubai, Saudi, Qatar, Oman, Bahrain & Kuwait",
+      metaDescription: `Compare UAE (Dubai), Saudi, Qatar, Oman, Bahrain and Kuwait visit visas for Pakistanis in ${YEAR}: route, stay, processing time and what Gulf immigration checks.`,
       intro: [
-        "The Gulf is the most-visited region from Pakistan, but each country issues visit visas differently — sponsored e-visas for the UAE, platform e-visas for Qatar and Saudi Arabia, the Royal Oman Police portal for Oman, and a fully online e-visa for Bahrain.",
+        "The Gulf is the most-visited region from Pakistan, but each country issues visit visas differently — sponsored e-visas for the UAE, the Hayya platform for Qatar, the Royal Oman Police portal for Oman, an online e-visa for Bahrain, a sponsor for Kuwait, and several different visas for Saudi Arabia.",
       ],
       sections: [
         { h2: "Gulf Visas Compared", links: countryLinks(gulf, { withAgency: true }) },
@@ -260,7 +264,7 @@ function hubs() {
         {
           h2: "Umrah, Family Visits and Business Trips",
           paragraphs: [
-            "Umrah is arranged as a package through licensed operators; see our Umrah packages page. Family visit visas in the UAE, Qatar and Oman are sponsored by the resident relative, and business visits need an invitation from the Gulf company.",
+            "Umrah is arranged as a package through licensed operators; see our Umrah packages page. Family visit visas in the UAE, Qatar, Oman and Kuwait are sponsored by the resident relative, and business visits need an invitation from the Gulf company.",
             workNote,
           ],
         },
@@ -313,10 +317,10 @@ function hubs() {
       kind: "hub",
       title: `Central Asia Visa from Pakistan ${YEAR} — Uzbekistan, Kazakhstan, Azerbaijan`,
       h1: "Central Asia & Caucasus Visas for Pakistanis",
-      metaDescription: "Uzbekistan, Kazakhstan, Kyrgyzstan, Tajikistan, Azerbaijan and Georgia visas for Pakistanis — e-visa or embassy, stay, price and Silk Road travel tips.",
+      metaDescription: "Uzbekistan, Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Azerbaijan and Georgia visas for Pakistanis: e-visa or embassy, stay and price.",
       intro: [
         "Central Asia is close to Pakistan, affordable and increasingly well connected — Samarkand and Bukhara, Almaty's mountains, Bishkek's lakes, Baku's old city and Tbilisi are all a few hours from Islamabad or Lahore via direct or one-stop flights.",
-        "Most of the region now offers e-visas to Pakistanis; Kazakhstan still needs an invitation-based embassy visa.",
+        "The visa route differs from one country to the next. Azerbaijan, Georgia, Tajikistan and Kyrgyzstan accept online applications. Kazakhstan, Uzbekistan and Turkmenistan start with an invitation from the country, followed by an embassy visa in Islamabad.",
       ],
       sections: [
         { h2: "Central Asia & Caucasus Visa Guides", links: countryLinks(central, { withAgency: true }) },
@@ -331,7 +335,7 @@ function hubs() {
         },
       ],
       faqs: [
-        { question: "Which Central Asian country is easiest for Pakistanis?", answer: "Azerbaijan, Uzbekistan, Kyrgyzstan and Tajikistan issue e-visas online. Georgia also offers an e-visa, and is visa-free if you hold a valid US, UK or Schengen visa." },
+        { question: "Which Central Asian country is easiest for Pakistanis?", answer: "Azerbaijan. Its e-visa needs few documents and usually takes three to five working days. Georgia also offers an e-visa, and is visa-free if you hold a valid US, UK or Schengen visa." },
         { question: "Does Kazakhstan give Pakistanis an e-visa?", answer: "No. A Kazakhstan visa for Pakistanis needs an invitation (visa support) and is issued by the Embassy of Kazakhstan in Islamabad." },
       ],
     },
@@ -342,11 +346,29 @@ function hubs() {
       h1: "East & Southeast Asia Visas for Pakistani Citizens",
       metaDescription: `Malaysia, Thailand, Singapore, Indonesia, Vietnam, Japan, Korea, China, Sri Lanka, Maldives and more — Asia visas for Pakistanis with ${YEAR} route & price.`,
       intro: [
-        "Asia is where most Pakistanis take their first international holiday. Malaysia, Thailand, Singapore, Indonesia (Bali), Vietnam, Cambodia and Sri Lanka issue visas online; China, Hong Kong, Japan, South Korea and the Philippines still need an embassy or visa-centre file.",
+        "Asia is where most Pakistanis take their first international holiday. Malaysia, Thailand, Singapore, Indonesia (Bali), Vietnam, Cambodia and Sri Lanka issue visas online, and the Philippines joined them in December 2026. Nepal and the Maldives give a visa on arrival. China, Japan and South Korea still need an embassy or visa-centre file, and Hong Kong decides applications at its own Immigration Department.",
         "O.S Travel & Tours is an authorised visa drop-box agent for several Asian embassies in Islamabad, which means fewer trips for you and a document check before submission.",
       ],
       sections: [
         { h2: "Asia Visa Guides for Pakistanis", links: countryLinks(asia, { withAgency: true }) },
+        {
+          h2: "Which Asian Visa Is Realistic for Your First Trip?",
+          compare: {
+            head: ["Your situation", "Good choices", "Why"],
+            rows: [
+              ["You leave in two weeks", "Sri Lanka, Azerbaijan, Vietnam", "Online decisions, usually within a few working days"],
+              ["No travel history", "Malaysia, Thailand, Indonesia", "Clear document lists, and trips that support later applications"],
+              ["Travelling with children", "Malaysia, Maldives, Sri Lanka", "Direct or short flights, and halal food"],
+              ["Business sourcing", "China, Vietnam, Hong Kong", "Visas based on an invitation or trade fair"],
+              ["Some travel history and steady income", "Singapore, Japan, South Korea", "Stricter files that carry weight on later applications"],
+            ],
+          },
+        },
+        {
+          h2: "Arrival Forms You Must File Before Landing",
+          paragraphs: ["Malaysia, Thailand, Singapore, Indonesia, the Philippines, Cambodia and the Maldives each ask for a free online form in the last days before arrival. It is separate from the visa."],
+          links: [{ label: "Asia digital arrival cards: when and where to file", path: "/digital-arrival-cards-asia/" }],
+        },
         {
           h2: "Popular Asia Combinations",
           list: [
@@ -399,7 +421,7 @@ function hubs() {
       h1: "UK, Ireland, Türkiye and Non-Schengen Europe — Visas for Pakistanis",
       metaDescription: "UK visitor visa, Ireland, Cyprus, Türkiye, Georgia, Serbia, Albania and Russia for Pakistani passport holders — which need a visa and which accept yours.",
       intro: [
-        "Not all of Europe is Schengen. The UK, Ireland and Cyprus issue their own visas; Türkiye, Georgia, Serbia and Albania have their own rules — and several of them accept a visa you may already hold.",
+        "Not all of Europe is Schengen. The UK, Ireland and Cyprus issue their own visas; Türkiye, Georgia, Belarus and the Balkan states have their own rules — and several of them accept a visa you may already hold.",
       ],
       sections: [
         { h2: "Non-Schengen Europe Visa Guides", links: countryLinks(europeNon, { withAgency: true }) },
@@ -520,54 +542,6 @@ function hubs() {
 // ═══════════════════════════════ SERVICES ═══════════════════════════════
 function services() {
   return [
-    {
-      slug: "umrah-packages",
-      kind: "service",
-      title: `Umrah Packages from Islamabad ${YEAR} — Visa, Flights & Hotels`,
-      h1: "Umrah Packages from Islamabad & Rawalpindi",
-      metaDescription: `Umrah packages ${YEAR} from Islamabad: Umrah visa, return flights to Jeddah / Madinah, hotels near Haram, transport. Economy to 5-star — custom quotes on WhatsApp.`,
-      intro: [
-        "O.S Travel & Tours arranges Umrah packages for families, couples and groups from Islamabad, Rawalpindi and across Pakistan — Umrah visa, return flights to Jeddah or Madinah, hotels in Makkah and Madinah, and ground transport between the holy cities.",
-        "Every package is quoted for your dates and hotel preference, so you know exactly what you pay for: distance from the Haram, meal plan, room sharing and airline.",
-      ],
-      sections: [
-        {
-          h2: "What an Umrah Package Includes",
-          list: [
-            "Umrah visa processed through the Saudi Nusuk system",
-            "Return air ticket from Islamabad, Lahore, Peshawar or Karachi to Jeddah / Madinah",
-            "Hotel in Makkah and Madinah — choose the distance from Haram",
-            "Transport: airport transfers and Makkah–Madinah travel (bus or Haramain train)",
-            "Travel insurance as required by the Saudi authorities",
-          ],
-        },
-        {
-          h2: "Choosing Your Package",
-          compare: {
-            head: ["", "Economy", "Standard", "Premium"],
-            rows: [
-              ["Hotel distance", "Shuttle / 800m+", "300–700m", "Facing or next to Haram"],
-              ["Room", "Quad / quint sharing", "Triple / quad", "Double / triple"],
-              ["Best for", "Budget & groups", "Families", "Elderly & short stays"],
-            ],
-          },
-        },
-        {
-          h2: "Documents for Umrah",
-          list: ["Passport valid for at least 6 months", "Recent photograph with white background", "CNIC copy", "Polio and meningitis vaccination certificates", "Marriage / family registration certificate for families travelling together"],
-        },
-        {
-          h2: "Umrah on a Saudi Tourist Visa",
-          paragraphs: ["If you hold a valid Saudi tourist e-visa — available to Pakistanis who hold a valid US, UK or Schengen visa — you can also perform Umrah outside Hajj season after booking your Umrah permit on the Nusuk app."],
-        },
-      ],
-      faqs: [
-        { question: "How much does an Umrah package cost from Islamabad?", answer: "The price depends on your travel dates, airline and hotel distance from the Haram. Ramadan and school-holiday dates cost more. Send your dates on WhatsApp for a written quote." },
-        { question: "How long does the Umrah visa take?", answer: "Usually a few working days once your passport details, photo and vaccination records are complete." },
-        { question: "Can women travel for Umrah without a mahram?", answer: "Saudi Arabia allows women over 18 to perform Umrah without a mahram when travelling with an approved group. We advise on current rules when you book." },
-      ],
-      related: [{ label: "Saudi Arabia visa for Pakistanis", path: "/saudi-arabia-visa-for-pakistani/" }, { label: "Ziyarat travel guide", path: "/ziyarat-visa-from-pakistan/" }],
-    },
     {
       slug: "hotel-booking",
       kind: "service",
@@ -884,7 +858,7 @@ function cities() {
   }));
 }
 
-export const articles = [...hubs(), ...services(), ...cities()].map((a) => ({
+export const articles = [...hubs(), ...asiaExtraPages(), ...pilgrimagePages(), ...services(), ...cities(), ...careerPages()].map((a) => ({
   image: IMG,
   related: [],
   ...a,
@@ -895,6 +869,8 @@ export const articleBySlug = Object.fromEntries(articles.map((a) => [a.slug, a])
 
 export const articleSections = {
   hub: { label: "Visa Guides by Region", crumb: "Visa Guides", crumbPath: "/visa-guides/" },
+  pilgrimage: { label: "Hajj & Umrah", crumb: "Umrah & Hajj", crumbPath: "/umrah-packages/" },
   service: { label: "Travel Services", crumb: "Services", crumbPath: "/visa/" },
   city: { label: "Cities We Serve", crumb: "Branches", crumbPath: "/branches/" },
+  career: { label: "Careers", crumb: "About", crumbPath: "/about/" },
 };

@@ -118,6 +118,53 @@ export const tools = [
       { question: "Why does my passport need six months' validity?", answer: "Many countries require the passport to stay valid for at least six months after you arrive. Renew it first if it expires sooner." },
     ],
   },
+  {
+    slug: "umrah-cost-calculator",
+    icon: "ri-moon-clear-line",
+    title: "Umrah Cost Calculator from Pakistan",
+    h1: "Umrah Cost Calculator from Pakistan",
+    short: "Add up flights, visa, hotels and riyal spending for your family.",
+    metaDescription: "Free Umrah cost calculator for Pakistani families: add flights, visa, Makkah and Madinah room rates in riyals, transport and food to see the total in PKR.",
+    intro: [
+      "Umrah costs come in two currencies. Flights and the visa are priced in rupees, while hotels, transport and food are often in riyals. Enter the figures from your quotes and the calculator turns everything into one total in rupees.",
+      "We do not fill in prices for you, because room rates change every week and a guess would mislead you. Use it to check a package quote, or to see whether booking each part separately is really cheaper.",
+    ],
+    how: [
+      "Enter how many people travel and how many share a room.",
+      "Add the flight and visa price per person in rupees.",
+      "Add nights and room rates for Makkah and Madinah in riyals. The rate is per room, not per bed.",
+      "Add transport and daily food, then read the total and the cost per person.",
+    ],
+    faqs: [
+      { question: "Which costs do people forget in an Umrah budget?", answer: "Food for every day, transport between Jeddah, Makkah and Madinah, ziyarat trips, vaccination, extra baggage and gifts. Two weeks of meals for a family is often the largest forgotten cost." },
+      { question: "How many nights should I plan in each city?", answer: "On a 15-day trip many families choose about 8 nights in Makkah and 7 in Madinah. Change the nights in the calculator to see how the total moves." },
+      { question: "Is a package cheaper than booking separately?", answer: "Sometimes. Groups get lower room rates, but a package may use a more distant hotel. Enter both versions here with the same hotel distance and compare." },
+      { question: "Which riyal rate does the calculator use?", answer: "Today's published rate, unless you type your own. Your bank or exchange company will charge slightly more." },
+    ],
+  },
+  {
+    slug: "currency-converter",
+    icon: "ri-calculator-line",
+    title: "Currency Converter to Pakistani Rupee (PKR)",
+    h1: "Currency Converter: Riyal, Dirham, Dollar & Euro to PKR",
+    short: "Convert riyals, dirhams, ringgit, baht and 35+ currencies to rupees.",
+    metaDescription: "Free currency converter for Pakistani travellers: Saudi riyal, UAE dirham, US dollar, euro, ringgit, baht and 35+ currencies to PKR at today's rate.",
+    intro: [
+      "Convert any travel budget to Pakistani rupees, or the other way round, at today's published rate. The list covers the currencies of the countries our clients visit most.",
+      "It is useful when a visa rule names a foreign amount. Indonesia, for example, asks for a statement with about USD 2,000, and Schengen insurance must cover €30,000. The converter shows what those figures mean in rupees today.",
+    ],
+    how: [
+      "Type the amount.",
+      "Choose the currency you have and the currency you want.",
+      "Read the result, or press Swap to turn it around.",
+      "Expect a slightly worse rate at a bank, airport or exchange company.",
+    ],
+    faqs: [
+      { question: "Why is the rate at my exchange company different?", answer: "This tool shows a mid-market rate. Banks, card companies and exchange companies add a margin, and open-market cash rates can differ again." },
+      { question: "Should I carry cash or a card?", answer: "Both. Turn on international use for your debit card before you leave, and carry some clean US dollar notes as a backup. Declare amounts above the State Bank limit." },
+      { question: "How often do the rates update?", answer: "Once a day. The date of the last update is shown under the result." },
+    ],
+  },
 ];
 
 export const toolBySlug = Object.fromEntries(tools.map((t) => [t.slug, t]));
@@ -126,6 +173,6 @@ export const toolPath = (slug) => `/tools/${slug}/`;
 export const toolsHub = {
   title: "Free Travel & Visa Tools for Pakistani Travellers",
   h1: "Free Travel & Visa Tools",
-  metaDescription: "Free tools for Pakistani travellers: visa fee calculator, Schengen 90/180 calculator, document checklist maker, visa finder and apply-by date planner.",
+  metaDescription: "Free tools for Pakistani travellers: visa fee calculator, Umrah cost calculator, currency converter, Schengen 90/180 days, document checklist and visa finder.",
   intro: "Simple, free tools built by our visa desk in Blue Area, Islamabad to help you plan a trip — check costs, documents, Schengen days and deadlines before you apply.",
 };

@@ -12,13 +12,11 @@ import { site } from "./site.js";
 import { formatPrice, PRICES_UPDATED } from "./pricing.js";
 import { dropboxNotices } from "./dropboxNotices.js";
 import { guidePath, agencyPath, consultantPath } from "./countryDirectory.js";
-import { fitTitle, seasonLabel } from "./seoText.js";
+import { fitTitle, seasonLabel, processingText } from "./seoText.js";
 import { countryDetails } from "./fileProcessingDetails.js";
 
 // Arrival rules for countries that don't need a visa in advance.
 const NO_ADVANCE = { voa: "visa on arrival", visafree: "no visa (visitor's permit on arrival)" };
-
-const CONTACT_LABELS = /phone|tel|fax|email|e-mail|address|website|working hours|work time|office hours|inquiry|release hours|emergency/i;
 
 function findFact(facts, re) {
   const f = facts.find((x) => re.test(x.label) && x.value);
@@ -62,6 +60,15 @@ export function priceRows(entry) {
 
 function steps(entry, kind) {
   const n = entry.name;
+  if (entry.data.steps) return entry.data.steps;
+  if (NO_ADVANCE[entry.data.route]) {
+    return [
+      `Send us your passport copy and travel dates; we check that the ${n} entry rules fit your trip.`,
+      `We book the return flight and the accommodation that airline staff and immigration ask to see.`,
+      `You complete any online registration or arrival form ${n} asks for before the flight.`,
+      `On arrival, show your passport, return ticket, hotel booking and funds at the immigration desk.`,
+    ];
+  }
   if (kind === "evisa") {
     return [
       `Send scanned copies of your passport bio-page, photo and CNIC to O.S Travel & Tours on WhatsApp or email.`,
@@ -120,12 +127,13 @@ export function guideContent(entry) {
     },
     {
       h2: `${n} Visit Visa Requirements from Pakistan — Documents Checklist`,
-      list: d.requirements.filter((r) => !CONTACT_LABELS.test(r)).slice(0, 14),
+      list: d.requirements,
     },
     {
       h2: `How to Apply for a ${n} Visa from Pakistan`,
       ordered: steps(entry, kind),
     },
+    ...(d.guide || []),
     countryDetails[d.slug] && {
       h2: `${n} Travel Basics for Pakistani Visitors`,
       table: [
@@ -135,11 +143,11 @@ export function guideContent(entry) {
       ],
       paragraphs: countryDetails[d.slug].tip ? [`Visa tip: ${countryDetails[d.slug].tip}`] : [],
     },
-    {
+    !arrival && {
       h2: `${n} Visa Processing Time`,
       paragraphs: [
         processing
-          ? `Typical processing time for a ${n} visa for Pakistani applicants is ${processing.toLowerCase()}. Apply well before your travel date — embassies can take longer in peak season and may ask for extra documents.`
+          ? `Typical processing time for a ${n} visa for Pakistani applicants is ${processingText(processing)}. Apply well before your travel date — embassies can take longer in peak season and may ask for extra documents.`
           : `Processing time for a ${n} visa depends on the embassy workload and your profile. Apply at least 3–4 weeks before your travel date.`,
       ],
     },
@@ -150,19 +158,19 @@ export function guideContent(entry) {
       question: `Do Pakistanis need a visa for ${n}?`,
       answer: arrival
         ? `Not in advance. Pakistani passport holders receive a ${arrival} in ${n} when they show a return ticket, confirmed accommodation and enough funds. O.S Travel & Tours books the flights and hotels that immigration checks.`
-        : `Yes. Pakistani passport holders must get a ${n} visa${kind === "evisa" ? " or electronic travel authorisation online" : ""} before travelling. O.S Travel & Tours can apply on your behalf.`,
+        : `Yes. Pakistani passport holders must get a ${n} visa${d.route === "sponsor" ? " through a sponsor" : kind === "evisa" ? " or electronic travel authorisation online" : ""} before travelling. ${d.steps ? "We check the sponsor's documents and guide both sides through the request." : "O.S Travel & Tours can apply on your behalf."}`,
     },
     {
       question: `How much does a ${n} visa cost for Pakistani citizens?`,
-      answer: `With O.S Travel & Tours the ${n} visa costs ${priceText} (${PRICES_UPDATED} price list).${price && price.note ? " " + price.note : ""}`,
+      answer: price ? `With O.S Travel & Tours the ${n} visa costs ${priceText} (${PRICES_UPDATED} price list).${price.note ? " " + price.note : ""}` : `We quote the ${n} visa on request, because the cost depends on the visa type and your profile. Ask on WhatsApp for a written price.`,
     },
     {
       question: `How long does a ${n} visa take from Pakistan?`,
-      answer: processing ? `Usually ${processing.toLowerCase()}, depending on the embassy and your documents.` : `It depends on the embassy — contact us for the current processing time.`,
+      answer: arrival ? `The visa or permit is given at the airport, so there is no wait before you travel.` : processing ? `Usually ${processingText(processing)}, depending on the ${kind === "evisa" ? "workload" : "embassy"} and your documents.` : `It depends on the embassy — contact us for the current processing time.`,
     },
     {
       question: `What bank balance is needed for a ${n} visa?`,
-      answer: `There is no single official figure for most countries; the embassy wants to see a stable 6-month statement that comfortably covers your trip. We review your statement before submission and advise if it needs strengthening.`,
+      answer: arrival ? `No fixed figure is published for most countries. Carry enough cash and a working card for hotels, food and transport for the whole stay, because immigration may ask.` : `There is no single official figure for most countries; the ${kind === "evisa" ? "visa officer" : "embassy"} wants to see a stable 6-month statement that comfortably covers your trip. We review your statement before submission and advise if it needs strengthening.`,
     },
     {
       question: `Can I apply for a ${n} visa from outside Islamabad?`,
@@ -199,16 +207,22 @@ export function agencyContent(entry) {
   const processing = findFact(d.facts, /processing time/i);
   const where = findFact(d.facts, /submission|^application$|application centre/i);
   const details = countryDetails[d.slug];
-  const docs = d.requirements.filter((r) => !CONTACT_LABELS.test(r) && r.length < 140);
+  const docs = d.requirements.filter((r) => r.length < 140);
 
   const reasons = [
     notice ? notice.heading + " — " + notice.text.split(".")[0] + "." : null,
-    `Licensed by the Department of Tourist Services (DTS), Government of Pakistan, with ${site.stats[0].value} years of ${n} visa experience.`,
+    `Licensed by the Department of Tourist Services (DTS), Government of Pakistan, with ${site.stats[0].value} years of visa experience.`,
     `Physical office in Blue Area, Islamabad — walk in for a face-to-face ${n} file review.`,
     `Transparent ${n} visa price (${priceText}) agreed before you pay.`,
   ].filter(Boolean);
 
-  const included = {
+  const arrival = NO_ADVANCE[d.route];
+  const included = d.included || (arrival ? [
+    `Advice on the ${n} entry rules for your passport and travel dates`,
+    "Return flight and hotel bookings that check-in staff can verify",
+    "Help with any online registration or arrival form",
+    "Travel insurance and WhatsApp support while you travel",
+  ] : {
     evisa: [
       `Eligibility check and ${n} application filed on the official portal`,
       "Government fee payment handled for you",
@@ -236,7 +250,7 @@ export function agencyContent(entry) {
       "Embassy / drop-box submission and passport collection",
       "Status updates on WhatsApp",
     ],
-  }[kind];
+  }[kind]);
 
   const sections = [
     notice && {
@@ -261,7 +275,7 @@ export function agencyContent(entry) {
         rows: [
           ["File check before submission", "Every document reviewed by our visa desk", "You rely on your own reading of the rules"],
           ["Flight & hotel reservations", "Prepared for the application", "You book or arrange them"],
-          [kind === "evisa" ? "Online application" : "Appointment / submission", kind === "evisa" ? "We fill and submit it on the official portal" : "We book and brief you", kind === "evisa" ? "You fill the portal yourself" : "You find and book slots yourself"],
+          d.steps ? ["Visa request", "We check the sponsor's documents before the request is made", "You and your sponsor work out the rules"] : arrival ? ["Entry paperwork", "We check your bookings and arrival form before you fly", "You check the entry rules yourself"] : [kind === "evisa" ? "Online application" : "Appointment / submission", kind === "evisa" ? "We fill and submit it on the official portal" : "We book and brief you", kind === "evisa" ? "You fill the portal yourself" : "You find and book slots yourself"],
           ["Status updates", "On WhatsApp until the decision", "You track it yourself"],
           ["Cost", `Service charge ${priceText} + official fee`, "Official fee only"],
         ],
@@ -284,8 +298,10 @@ export function agencyContent(entry) {
   const faqs = [
     {
       question: `How long does O.S Travel & Tours take to process a ${n} visa?`,
-      answer: processing
-        ? `We prepare the file within a few working days of receiving complete documents; the ${n} decision itself usually takes ${processing.toLowerCase()}.`
+      answer: arrival
+        ? `There is no visa decision to wait for when you use ${arrival}. We usually need a day or two to check your documents and arrange the bookings.`
+        : processing
+        ? `We prepare the file within a few working days of receiving complete documents; the ${n} decision itself usually takes ${processingText(processing)}.`
         : `We prepare the file within a few working days of receiving complete documents; the decision time depends on the ${n} authorities' workload.`,
     },
     {
@@ -296,7 +312,7 @@ export function agencyContent(entry) {
     },
     {
       question: `Which is the best travel agency for ${n} visa in Pakistan?`,
-      answer: `O.S Travel & Tours in Blue Area, Islamabad is a DTS-licensed agency${notice ? ` and an authorized ${n} visa drop box agent,` : ""} with ${site.stats[0].value} years of experience processing ${n} visas for Pakistani citizens, with transparent pricing and WhatsApp support.`,
+      answer: `O.S Travel & Tours in Blue Area, Islamabad is a DTS-licensed agency${notice ? ` and an authorized ${n} visa drop box agent,` : ""} with ${site.stats[0].value} years of experience with visas for Pakistani citizens, transparent pricing and WhatsApp support.`,
     },
     {
       question: `How much does O.S Travel & Tours charge for a ${n} visa?`,
@@ -308,7 +324,9 @@ export function agencyContent(entry) {
     },
     {
       question: `Do I need to visit your office for a ${n} visa?`,
-      answer: kind === "evisa"
+      answer: arrival
+        ? `No. Send your passport copy and dates on WhatsApp; we advise you and book the flight and hotel remotely.`
+        : kind === "evisa"
         ? `No. The ${n} visa is processed online — just send scanned documents on WhatsApp or email.`
         : `Not necessarily. Many clients share documents on WhatsApp and courier their passport; you are welcome to visit our Blue Area office for a face-to-face review.`,
     },
@@ -332,9 +350,9 @@ export function agencyContent(entry) {
 // Plain-HTML rendering for the prerenderer.
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export function contentToHtml(c) {
-  let h = c.intro.map((p) => `<p>${esc(p)}</p>`).join("");
-  for (const s of c.sections) {
+export function sectionsToHtml(sections) {
+  let h = "";
+  for (const s of sections) {
     h += `<h2>${esc(s.h2)}</h2>`;
     (s.paragraphs || []).forEach((p) => (h += `<p>${esc(p)}</p>`));
     if (s.table && s.table.length) h += `<table>${s.table.map((r) => `<tr><th>${esc(r.label)}</th><td>${esc(r.value)}</td></tr>`).join("")}</table>`;
@@ -343,6 +361,11 @@ export function contentToHtml(c) {
     if (s.compare) h += `<table><tr>${s.compare.head.map((x) => `<th>${esc(x)}</th>`).join("")}</tr>${s.compare.rows.map((r) => `<tr>${r.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table>`;
     if (s.links) h += `<ul>${s.links.map((l) => `<li><a href="${l.path}">${esc(l.label)}</a>${l.note ? ` — ${esc(l.note)}` : ""}${l.extra ? ` · <a href="${l.extra.path}">${esc(l.extra.label)}</a>` : ""}</li>`).join("")}</ul>`;
   }
+  return h;
+}
+
+export function contentToHtml(c) {
+  let h = c.intro.map((p) => `<p>${esc(p)}</p>`).join("") + sectionsToHtml(c.sections);
   h += `<h2>Frequently Asked Questions</h2>`;
   c.faqs.forEach((f) => (h += `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`));
   if (c.official) h += `<p>Official source: <a href="${esc(c.official.url)}" rel="noopener nofollow">${esc(c.official.label)}</a></p>`;

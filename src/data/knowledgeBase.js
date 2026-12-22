@@ -1,5 +1,13 @@
 import { visaCountriesRaw } from "./visaCountries.raw.js";
 import { fileProcessingCountriesData } from "./fileProcessingCountries.raw.js";
+import { osPrices, formatPrice, PRICES_UPDATED } from "./pricing.js";
+
+function priceLine(slug) {
+  const p = osPrices[slug];
+  if (!p) return "on request (ask on WhatsApp)";
+  const rows = p.options || [{ label: p.label, price: p.price }];
+  return `${rows.map((o) => `${o.label} ${formatPrice(o.price, p.currency)}`).join("; ")} (${PRICES_UPDATED})${p.note ? `. ${p.note}` : ""}`;
+}
 
 function formatCountry(c, category) {
   const facts = (c.facts || [])
@@ -12,6 +20,7 @@ function formatCountry(c, category) {
 
   return `
 ### ${c.name} (${category})
+O.S price: ${priceLine(c.slug)}
 Facts:
 ${facts || "  (none listed)"}
 Requirements:

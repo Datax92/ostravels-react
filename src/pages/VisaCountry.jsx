@@ -4,6 +4,7 @@ import NotFound from "./NotFound";
 import { site } from "../data/site";
 import SEO from "../components/SEO";
 import FAQAccordion from "../components/FAQAccordion";
+import ContentSections from "../components/ContentSections";
 import ServiceSchema from "../components/ServiceSchema";
 import { visaCountryKeywords } from "../data/seoKeywords";
 import { dropboxNotices } from "../data/dropboxNotices";
@@ -156,6 +157,8 @@ export default function VisaCountry() {
                   </ul>
                 </>
               )}
+
+              {country.more && <ContentSections sections={country.more} />}
 
               <h2>Why Apply Through Us</h2>
               <p>

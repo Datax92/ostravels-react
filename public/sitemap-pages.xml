@@ -98,4 +98,11 @@
     <priority>0.90</priority>
     <image:image><image:loc>https://ostravels.com/img/og-cover.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://ostravels.com/careers/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <image:image><image:loc>https://ostravels.com/img/og-cover.jpg</image:loc></image:image>
+  </url>
 </urlset>

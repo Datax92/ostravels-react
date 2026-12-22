@@ -43,6 +43,7 @@ export default function Footer() {
             <li><Link to="/contact/">Contact Us</Link></li>
             <li><Link to="/branches/">Our Office</Link></li>
             <li><Link to="/about/registrations-and-licenses/">Government DTS License</Link></li>
+            <li><Link to="/careers/">Careers & Training</Link></li>
             <li><Link to="/reviews/">Client Reviews</Link></li>
             <li><Link to="/blog/">Travel Blog</Link></li>
             <li><Link to="/visa-guides/">Visa Price List 2026</Link></li>
@@ -77,9 +78,16 @@ export default function Footer() {
             <li><Link to="/visa/kenya-visa/">Kenya eTA</Link></li>
             <li><Link to="/visa/dubai-uae-visa/">Dubai (UAE) Visa</Link></li>
             <li><Link to="/umrah-packages/">Umrah Packages</Link></li>
+            <li><Link to="/ramadan-umrah-packages/">Ramadan Umrah 2027</Link></li>
+            <li><Link to="/hajj-packages/">Hajj 2027</Link></li>
+            <li><Link to="/asia-visa-from-pakistan/">Asia Visas</Link></li>
+            <li><Link to="/visa/vietnam-visa/">Vietnam Visa</Link></li>
+            <li><Link to="/visa/indonesia-visa/">Indonesia Visa</Link></li>
+            <li><Link to="/visa/azerbaijan-visa/">Azerbaijan Visa</Link></li>
             <li><Link to="/hotel-booking/">Hotel Booking</Link></li>
             <li><Link to="/embassy-appointment-booking/">Embassy Appointments</Link></li>
             <li><Link to="/e-visa-countries-for-pakistani/">E-Visa Countries</Link></li>
+            <li><Link to="/schengen-visa-ratio-from-pakistan/">Schengen Visa Ratio</Link></li>
           </ul>
         </div>
 

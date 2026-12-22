@@ -13,6 +13,16 @@
       "permanent": true
     },
     {
+      "source": "/career/",
+      "destination": "/careers/",
+      "permanent": true
+    },
+    {
+      "source": "/training-academy/",
+      "destination": "/careers/",
+      "permanent": true
+    },
+    {
       "source": "/about-us/",
       "destination": "/about/",
       "permanent": true
@@ -100,6 +110,36 @@
     {
       "source": "/visa/tajikistan/",
       "destination": "/visa/tajikistan-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/haj/",
+      "destination": "/hajj-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/hajj/",
+      "destination": "/hajj-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/hajj-package/",
+      "destination": "/hajj-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/umrah/",
+      "destination": "/umrah-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/umrah-package/",
+      "destination": "/umrah-packages/",
+      "permanent": true
+    },
+    {
+      "source": "/packages/",
+      "destination": "/holiday-packages/",
       "permanent": true
     },
     {
