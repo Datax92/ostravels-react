@@ -59,7 +59,7 @@ export default function BranchesIndex() {
               Conveniently situated in Islamabad&apos;s primary commercial center on Fazal-e-Haq Road. Our central visa team handles in-person applicant document audits, embassy drop-box submissions, instant flight reservations, and Schengen travel insurance.
             </p>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1rem", marginBottom: "2rem", background: "#f8fafc", padding: "1.25rem", borderRadius: "12px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: "1rem", marginBottom: "2rem", background: "#f8fafc", padding: "1.25rem", borderRadius: "12px" }}>
               <div>
                 <strong style={{ color: "#1a1a2e", display: "block", marginBottom: "0.25rem" }}>
                   <i className="ri-map-pin-2-fill" style={{ color: "#F5A623", marginRight: "0.5rem" }}></i> Address

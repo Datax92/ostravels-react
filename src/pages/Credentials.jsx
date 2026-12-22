@@ -83,7 +83,7 @@ export default function Credentials() {
             Transparency and regulatory compliance are foundational to our operations. O.S Travel &amp; Tours operates in full accordance with Pakistani corporate, tourism, and financial regulations.
           </p>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "1.75rem", marginBottom: "3rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: "1.75rem", marginBottom: "3rem" }}>
             {credentials.map((c, i) => (
               <div
                 key={i}

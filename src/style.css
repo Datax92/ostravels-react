@@ -633,14 +633,15 @@ ul {
 }
 
 .req__list li {
-  display: flex;
-  gap: 0.6rem;
-  padding: 0.5rem 0;
+  position: relative;
+  padding: 0.5rem 0 0.5rem 1.6rem;
   border-bottom: 1px dashed var(--extra-light);
   color: var(--text-dark);
 }
 
 .req__list li i {
+  position: absolute;
+  left: 0;
   color: var(--primary-color);
 }
 
@@ -4787,6 +4788,10 @@ p, li, td, th, h1, h2, h3 {
   overflow-wrap: anywhere;
 }
 
+.detail__side .stat span:first-child {
+  overflow-wrap: break-word;
+}
+
 @media (max-width: 1024px) {
   .detail__grid {
     gap: 1.75rem;
@@ -4810,7 +4815,8 @@ p, li, td, th, h1, h2, h3 {
   }
 
   .detail__side .stat {
-    grid-template-columns: 1fr auto;
+    /* the label keeps at least its longest word; the value is capped */
+    grid-template-columns: minmax(min-content, 1fr) fit-content(60%);
   }
 
   .ticket__submit {
@@ -5688,4 +5694,30 @@ p, li, td, th, h1, h2, h3 {
 }
 @media (prefers-reduced-motion: reduce) {
   .snav__panel, .snav__drawer, .snav__overlay, .snav__caret { transition: none !important; }
+}
+
+/* very small phones: the bottom bar already has WhatsApp, so keep room for the menu button */
+@media (max-width: 350px) {
+  .snav__actions .snav__cta { display: none; }
+}
+
+/* phones: nothing may be wider than the screen */
+@media (max-width: 768px) {
+  .guides__table tbody th { width: auto; }
+  .reveal--left, .reveal--right { transform: translateY(24px); }
+  .reveal--left[data-visible="true"], .reveal--right[data-visible="true"] { transform: none; }
+}
+@media (max-width: 400px) {
+  main .btn { white-space: normal; max-width: 100%; }
+  .req__list a, .landing__body a { white-space: normal; max-width: 100%; }
+}
+
+/* phones: the bottom bar already has WhatsApp; the floating copy only covered text */
+@media (max-width: 768px) {
+  .floating__buttons .floating__btn--whatsapp { display: none; }
+}
+@media (max-width: 640px) {
+  .guides__table, .guides__table thead, .guides__table tbody { display: block; }
+  .guides__table thead tr { display: flex; background: #1a1a2e; }
+  .guides__table thead th:first-child { flex: 1; }
 }

@@ -118,7 +118,7 @@ export default function VisaIndex() {
         </div>
 
         {/* Location & Regional Intersection Sections (Task 3.3) */}
-        <div style={{ marginTop: "4rem", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "2rem" }}>
+        <div style={{ marginTop: "4rem", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: "2rem" }}>
           <div style={{ background: "#ffffff", padding: "2rem", borderRadius: "16px", border: "1px solid #e2e8f0", boxShadow: "0 4px 15px rgba(0,0,0,0.03)" }}>
             <h3 style={{ color: "#1a1a2e", marginBottom: "0.75rem", fontSize: "1.3rem" }}>
               <i className="ri-map-pin-2-fill" style={{ color: "#F5A623", marginRight: "0.5rem" }}></i>
