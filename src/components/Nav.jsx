@@ -45,7 +45,6 @@ const COMPANY = [
   { to: "/branches/islamabad-blue-area/", icon: "ri-map-pin-line", label: "Our Office", note: "Blue Area, Islamabad" },
   { to: "/reviews/", icon: "ri-star-line", label: "Client Reviews", note: "What travellers say" },
   { to: "/about/registrations-and-licenses/", icon: "ri-government-line", label: "Licenses & DTS", note: "Verify our registration" },
-  { to: "/careers/", icon: "ri-briefcase-line", label: "Careers & Training", note: "Visa & ticketing courses" },
   { to: "/contact/", icon: "ri-customer-service-2-line", label: "Contact Us", note: "Call, WhatsApp or visit" },
 ];
 

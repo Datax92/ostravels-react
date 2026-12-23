@@ -13,13 +13,18 @@
       "permanent": true
     },
     {
+      "source": "/careers/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
       "source": "/career/",
-      "destination": "/careers/",
+      "destination": "/about/",
       "permanent": true
     },
     {
       "source": "/training-academy/",
-      "destination": "/careers/",
+      "destination": "/about/",
       "permanent": true
     },
     {

@@ -15,7 +15,6 @@ import { countryDirectory, guidePath, agencyPath, consultantPath } from "./count
 import { routeOf, ROUTE_LABEL, byKeys, byRoute } from "./countryRoutes.js";
 import { pilgrimagePages } from "./pilgrimage.js";
 import { asiaExtraPages } from "./asiaExtras.js";
-import { careerPages } from "./careers.js";
 
 const YEAR = PRICES_UPDATED.split(" ")[1];
 const WA = site.phones[1];
@@ -858,7 +857,7 @@ function cities() {
   }));
 }
 
-export const articles = [...hubs(), ...asiaExtraPages(), ...pilgrimagePages(), ...services(), ...cities(), ...careerPages()].map((a) => ({
+export const articles = [...hubs(), ...asiaExtraPages(), ...pilgrimagePages(), ...services(), ...cities()].map((a) => ({
   image: IMG,
   related: [],
   ...a,
@@ -872,5 +871,4 @@ export const articleSections = {
   pilgrimage: { label: "Hajj & Umrah", crumb: "Umrah & Hajj", crumbPath: "/umrah-packages/" },
   service: { label: "Travel Services", crumb: "Services", crumbPath: "/visa/" },
   city: { label: "Cities We Serve", crumb: "Branches", crumbPath: "/branches/" },
-  career: { label: "Careers", crumb: "About", crumbPath: "/about/" },
 };

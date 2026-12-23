@@ -43,7 +43,6 @@ export default function Footer() {
             <li><Link to="/contact/">Contact Us</Link></li>
             <li><Link to="/branches/">Our Office</Link></li>
             <li><Link to="/about/registrations-and-licenses/">Government DTS License</Link></li>
-            <li><Link to="/careers/">Careers & Training</Link></li>
             <li><Link to="/reviews/">Client Reviews</Link></li>
             <li><Link to="/blog/">Travel Blog</Link></li>
             <li><Link to="/visa-guides/">Visa Price List 2026</Link></li>

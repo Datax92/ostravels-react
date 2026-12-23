@@ -48,7 +48,6 @@ const SITE_LINKS = `<nav aria-label="Site sections"><h2>Explore O.S Travel &amp;
   link("/umrah-packages/", "Umrah Packages"),
   link("/ramadan-umrah-packages/", "Ramadan Umrah 2027"),
   link("/hajj-packages/", "Hajj 2027 from Pakistan"),
-  link("/careers/", "Careers & Training Courses"),
   link("/digital-arrival-cards-asia/", "Asia Digital Arrival Cards"),
   link("/hotel-booking/", "Hotel Booking"),
   link("/embassy-appointment-booking/", "Embassy & VFS Appointments"),
@@ -400,13 +399,13 @@ for (const a of articles) {
     title: a.title,
     description: a.metaDescription,
     image: a.image,
-    priority: a.kind === "hub" ? "0.80" : ["service", "pilgrimage", "career"].includes(a.kind) ? "0.80" : "0.65",
+    priority: a.kind === "hub" ? "0.80" : ["service", "pilgrimage"].includes(a.kind) ? "0.80" : "0.65",
     changefreq: "monthly",
     h1: a.h1,
     content: contentToHtml(a),
     faqs: a.faqs,
     crumbs: [[sec.crumb, sec.crumbPath], [a.h1]],
-    section: { hub: "visa-hubs", service: "services", city: "locations", pilgrimage: "hajj-umrah", career: "pages" }[a.kind],
+    section: { hub: "visa-hubs", service: "services", city: "locations", pilgrimage: "hajj-umrah" }[a.kind],
     schema: a.schema,
   });
 }
