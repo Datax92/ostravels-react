@@ -50,18 +50,43 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "TravelAgency",
+      "@type": ["TravelAgency", "Organization"],
+      "@id": "https://ostravels.com/#organization",
       "name": "O.S Travel & Tours",
-      "alternateName": "OS Travel",
-      "url": "https://ostravels.com",
-      "logo": "https://ostravels.com/favicon/logo.webp",
+      "legalName": "O.S Travel & Tours",
+      "alternateName": ["OS Travel", "O.S Travels"],
+      "url": "https://ostravels.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ostravels.com/favicon/logo.png",
+        "width": 1536,
+        "height": 1024
+      },
       "image": "https://ostravels.com/img/og-cover.jpg",
       "description": "Best and top travel agency in Islamabad, Pakistan — offering visa services, Umrah visa, air ticketing, hotel booking, travel insurance and Schengen visa file processing.",
-      "telephone": ["+92-51-2120700", "+92-51-2805570", "+92-333-5542877"],
+      "telephone": ["+92-51-2120700", "+92-333-5542877"],
       "email": "info@ostravels.com",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+92-51-2120700",
+          "email": "info@ostravels.com",
+          "areaServed": "PK",
+          "availableLanguage": ["English", "Urdu"]
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+92-333-5542877",
+          "areaServed": "PK",
+          "availableLanguage": ["English", "Urdu"]
+        }
+      ],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Office # 3, Aaly Plaza, Fazal-e-Haq Rd, Block E, G-6/2, Blue Area",
+        "postalCode": "44000",
         "addressLocality": "Islamabad",
         "addressRegion": "Islamabad Capital Territory",
         "addressCountry": "PK"
@@ -95,16 +120,21 @@
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": "https://ostravels.com/#website",
       "name": "O.S Travel & Tours",
-      "url": "https://ostravels.com",
+      "url": "https://ostravels.com/",
       "description": "Best travel agency in Islamabad, Pakistan for visa services, air ticketing, hotel booking and Schengen visa file processing.",
       "inLanguage": "en-PK",
       "publisher": {
         "@type": "Organization",
+        "@id": "https://ostravels.com/#organization",
         "name": "O.S Travel & Tours",
+        "url": "https://ostravels.com/",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://ostravels.com/favicon/apple-touch-icon.png"
+          "url": "https://ostravels.com/favicon/logo.png",
+          "width": 1536,
+          "height": 1024
         }
       }
     }

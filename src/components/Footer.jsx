@@ -96,7 +96,7 @@ export default function Footer() {
           <ul className="footer__links">
             <li>
               <a href={`tel:${site.phones[0]}`}>
-                <span><i className="ri-phone-fill"></i></span> {site.phones[0]} / 051-2805570
+                <span><i className="ri-phone-fill"></i></span> {site.phones[0]}
               </a>
             </li>
             <li>

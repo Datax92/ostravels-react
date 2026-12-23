@@ -5,6 +5,7 @@ import { brandTitle, clampDescription } from "../data/seoText";
 const SITE_URL = "https://ostravels.com";
 const SITE_NAME = "O.S Travel & Tours";
 const DEFAULT_IMAGE = `${SITE_URL}/img/og-cover.jpg`;
+const ORG_REF = { "@type": "Organization", "@id": `${SITE_URL}/#organization`, "name": SITE_NAME, "url": `${SITE_URL}/`, "logo": { "@type": "ImageObject", "url": `${SITE_URL}/favicon/logo.png`, "width": 1536, "height": 1024 } };
 // ===============================================================================
 
 function setMetaTag(attr, key, content) {
@@ -147,16 +148,12 @@ export default function SEO({
       "description": description,
       "url": canonicalUrl,
       "image": ogImage,
-      "isPartOf": { "@type": "WebSite", "url": SITE_URL, "name": SITE_NAME },
-      "publisher": {
-        "@type": "Organization",
-        "name": SITE_NAME,
-        "logo": { "@type": "ImageObject", "url": `${SITE_URL}/favicon/apple-touch-icon.png` },
-      },
+      "isPartOf": { "@type": "WebSite", "@id": `${SITE_URL}/#website`, "url": `${SITE_URL}/`, "name": SITE_NAME },
+      "publisher": ORG_REF,
       ...(type === "article" && datePublished ? {
         "datePublished": datePublished,
         "dateModified": dateModified || datePublished,
-        "author": { "@type": "Organization", "name": SITE_NAME },
+        "author": ORG_REF,
       } : {}),
     };
     setJsonLd("webpage", webPageSchema);

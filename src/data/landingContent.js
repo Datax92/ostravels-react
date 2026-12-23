@@ -277,7 +277,7 @@ export function agencyContent(entry) {
           ["Flight & hotel reservations", "Prepared for the application", "You book or arrange them"],
           d.steps ? ["Visa request", "We check the sponsor's documents before the request is made", "You and your sponsor work out the rules"] : arrival ? ["Entry paperwork", "We check your bookings and arrival form before you fly", "You check the entry rules yourself"] : [kind === "evisa" ? "Online application" : "Appointment / submission", kind === "evisa" ? "We fill and submit it on the official portal" : "We book and brief you", kind === "evisa" ? "You fill the portal yourself" : "You find and book slots yourself"],
           ["Status updates", "On WhatsApp until the decision", "You track it yourself"],
-          ["Cost", `Service charge ${priceText} + official fee`, "Official fee only"],
+          ["Cost", price?.includesVisaFee ? `${priceText}, visa fee included` : `Service charge ${priceText} + official fee`, "Official fee only"],
         ],
       },
     },

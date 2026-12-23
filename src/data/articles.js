@@ -18,7 +18,7 @@ import { asiaExtraPages } from "./asiaExtras.js";
 import { careerPages } from "./careers.js";
 
 const YEAR = PRICES_UPDATED.split(" ")[1];
-const WA = site.phones[2];
+const WA = site.phones[1];
 const IMG = "https://ostravels.com/img/og-cover.jpg";
 
 const fact = (entry, re) => {

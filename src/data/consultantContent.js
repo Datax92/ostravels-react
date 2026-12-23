@@ -357,7 +357,7 @@ export function consultantContent(entry) {
       table: [
         { label: "Office", value: site.address },
         { label: "Hours", value: "Monday to Saturday, 9:00 am – 6:00 pm" },
-        { label: "WhatsApp", value: site.phones[2] },
+        { label: "WhatsApp", value: site.phones[1] },
         { label: "Phone", value: site.phones[0] },
       ],
       paragraphs: [
@@ -368,7 +368,9 @@ export function consultantContent(entry) {
       h2: `How to Choose a Genuine ${n} Visa Consultant`,
       list: [
         "Check the agency's DTS licence on the government website before handing over your passport.",
-        `Ask for the ${n} service charge in writing, separate from the official ${kind === "online" ? "visa" : "embassy"} fee (ours is ${priceText}).`,
+        price?.includesVisaFee
+          ? `Ask for the full ${n} price in writing and what it includes (ours is ${priceText}, visa fee included).`
+          : `Ask for the ${n} service charge in writing, separate from the official ${kind === "online" ? "visa" : "embassy"} fee (ours is ${priceText}).`,
         "Walk away from anyone who promises a guaranteed visa — only the embassy decides.",
         "Never accept fake bank statements, invitations or bookings — they lead to refusals and bans.",
         notice ? `For ${n}, confirm the agent is on the embassy's authorized drop box list.` : "Prefer a consultant with a physical office you can visit.",
@@ -410,7 +412,7 @@ export function consultantContent(entry) {
     },
     {
       question: `Where can I meet a ${n} visa consultant in Islamabad?`,
-      answer: `At O.S Travel & Tours, ${site.address}. We are open Monday to Saturday, 9 am to 6 pm — message ${site.phones[2]} on WhatsApp to book a time.`,
+      answer: `At O.S Travel & Tours, ${site.address}. We are open Monday to Saturday, 9 am to 6 pm — message ${site.phones[1]} on WhatsApp to book a time.`,
     },
     {
       question: `Can I apply for a ${n} visa myself, without a consultant?`,

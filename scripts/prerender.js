@@ -56,9 +56,15 @@ const SITE_LINKS = `<nav aria-label="Site sections"><h2>Explore O.S Travel &amp;
   link("/reviews/", "Client Reviews"),
   link("/about/", "About Us"),
   link("/contact/", "Contact Us"),
+])}<h2>Company</h2>${ul([
+  link("/branches/", "Our Office Location"),
+  link("/branches/islamabad-blue-area/", "Blue Area Head Office, Islamabad"),
+  link("/about/registrations-and-licenses/", "Government DTS Licence & Registrations"),
+  link("/privacy-policy/", "Privacy Policy"),
+  link("/terms/", "Terms & Conditions"),
 ])}</nav>`;
 
-const contactBlock = `<h2>Contact Our Visa Desk</h2><p>${esc(site.address)}. Call ${site.phones.slice(0, 2).join(" / ")} or WhatsApp ${site.phones[2]}. Email ${site.email}.</p>`;
+const contactBlock = `<h2>Contact Our Visa Desk</h2><p>${esc(site.address)}. Call ${site.phones[0]} or WhatsApp ${site.phones[1]}. Email ${site.email}.</p>`;
 
 
 const routeFor = (country) => { const e = directoryEntryForName(country.name); return e ? routeOf(e) : null; };
@@ -128,6 +134,7 @@ const DIST_DIR = path.join(ROOT_DIR, "dist");
 const PUBLIC_DIR = path.join(ROOT_DIR, "public");
 
 const SITE_URL = "https://ostravels.com";
+const ORG_REF = { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "O.S Travel & Tours", url: `${SITE_URL}/`, logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon/logo.png`, width: 1536, height: 1024 } };
 // Date the site content was last revised (bump when pages change).
 // December 2026: 34 new destinations, hub/service/city pages, rewritten agency
 // pages and sitewide JSON-LD — every page's content changed on this date.
@@ -533,9 +540,9 @@ export function prerender() {
       url: canonicalUrl,
       image: route.image,
       inLanguage: "en-PK",
-      isPartOf: { "@type": "WebSite", url: SITE_URL, name: "O.S Travel & Tours" },
-      publisher: { "@type": "Organization", name: "O.S Travel & Tours", logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon/apple-touch-icon.png` } },
-      ...(route.isArticle ? { datePublished: route.publishedTime, dateModified: route.lastmod, author: { "@type": "Organization", name: "O.S Travel & Tours" } } : { dateModified: lastmodFor(route) }),
+      isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "O.S Travel & Tours" },
+      publisher: ORG_REF,
+      ...(route.isArticle ? { datePublished: route.publishedTime, dateModified: route.lastmod, author: ORG_REF } : { dateModified: lastmodFor(route) }),
     }];
     if (route.path !== "/") {
       const crumbs = [["Home", "/"], ...(route.crumbs || [[route.h1]])];

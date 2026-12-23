@@ -8,7 +8,7 @@ export default function MobileBottomBar() {
   return (
     <div className="mobile-bottom-bar" aria-label="Quick contact mobile bar">
       <a
-        href={`tel:${site.phones[0] || "0512805570"}`}
+        href={`tel:${site.phones[0].replace(/-/g, "")}`}
         className="mobile-bottom-btn mobile-bottom-btn--call"
         aria-label="Call Now: O.S Travel & Tours"
       >

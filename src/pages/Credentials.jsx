@@ -11,7 +11,7 @@ export default function Credentials() {
       identifier: "DTS Islamabad Directory Listing #402",
       verifyUrl: site.dtsGovUrl,
       verifyLabel: "Verify on Official dts.gov.pk Portal ↗",
-      desc: "O.S Travel & Tours is officially licensed and listed in the Government of Pakistan Department of Tourist Services registry under address: Office No. 03, Aaly Plaza, 44-East, Fazal-e-Haq Road, Blue Area, Islamabad (Tel: 051-2805570 / 051-2120700).",
+      desc: "O.S Travel & Tours is officially licensed and listed in the Government of Pakistan Department of Tourist Services registry under address: Office No. 03, Aaly Plaza, 44-East, Fazal-e-Haq Road, Blue Area, Islamabad (Tel: 051-2120700).",
       icon: "ri-shield-check-line",
     },
     {

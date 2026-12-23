@@ -96,7 +96,7 @@ export default function About() {
 
             <aside className="detail__side">
               <h2 className="side__title">Get in Touch</h2>
-              <div className="stat"><span>Landline</span><span>051-2805570 / 2120700</span></div>
+              <div className="stat"><span>Landline</span><span>051-2120700</span></div>
               <div className="stat"><span>Mobile</span><span>0333-5542877</span></div>
               <div className="stat"><span>Email</span><span>{site.email}</span></div>
               <div className="stat"><span>Office</span><span>Blue Area, Islamabad</span></div>

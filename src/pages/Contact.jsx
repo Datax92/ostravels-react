@@ -38,7 +38,7 @@ export default function Contact() {
     <>
       <SEO
         title="Contact Us — Visa & Travel Enquiries Islamabad"
-        description="Contact O.S Travel & Tours in Blue Area, Islamabad. Tel: 051-2805570, WhatsApp: 0333-5542877 / 0332-5500377. Government DTS Licensed travel agency in Islamabad."
+        description="Contact O.S Travel & Tours in Blue Area, Islamabad. Tel: 051-2120700, WhatsApp: 0333-5542877 / 0332-5500377. Government DTS Licensed travel agency in Islamabad."
         keywords={[
           "Contact Best Travel Agency Islamabad",
           "O.S Travel & Tours Contact",
@@ -103,11 +103,11 @@ export default function Contact() {
               <i className="ri-whatsapp-fill" style={{ fontSize: "1.2rem" }}></i> Chat on WhatsApp
             </a>
             <a
-              href="tel:0512805570"
+              href="tel:0512120700"
               className="btn"
               style={{ background: "rgba(255,255,255,0.15)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.4)", padding: "0.7rem 1.1rem" }}
             >
-              <i className="ri-phone-fill"></i> 051-2805570
+              <i className="ri-phone-fill"></i> 051-2120700
             </a>
           </div>
         </div>
@@ -130,7 +130,6 @@ export default function Contact() {
               <div>
                 <h4>Phone &amp; Landlines</h4>
                 <p style={{ marginBottom: "0.35rem" }}>
-                  <a href="tel:0512805570" style={{ color: "inherit", fontWeight: 600 }}>051-2805570</a> /{" "}
                   <a href="tel:0512120700" style={{ color: "inherit", fontWeight: 600 }}>051-2120700</a>
                 </p>
                 <p style={{ fontSize: "0.85rem", color: "#64748b" }}>

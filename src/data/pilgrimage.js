@@ -17,7 +17,7 @@
 
 import { site } from "./site.js";
 
-const WA = site.phones[2];
+const WA = site.phones[1];
 export const PILGRIMAGE_CHECKED = "22 December 2026";
 const haj = { label: "Saudi Ministry of Hajj and Umrah", url: "https://www.haj.gov.sa/" };
 const mora = { label: "Ministry of Religious Affairs, Pakistan", url: "https://mora.gov.pk/" };

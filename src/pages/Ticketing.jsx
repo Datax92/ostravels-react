@@ -228,11 +228,11 @@ export default function Ticketing() {
               <i className="ri-whatsapp-fill" style={{ fontSize: "1.25rem" }}></i> Chat on WhatsApp
             </a>
             <a
-              href="tel:0512805570"
+              href="tel:0512120700"
               className="btn"
               style={{ background: "rgba(255,255,255,0.15)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.4)", padding: "0.7rem 1.1rem" }}
             >
-              <i className="ri-phone-fill"></i> 051-2805570
+              <i className="ri-phone-fill"></i> 051-2120700
             </a>
           </div>
         </div>
@@ -599,11 +599,11 @@ export default function Ticketing() {
               </p>
               <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                 <a
-                  href="tel:0512805570"
+                  href="tel:0512120700"
                   className="btn"
                   style={{ background: "#1a1a2e", color: "#ffffff", padding: "0.4rem 0.8rem", fontSize: "0.82rem" }}
                 >
-                  <i className="ri-phone-fill"></i> 051-2805570
+                  <i className="ri-phone-fill"></i> 051-2120700
                 </a>
                 <a
                   href="tel:0512120700"

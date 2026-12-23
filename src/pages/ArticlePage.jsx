@@ -77,7 +77,7 @@ export default function ArticlePage({ slug }) {
               <p>{site.address}</p>
               <div className="side__actions">
                 <a href={`https://wa.me/${site.whatsapp}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="btn btn--whatsapp">
-                  <i className="ri-whatsapp-fill"></i> WhatsApp {a.side?.whatsappLabel || site.phones[2]}
+                  <i className="ri-whatsapp-fill"></i> WhatsApp {a.side?.whatsappLabel || site.phones[1]}
                 </a>
                 <a href={`tel:${phone.replace(/-/g, "")}`} className="btn">
                   <i className="ri-phone-fill"></i> Call {phone}

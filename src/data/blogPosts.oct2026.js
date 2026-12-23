@@ -16,13 +16,14 @@ export const october2026Posts = [
   {
     slug: "visa-price-list-pakistan-2026",
     category: "News & Updates",
-    title: "Visa Price List for Pakistani Citizens — October 2026",
+    title: "Visa Price List for Pakistani Citizens — December 2026",
     excerpt:
       "Updated O.S Travel & Tours visa prices for 35+ countries — Malaysia, Thailand, Indonesia, Japan, South Korea, Bahrain, Kenya, UK, USA, Canada, Schengen and more — with what each price covers.",
     image:
       "https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=1400&auto=format&fit=crop",
     author: "O.S Travel & Tours Desk",
     date: "2026-10-29",
+    updated: "2026-12-23",
     readTime: "6 mins read",
     tags: [
       "Visa Price List Pakistan 2026",
@@ -35,23 +36,24 @@ export const october2026Posts = [
     content: [
       {
         type: "p",
-        text: "Visa fees move every few months — embassies revise consular charges, e-visa portals add service fees, and exchange rates shift. This page lists the current O.S Travel & Tours price for every destination we handle, updated in October 2026. For any country, message us on WhatsApp to confirm the final amount for your profile before paying.",
+        text: "Visa fees move every few months — embassies revise consular charges, e-visa portals add service fees, and exchange rates shift. This page lists the current O.S Travel & Tours price for every destination we handle, updated in December 2026. For any country, message us on WhatsApp to confirm the final amount for your profile before paying.",
       },
       { type: "h2", text: "Asia" },
       {
         type: "list",
         items: [
-          `Malaysia visa — ${p("malaysia-visa")}`,
-          `Thailand tourist visa — ${p("thailand-visa")}`,
+          `Malaysia visa service fee — ${p("malaysia-visa")} (official visa fee separate)`,
+          `Thailand visa service fee — ${p("thailand-visa")} (official visa fee separate)`,
+          `Singapore visa — ${p("singapore-visa", 0)} | consulate submission — ${p("singapore-visa", 1)}`,
           `Indonesia e-Visa — ${p("indonesia-visa", 0)} | Indonesia sticker visa — ${p("indonesia-visa", 1)}`,
           `Hong Kong visa — ${p("hongkong-visa")}`,
           `China visa — ${p("china-visa")}`,
-          `Philippines visa — ${p("philippine-visa")}`,
+          `Philippines visa file — ${p("philippine-visa", 0)} | Philippines e-Visa — ${p("philippine-visa", 1)}`,
           `Vietnam visa — ${p("vietnam-visa")}`,
           `Cambodia e-Visa — ${p("cambodia-visa")}`,
           `Sri Lanka ETA — ${p("sri-lanka-visa")}`,
           `Nepal visa — ${p("nepal")}`,
-          `Japan visa file processing — ${p("japan-visa")}`,
+          `Japan visa file processing — ${p("japan-visa", 0)} | appointment — ${p("japan-visa", 1)}`,
           `South Korea visa file processing — ${p("south-korea-visa")}`,
           `Bangladesh visa — ${p("bangladesh-visa")}`,
         ],
@@ -60,21 +62,21 @@ export const october2026Posts = [
       {
         type: "list",
         items: [
-          `Azerbaijan e-Visa — ${p("azerbaijan-visa", 0)} (urgent: ${p("azerbaijan-visa", 1)})`,
+          `Azerbaijan e-Visa — ${p("azerbaijan-visa")}`,
           `Kazakhstan visa — ${p("kazakhstan")}`,
           `Tajikistan visa — ${p("tajikistan-visa")}`,
-          `Uzbekistan visa — ${p("uzbekistan-visa")}`,
+          `Uzbekistan tourist visa (1 month) — ${p("uzbekistan-visa", 0)} | business visa 1 month — ${p("uzbekistan-visa", 1)} | business visa 3 months — ${p("uzbekistan-visa", 2)}`,
           `Turkey visa file processing — ${p("turkey-visa")} (embassy fee separate)`,
           `Egypt visa — ${p("egypt-visa")}`,
-          `Morocco visa — ${p("morocco-visa")}`,
-          `Bahrain e-Visa — 14 days ${p("bahrain-visa", 0)} | 1 month ${p("bahrain-visa", 1)} | 3 months ${p("bahrain-visa", 2)}`,
+          `Morocco visa file — ${p("morocco-visa", 0)} | Morocco e-Visa — ${p("morocco-visa", 1)}`,
+          `Bahrain e-Visa — 14 days ${p("bahrain-visa", 0)} | 1 month ${p("bahrain-visa", 1)} | 1 year ${p("bahrain-visa", 2)}`,
         ],
       },
       { type: "h2", text: "Africa" },
       {
         type: "list",
         items: [
-          `South Africa visa file processing — ${p("south-africa-visa")}`,
+          `South Africa visa file processing — ${p("south-africa-visa", 0)} | South Africa ETA — ${p("south-africa-visa", 1)}`,
           `Kenya eTA — ${p("kenya-visa")}`,
           `Uganda e-Visa — ${p("uganda-visa")}`,
           `Ethiopia e-Visa — ${p("ethiopia-visa")}`,
@@ -91,12 +93,13 @@ export const october2026Posts = [
       {
         type: "list",
         items: [
-          `UK visa file — ${p("united-kingdom-uk-visa")}`,
-          `USA visa file — ${p("united-states-usa-visa")}`,
-          `Canada visa file — ${p("canada-visa")}`,
-          `Australia visa file — ${p("australia-visa")}`,
+          `UK visa — file, appointment, document upload & UKVI account — ${p("united-kingdom-uk-visa")}`,
+          `USA B1/B2 visa service charges — ${p("united-states-usa-visa", 0)} | appointment rescheduling — ${p("united-states-usa-visa", 1)}`,
+          `Canada visit visa file — ${p("canada-visa")}`,
+          `Australia visitor visa (subclass 600) file — ${p("australia-visa")}`,
           `New Zealand visa file — ${p("new-zealand-visa")}`,
-          `Any Schengen country (France, Germany, Italy, Spain, Netherlands, etc.) — ${p("france-visa")}`,
+          `Any Schengen country (France, Germany, Italy, Spain, Netherlands, etc.) — file ${p("france-visa", 0)} | appointment ${p("france-visa", 1)}`,
+          `Ireland visa — file, appointment and visa fee included — ${p("ireland-visa")}`,
         ],
       },
       {
@@ -107,11 +110,11 @@ export const october2026Posts = [
     faqs: [
       {
         q: "Do these prices include the embassy fee?",
-        a: "For Asian, Gulf and African visas the listed price is our package price. For UK, USA, Canada, Australia, New Zealand, Turkey and Schengen countries it is our file-processing charge and the government visa fee is paid separately.",
+        a: "For most Asian, Gulf and African visas the listed price is our package price; for Malaysia and Thailand it is our service fee and the official visa fee is paid separately. For UK, USA, Canada, Australia, New Zealand, Turkey and Schengen countries it is our service charge and the government visa fee is paid separately. The Ireland price includes the visa fee.",
       },
       {
         q: "How often are visa prices updated?",
-        a: "We review the list whenever an embassy changes its fee. The current list was updated in October 2026.",
+        a: "We review the list whenever an embassy changes its fee. The current list was updated in December 2026.",
       },
       {
         q: "Can I pay in instalments or after approval?",
@@ -193,7 +196,8 @@ export const october2026Posts = [
   {
     slug: "bahrain-visit-visa-pakistan",
     category: "Visa Guides",
-    title: "Bahrain Visit Visa for Pakistanis: 14 Days, 1 Month or 3 Months?",
+    title: "Bahrain Visit Visa for Pakistanis: 14 Days, 1 Month or 1 Year?",
+    updated: "2026-12-23",
     excerpt:
       "Bahrain e-Visa options for Pakistani passport holders explained — which duration to pick, documents required, processing time and O.S Travel & Tours prices for each option.",
     image:
@@ -219,7 +223,7 @@ export const october2026Posts = [
         items: [
           `14 days — best for short holidays, family visits and the Bahrain Grand Prix weekend (${p("bahrain-visa", 0)})`,
           `1 month — for longer family visits or business trips (${p("bahrain-visa", 1)})`,
-          `3 months — for repeat or extended visits (${p("bahrain-visa", 2)})`,
+          `1 year — for frequent visitors and repeat business trips (${p("bahrain-visa", 2)})`,
         ],
       },
       { type: "h2", text: "Documents Required" },
@@ -376,10 +380,10 @@ export const october2026Posts = [
 
 // Short "current price" notes appended to older guides when prices change.
 export const priceUpdates = {
-  "malaysia-visa-guide-from-pakistan": `Our current Malaysia visa price is ${p("malaysia-visa")} (October 2026).`,
-  "thailand-e-visa-vs-sticker-visa": `Our current Thailand tourist visa price is ${p("thailand-visa")} (October 2026).`,
-  "vietnam-visa-pakistan-guide": `Our current Vietnam visa price is ${p("vietnam-visa")} (October 2026).`,
-  "schengen-visa-guide-pakistan": `Our Schengen visa file processing charge is ${p("france-visa")} for any Schengen country; the consular visa fee is paid separately (October 2026).`,
-  "uk-visa-guide-pakistan": `Our UK visa file processing charge is ${p("united-kingdom-uk-visa")}; the Home Office visa fee is paid separately (October 2026).`,
-  "usa-visa-b1-b2-guide": `Our USA visa file processing charge is ${p("united-states-usa-visa")}; the MRV fee is paid separately (October 2026).`,
+  "malaysia-visa-guide-from-pakistan": `Our current Malaysia visa service fee is ${p("malaysia-visa")}, plus the official visa fee (December 2026).`,
+  "thailand-e-visa-vs-sticker-visa": `Our current Thailand visa service fee is ${p("thailand-visa")}, plus the official visa fee (December 2026).`,
+  "vietnam-visa-pakistan-guide": `Our current Vietnam visa price is ${p("vietnam-visa")} (December 2026).`,
+  "schengen-visa-guide-pakistan": `Our Schengen visa file processing charge is ${p("france-visa", 0)} for any Schengen country; the consular visa fee is paid separately (December 2026).`,
+  "uk-visa-guide-pakistan": `Our UK visa charge (file, appointment, document upload and UKVI account) is ${p("united-kingdom-uk-visa")}; the Home Office visa fee is paid separately (December 2026).`,
+  "usa-visa-b1-b2-guide": `Our USA B1/B2 visa service charge is ${p("united-states-usa-visa", 0)}; the MRV fee is paid separately (December 2026).`,
 };

@@ -287,11 +287,11 @@ export const newVisaCountriesRaw = [
     slug: "bahrain-visa",
     name: "Bahrain",
     metaDescription:
-      "Bahrain visit visa for Pakistani citizens 2026 — 14 days, 1 month & 3 months e-Visa from Rs 25,000. Requirements, processing time & instant WhatsApp support.",
+      "Bahrain visit visa for Pakistani citizens 2026 — 14-day, 1-month & 1-year e-Visa from Rs 28,000. Requirements, processing time & instant WhatsApp support.",
     officialSite: { label: "Kingdom of Bahrain e-Visa — NPRA", url: "https://www.evisa.gov.bh/" },
     facts: [
       { label: "Visa Type", value: "Tourist e-Visa" },
-      { label: "Options", value: "14 Days single entry • 1 Month • 3 Months multiple entry" },
+      { label: "Options", value: "14 Days • 1 Month • 1 Year" },
       { label: "Application", value: "100% online — scanned documents" },
       { label: "Processing Time", value: "Approx. 3–5 working days" },
       { label: "Terms and Conditions", value: NON_REFUNDABLE },
@@ -305,7 +305,7 @@ export const newVisaCountriesRaw = [
       "Bank statement (last 6 months)",
     ],
     description: [
-      "Bahrain issues tourist e-Visas through the official Nationality, Passports & Residence Affairs (NPRA) portal. Pakistani passport holders can apply online for a 14-day, 1-month or 3-month visit visa — no embassy visit needed.",
+      "Bahrain issues tourist e-Visas through the official Nationality, Passports & Residence Affairs (NPRA) portal. Pakistani passport holders can apply online for a 14-day, 1-month or 1-year visit visa — no embassy visit needed.",
       "O.S Travel & Tours files your Bahrain e-Visa from scanned documents, books your Gulf Air / PIA flight and hotel, and shares the approved e-Visa on WhatsApp.",
     ],
   },
