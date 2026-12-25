@@ -4,7 +4,8 @@
 // cost calculator. Update a sheet here and every page and the calculator follow.
 //
 // Source: supplier rate sheets "Umrah 1448-H", January 2027 departures
-// (effective 3 December 2026) and Ramadan / February 2027 departures
+// (effective 3 December 2026; Islamabad Fly Jinnah 21 days and Multan
+// Saudia 21 days effective 16 December 2026) and Ramadan / February 2027 departures
 // (effective 22 December 2026).
 // Every sheet uses the same 15 hotel combinations (COMBOS); only the nights
 // and the prices change. Prices are in thousands: "272 278.5 290 312.5" =
@@ -57,8 +58,8 @@ const RAW = [
   // ── January 2027 ──────────────────────────────────────────────────────
   { id: "isb-fj-21-jan", city: "islamabad", air: "fj", days: 21, season: "january",
     d: "01 Jan>21 Jan,03 Jan>23 Jan,06 Jan>25 Jan,08 Jan>28 Jan,10 Jan>30 Jan,13 Jan>01 Feb,15 Jan>04 Feb,17 Jan>06 Feb,20 Jan>08 Feb,21 Jan>10 Feb,23 Jan>12 Feb,24 Jan>13 Feb,25 Jan>14 Feb,27 Jan>15 Feb,28 Jan>17 Feb,30 Jan>19 Feb,31 Jan>20 Feb",
-    n: [12, 10, 8, 10], child: 220000,
-    p: `272 278.5 290 312.5|282 288 302 331|292 299 317 353.5|279.5 288 302.5 331.5|292.5 299.5 317.5 354|304.5 313.5 336.5 382.5|286.5 295 311.5 345|299 306 326.5 367.5|311 320 345.5 395.5|314 317.5 341.5 390|325 334.5 364.5 424|326.5 331.5 360.5 418.5|337 348.5 383 452.5|- 394 443.5 543|- 411 466 577` },
+    n: [12, 10, 8, 10], child: 225000, infant: 80000,
+    p: `278.5 287.5 302.5 332.5|291 299.5 318.5 357|298.5 308 330 373.5|284.5 295 312.5 347.5|300 310 332.5 378|309.5 320.5 346.5 399|294.5 306.5 328 370.5|310.5 321.5 348 401|319.5 332 362 422|323 330.5 360 418.5|333.5 345 379 447.5|332.5 341 373.5 439.5|342.5 355.5 393 468.5|- 402.5 456 563|- 417 475.5 592` },
   { id: "isb-fj-15-jan", city: "islamabad", air: "fj", days: 15, season: "january",
     d: "02 Jan>16 Jan,04 Jan>18 Jan,07 Jan>21 Jan,09 Jan>23 Jan,11 Jan>25 Jan,14 Jan>28 Jan,16 Jan>30 Jan,18 Jan>01 Feb",
     n: [6, 6, 8, 8], child: 220000,
@@ -117,8 +118,8 @@ const RAW = [
     p: `277 283.5 295 317.5|287 293 307 336|297 304 322 358.5|286.5 295.5 311 341.5|300.5 308 327.5 366.5|314 323.5 348.5 397.5|293.5 302.5 320 355|307.5 315 336.5 380|320.5 330.5 357 411|322.5 326 351.5 402.5|333.5 343 374 436.5|336 341.5 372.5 433.5|346.5 358.5 395 467.5|- 410 463.5 570.5|- 427 486.5 604.5` },
   { id: "mux-sv-21-jan", city: "multan", air: "sv", days: 21, season: "january",
     d: "01 Jan>21 Jan,04 Jan>24 Jan,07 Jan>27 Jan,10 Jan>30 Jan,14 Jan>03 Feb,17 Jan>06 Feb,21 Jan>10 Feb,25 Jan>14 Feb,29 Jan>18 Feb",
-    n: [12, 10, 8, 10], child: 220000,
-    p: `279 285.5 297 319.5|289 295 309 338|299 306 324 360.5|286.5 295 309.5 338.5|299.5 306.5 324.5 361|311.5 320.5 343.5 389.5|293.5 302 318.5 352|306 313 333.5 374.5|318 327 352.5 402.5|321 324.5 348.5 397|332 341.5 371.5 431|333.5 338.5 367.5 425.5|344 355.5 390 459.5|- 401 450.5 550|- 418 473 584` },
+    n: [12, 10, 8, 10], child: 225000, infant: 80000,
+    p: `282.5 291 305 333|295.5 303 321 357|303 311.5 332.5 374|288 298 314 346.5|304 313 334.5 377|313.5 323.5 348.5 398|296.5 307 326 364.5|312.5 322 346.5 395|322 332.5 360.5 416|326.5 332.5 360 415.5|337 348 381 447|336 342.5 374 436|346.5 358.5 395 467.5|- 404.5 456 559.5|- 420 477 591` },
 
   // ── Ramadan / February 2027 ("lowest rates shown") ─────────────────────
   { id: "isb-fj-21-ramadan", city: "islamabad", air: "fj", days: 21, label: "19–21 days", season: "ramadan",

@@ -32,8 +32,9 @@ export const osPrices = {
       { label: "Malaysia e-Visa (Normal, 15–30 working days)", price: 13000 },
       { label: "Malaysia e-Visa — Single Lady", price: 23000 },
       { label: "Malaysia e-Visa — Under 18", price: 25000 },
+      { label: "Malaysia e-Visa (Urgent, 2 working days)", price: 13000 },
     ],
-    note: "Single entry, valid 6 months, stay up to 1 month. Urgent 2-working-day e-visa available — ask for the price.",
+    note: "Single entry, valid 6 months, stay up to 1 month.",
   },
   "thailand-visa": { price: 18000, currency: "PKR", label: "Thailand e-Visa", note: "Single entry, valid 3 months, stay up to 1 month. Processing about 15 working days." },
   "singapore-visa": {

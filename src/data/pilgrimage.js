@@ -134,7 +134,7 @@ export function pilgrimagePages() {
         },
       ],
       faqs: [
-        { question: "How much does an Umrah package cost in 2027?", answer: `Our January and Ramadan 2027 packages cost ${rs(lowest(ALL))} to ${rs(highest(ALL))} per person, depending on the days, departure city, hotels and room sharing. Infants are ${rs(75000)}. Send your dates on WhatsApp ${WA} to book.` },
+        { question: "How much does an Umrah package cost in 2027?", answer: `Our January and Ramadan 2027 packages cost ${rs(lowest(ALL))} to ${rs(highest(ALL))} per person, depending on the days, departure city, hotels and room sharing. Infants are ${rs(Math.min(...ALL.map((x) => x.infant)))} to ${rs(Math.max(...ALL.map((x) => x.infant)))}. Send your dates on WhatsApp ${WA} to book.` },
         { question: "What is the last date for Umrah in 2027?", answer: "For the 1448 season the last Umrah visas are issued on 9 March 2027, the last entry is 23 March 2027 and everyone on an Umrah visa must leave by 7 April 2027." },
         { question: "How long does the Umrah visa take?", answer: "Usually a few working days once the passport, photo, vaccination certificates and Nusuk-registered hotels are in place. Allow longer before Ramadan." },
         { question: "Can women travel for Umrah without a mahram?", answer: "Yes. Saudi Arabia allows women aged 18 and over to perform Umrah without a mahram. Ask us to confirm the airline and operator conditions when you book." },
