@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { site } from "../data/site";
 import SEO from "../components/SEO";
 import FAQAccordion from "../components/FAQAccordion";
+import ContentSections from "../components/ContentSections";
+import { ticketingGuide } from "../data/serviceGuides";
 import ServiceSchema from "../components/ServiceSchema";
 import { ticketingKeywords } from "../data/seoKeywords";
 
@@ -721,6 +723,10 @@ export default function Ticketing() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="section__container landing__body">
+        <ContentSections sections={ticketingGuide} />
       </section>
 
       <section className="section__container ticket__faq">

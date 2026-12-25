@@ -538,8 +538,13 @@
       "permanent": true
     },
     {
-      "source": "/best-travel-agent-for-:slug/",
-      "destination": "/best-travel-agency-for-:slug/",
+      "source": "/best-travel-agent-for-:key([a-z0-9-]+)-visa/",
+      "destination": "/:key-visa-consultant-in-islamabad/",
+      "permanent": true
+    },
+    {
+      "source": "/best-travel-agency-for-:key([a-z0-9-]+)-visa/",
+      "destination": "/:key-visa-consultant-in-islamabad/",
       "permanent": true
     },
     {

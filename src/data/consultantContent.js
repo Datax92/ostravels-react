@@ -6,7 +6,6 @@
 // other intents and this page deliberately does not repeat their content:
 //   /visa/{slug}/ (or file-processing) → service + fee
 //   /{key}-visa-for-pakistani/         → requirements & documents checklist
-//   /best-travel-agency-for-{key}-visa/ → why choose us / what's included
 // So: no documents list, no price table, no "why choose us" — instead the
 // consultation itself: what we review, which visa fits the trip, profile
 // checks, refusal prevention, a dated timeline, the office and how to vet any
@@ -16,7 +15,9 @@
 import { site } from "./site.js";
 import { formatPrice, PRICES_UPDATED } from "./pricing.js";
 import { dropboxNotices } from "./dropboxNotices.js";
-import { countryDirectory, guidePath, agencyPath, consultantPath } from "./countryDirectory.js";
+import { countryDirectory, guidePath, consultantPath } from "./countryDirectory.js";
+import { serviceIncluded } from "./landingContent.js";
+import { postsForCountry } from "./blogLinks.js";
 import { routeOf, ROUTE_LABEL } from "./countryRoutes.js";
 import { REGION_BY_KEY, processingDays } from "./toolData.js";
 import { fitTitle, processingText, lowerFirst } from "./seoText.js";
@@ -140,11 +141,16 @@ function label(entry) {
   return kindOf(entry) === "embassy" || kindOf(entry) === "schengen" ? "Visit Visa Consultant" : "Visa Consultant";
 }
 
+// Exact phrasings people search for, where they differ from the template.
+const TITLE_OVERRIDES = {
+  malaysia: "Malaysia Visa Consultants in Islamabad",
+};
+
 export function consultantTitle(entry) {
   const n = entry.name;
   const l = label(entry);
+  if (TITLE_OVERRIDES[entry.key]) return TITLE_OVERRIDES[entry.key];
   return fitTitle([
-    `${n} ${l} in Islamabad, Pakistan`,
     `${n} ${l} in Islamabad`,
     `${n} Visa Consultant in Islamabad`,
     `${n} Visa Consultant Islamabad`,
@@ -320,7 +326,7 @@ export function consultantContent(entry) {
   }[kind];
 
   const intro = [
-    `Looking for a ${n} ${l} in Islamabad? The visa desk at O.S Travel & Tours in Blue Area (G-6/2) advises Pakistani travellers on ${n} visits — from the first profile check to the day you submit. ${routeLine}`,
+    `Looking for a ${n} ${l} in Islamabad? The visa desk at O.S Travel & Tours (OS Travels) in Blue Area (G-6/2) advises Pakistani travellers on ${n} visits — from the first profile check to the day you submit. ${routeLine}`,
     notice
       ? `We are also an authorized ${n} visa drop box agent, so after the consultation your file can be lodged through our office.`
       : `We are licensed by the Department of Tourist Services (DTS), Government of Pakistan, and have advised Pakistani travellers for ${site.stats[0].value} years.`,
@@ -351,6 +357,11 @@ export function consultantContent(entry) {
     card && {
       h2: `${n} Arrival Card — Don't Forget It`,
       paragraphs: [`Besides the visa, ${n} asks visitors to fill in the ${card} online shortly before arrival. It is free on the official government site — we send you the link with your visa and remind you before the flight.`],
+    },
+    {
+      h2: `What's Included When We Process Your ${n} Visa`,
+      paragraphs: [`After the consultation you can hand the whole file to us. The ${n} service is ${priceText}${price?.includesVisaFee ? ", visa fee included" : ""}, agreed in writing before you pay.`],
+      list: serviceIncluded(entry),
     },
     {
       h2: `Meet a ${n} Visa Consultant in Islamabad`,
@@ -390,12 +401,14 @@ export function consultantContent(entry) {
     });
   }
 
+  const posts = postsForCountry(entry.key);
+  if (posts.length) sections.push({ h2: `${n} Visa Guides From Our Consultants`, links: posts });
+
   sections.push({
     h2: `Plan Your ${n} Visa`,
     links: [
       { label: `${n} visa fee & service`, path: entry.servicePath, note: priceText },
       { label: `${n} visa requirements for Pakistani citizens`, path: guidePath(entry.key) },
-      { label: `Best travel agent for ${n} visa`, path: agencyPath(entry.key) },
       hub,
       { label: "Visa document checklist tool", path: "/tools/visa-document-checklist/" },
       { label: "Visa apply-by date planner", path: "/tools/visa-apply-by-date-planner/" },
@@ -409,6 +422,10 @@ export function consultantContent(entry) {
     {
       question: `Is a ${n} visa consultation free?`,
       answer: `Yes — the first assessment on WhatsApp or at our office costs nothing. You pay the ${n} service charge (${priceText}, ${PRICES_UPDATED}) only if you decide to go ahead.`,
+    },
+    {
+      question: `Which is the best travel agency for a ${n} visa in Pakistan?`,
+      answer: `Choose a DTS-licensed agency with a real office, a written price and no "guaranteed visa" promises. O.S Travel & Tours in Blue Area, Islamabad${notice ? ` is an authorized ${n} visa drop box agent and` : ""} has advised Pakistani travellers for ${site.stats[0].value} years; the ${n} service is ${priceText}.`,
     },
     {
       question: `Where can I meet a ${n} visa consultant in Islamabad?`,
@@ -441,7 +458,7 @@ export function consultantContent(entry) {
   return {
     title: consultantTitle(entry),
     metaDescription: `${n} ${l} in Islamabad: free profile check, file review & refusal help at our Blue Area office or on WhatsApp. DTS-licensed O.S Travel & Tours.`,
-    h1: `${n} ${label(entry)} in Islamabad`,
+    h1: TITLE_OVERRIDES[entry.key] || `${n} ${label(entry)} in Islamabad`,
     intro,
     sections,
     faqs,

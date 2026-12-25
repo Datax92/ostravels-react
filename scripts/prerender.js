@@ -5,10 +5,12 @@ import { fileURLToPath } from "node:url";
 import { visaCountries } from "../src/data/visaCountries.js";
 import { fileProcessingCountries } from "../src/data/fileProcessingCountries.js";
 import { blogPosts } from "../src/data/blogPosts.js";
+import { serviceLinksForPost, postsForCountry } from "../src/data/blogLinks.js";
+import { ticketingGuide, insuranceGuide, contactGuide } from "../src/data/serviceGuides.js";
 import { site } from "../src/data/site.js";
-import { countryDirectory, guidePath, agencyPath, consultantPath } from "../src/data/countryDirectory.js";
+import { countryDirectory, guidePath, consultantPath } from "../src/data/countryDirectory.js";
 import { consultantContent } from "../src/data/consultantContent.js";
-import { guideContent, agencyContent, contentToHtml, sectionsToHtml } from "../src/data/landingContent.js";
+import { guideContent, contentToHtml, sectionsToHtml } from "../src/data/landingContent.js";
 import { countryMetaDescription, formatPrice, PRICES_UPDATED, PRICES_UPDATED_ISO } from "../src/data/pricing.js";
 import { countryMeta, defaultMeta } from "../src/data/fileProcessingMeta.js";
 import { brandTitle, clampDescription, visaPageTitle, filePageTitle, visaFeeHeading } from "../src/data/seoText.js";
@@ -93,8 +95,9 @@ function countryHtml(country, kind = "visa") {
   if (country.officialSite) h += `<p>Official source: <a href="${esc(country.officialSite.url)}" rel="noopener nofollow">${esc(country.officialSite.label)}</a></p>`;
   const dir = directoryEntryForName(country.name);
   const related = [];
-  if (dir) related.push(link(guidePath(dir.key), `${dir.name} visa requirements for Pakistani citizens`), link(consultantPath(dir.key), `${dir.name} visa consultant in Islamabad`), link(agencyPath(dir.key), `Best travel agent for ${dir.name} visa`));
+  if (dir) related.push(link(guidePath(dir.key), `${dir.name} visa requirements for Pakistani citizens`), link(consultantPath(dir.key), `${dir.name} visa consultant in Islamabad`), ...postsForCountry(dir.key).map((p) => link(p.path, p.label)));
   related.push(link("/visa-guides/", `Visa price list ${PRICES_UPDATED}`), link("/contact/", "Book a consultation"));
+  if (kind === "file") related.push(link("/blog/schengen-visa-guide-pakistan/", "Complete Schengen visa guide for Pakistanis"), link("/blog/visa-file-processing-explained/", "How visa file processing works"));
   h += `<h2>Related Pages</h2>${ul(related)}`;
   return h;
 }
@@ -126,6 +129,8 @@ function blogHtml(post) {
     h += `<h2>Frequently Asked Questions</h2>`;
     for (const f of post.faqs) h += `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`;
   }
+  const apply = serviceLinksForPost(post);
+  if (apply.length) h += `<h2>Apply With O.S Travel &amp; Tours</h2>${ul(apply.map((l) => link(l.path, l.label)))}`;
   h += `<p>${link("/visa-guides/", `Visa price list ${PRICES_UPDATED}`)} · ${link("/blog/", "More travel guides")}</p>`;
   return h;
 }
@@ -305,9 +310,9 @@ const coreContent = {
   "/about/": `<h2>Our Mission</h2><p>${esc(site.about.mission)}</p><h2>Our Vision</h2><p>${esc(site.about.vision)}</p><h2>Visa Services</h2><p>${esc(site.about.visaServices)}</p><h2>Serving All of Pakistan</h2><p>${esc(site.about.reach)}</p>${servicesHtml}${contactBlock}`,
   "/visa/": `<p>Complete visa assistance — document preparation, application filing and embassy / drop-box submission — for Pakistani passport holders. Current prices (${PRICES_UPDATED}):</p><h2>Visa Services by Country</h2>${visaList}<h2>Visa File Processing</h2>${fileList}${contactBlock}`,
   "/schengen-visa-file-processing/": `<p>Complete visa file preparation for Schengen countries and the UK, USA, Canada, Australia and New Zealand: application forms, cover letter, itinerary, flight and hotel reservations, insurance and appointment booking.</p><h2>Countries We Process</h2>${fileList}<h2>Schengen Visa Key Rules</h2>${table(schengenFacts.map((f) => [f.label, f.value]))}<h2>How It Works</h2><ol>${schengenSteps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${contactBlock}`,
-  "/air-ticketing/": `<p>Book domestic and international flights from Islamabad, Lahore, Karachi, Peshawar, Sialkot and Multan. Send your route, dates and passengers through our booking form and receive live fares on WhatsApp.</p><h2>Airlines We Book</h2>${ul(["PIA", "Emirates", "Qatar Airways", "Etihad Airways", "Turkish Airlines", "Saudia", "flydubai", "Airblue", "Serene Air", "Fly Jinnah"])}<h2>Popular Routes</h2>${ul(["Islamabad to Dubai", "Islamabad to Jeddah (Umrah)", "Islamabad to London", "Lahore to Doha", "Karachi to Riyadh", "Islamabad to Kuala Lumpur"])}<h2>Why Book With Us</h2>${ul(["Fare comparison across all major airlines", "Umrah and group fares", "Date changes, re-issues and refunds handled for you", "Partner flight search on BookMyFlight.pk"])}${contactBlock}`,
-  "/travel-insurance/": `<p>Travel insurance for Pakistani travellers — Schengen-compliant policies with at least €30,000 medical cover accepted by European embassies, plus worldwide plans for Umrah, family and student trips.</p><h2>What Travel Insurance Covers</h2>${ul(["Emergency medical treatment and hospitalisation", "Medical evacuation and repatriation", "Trip cancellation and interruption", "Lost baggage and passport", "Personal liability"])}<h2>Who Needs It</h2><p>Travel insurance is mandatory for Schengen visa applications and strongly recommended for every international trip.</p>${contactBlock}`,
-  "/contact/": `<h2>Head Office</h2><p>${esc(site.address)}</p><h2>Phone &amp; WhatsApp</h2>${ul(site.phones.map((x) => esc(x)))}<h2>Email</h2><p>${esc(site.email)} / ${esc(site.emailAlt)}</p><h2>Office Hours</h2><p>Monday to Saturday, 9:00 AM – 6:00 PM.</p>`,
+  "/air-ticketing/": `<p>Book domestic and international flights from Islamabad, Lahore, Karachi, Peshawar, Sialkot and Multan. Send your route, dates and passengers through our booking form and receive live fares on WhatsApp.</p><h2>Airlines We Book</h2>${ul(["PIA", "Emirates", "Qatar Airways", "Etihad Airways", "Turkish Airlines", "Saudia", "flydubai", "Airblue", "Serene Air", "Fly Jinnah"])}<h2>Popular Routes</h2>${ul(["Islamabad to Dubai", "Islamabad to Jeddah (Umrah)", "Islamabad to London", "Lahore to Doha", "Karachi to Riyadh", "Islamabad to Kuala Lumpur"])}<h2>Why Book With Us</h2>${ul(["Fare comparison across all major airlines", "Umrah and group fares", "Date changes, re-issues and refunds handled for you", "Partner flight search on BookMyFlight.pk"])}${contactBlock}${sectionsToHtml(ticketingGuide)}`,
+  "/travel-insurance/": `<p>Travel insurance for Pakistani travellers — Schengen-compliant policies with at least €30,000 medical cover accepted by European embassies, plus worldwide plans for Umrah, family and student trips.</p><h2>What Travel Insurance Covers</h2>${ul(["Emergency medical treatment and hospitalisation", "Medical evacuation and repatriation", "Trip cancellation and interruption", "Lost baggage and passport", "Personal liability"])}<h2>Who Needs It</h2><p>Travel insurance is mandatory for Schengen visa applications and strongly recommended for every international trip.</p>${contactBlock}${sectionsToHtml(insuranceGuide)}`,
+  "/contact/": `<h2>Head Office</h2><p>${esc(site.address)}</p><h2>Phone &amp; WhatsApp</h2>${ul(site.phones.map((x) => esc(x)))}<h2>Email</h2><p>${esc(site.email)} / ${esc(site.emailAlt)}</p><h2>Office Hours</h2><p>Monday to Saturday, 9:00 AM – 6:00 PM.</p>${sectionsToHtml(contactGuide)}`,
   "/reviews/": `<p>Read what clients say about O.S Travel &amp; Tours visa services, air ticketing and travel support.</p><h2>Client Testimonials</h2>${testimonials}<h2>Follow Us</h2><p>Join ${site.stats[2].value} travellers on our <a href="${site.facebook}" rel="noopener">Facebook page</a>.</p>`,
   "/blog/": `<p>Visa guides, embassy updates, travel tips and price lists for Pakistani travellers.</p><h2>Latest Articles</h2>${blogList}`,
   "/branches/": `<h2>Islamabad Head Office — Blue Area</h2><p>${esc(site.address)}</p>${link("/branches/islamabad-blue-area/", "Office details & directions")}<h2>Clients in Other Cities</h2>${ul(articles.filter((a) => a.kind === "city").map((a) => link(a.path, a.h1)))}${servicesHtml}${contactBlock}`,
@@ -334,7 +339,7 @@ routes.push({
       .map((c) => {
         const p = c.data.priceEntry;
         const price = p ? `${p.options ? "From " : ""}${formatPrice(p.price, p.currency)}` : "On request";
-        return `<tr><td><a href="${c.servicePath}">${esc(c.name)} Visa</a></td><td>${esc(price)}</td><td><a href="${guidePath(c.key)}">${esc(c.name)} visa for Pakistani</a> · <a href="${consultantPath(c.key)}">${esc(c.name)} visa consultant</a> · <a href="${agencyPath(c.key)}">Best agency for ${esc(c.name)} visa</a></td></tr>`;
+        return `<tr><td><a href="${c.servicePath}">${esc(c.name)} Visa</a></td><td>${esc(price)}</td><td><a href="${guidePath(c.key)}">${esc(c.name)} visa for Pakistani</a> · <a href="${consultantPath(c.key)}">${esc(c.name)} visa consultant</a></td></tr>`;
       })
       .join("") +
     "</table>" +
@@ -377,20 +382,20 @@ for (const country of fileProcessingCountries) {
 
 // Keyword landing pages: "{country} visa for Pakistani" + "best travel agency for {country} visa"
 for (const entry of countryDirectory) {
-  for (const [type, build, pathFn] of [["guide", guideContent, guidePath], ["agency", agencyContent, agencyPath], ["consultant", consultantContent, consultantPath]]) {
+  for (const [type, build, pathFn] of [["guide", guideContent, guidePath], ["consultant", consultantContent, consultantPath]]) {
     const c = build(entry);
     routes.push({
       path: pathFn(entry.key),
       title: c.title,
       description: c.metaDescription,
       image: entry.image,
-      priority: type === "agency" ? "0.75" : "0.80",
+      priority: "0.80",
       changefreq: "monthly",
       h1: c.h1,
       content: contentToHtml(c),
       faqs: c.faqs,
       crumbs: type === "consultant" ? [["Visa Consultants", "/visa-consultant-in-islamabad/"], [c.h1]] : [["Visa Guides", "/visa-guides/"], [c.h1]],
-      section: { guide: "visa-guides", agency: "travel-agents", consultant: "visa-consultants" }[type],
+      section: { guide: "visa-guides", consultant: "visa-consultants" }[type],
     });
   }
 }
@@ -641,7 +646,6 @@ function generateLlmsTxt() {
     ["Free Travel Tools", "tools"],
     ["Clients in Other Cities", "locations"],
     ["Visa Requirements for Pakistani Citizens", "visa-guides"],
-    ["Visa Agent Pages by Country", "travel-agents"],
     ["Visa Consultants in Islamabad by Country", "visa-consultants"],
   ];
   const sections = {};
@@ -678,7 +682,6 @@ function sitemapSection(route) {
   if (p.startsWith("/visa/") && p !== "/visa/") return "visas";
   if (p.startsWith("/schengen-visa-file-processing/") && p !== "/schengen-visa-file-processing/") return "file-processing";
   if (p.endsWith("-visa-for-pakistani/")) return "visa-guides";
-  if (p.startsWith("/best-travel-agency-for-")) return "travel-agents";
   if (p.endsWith("-visa-consultant-in-islamabad/")) return "visa-consultants";
   return "pages";
 }
@@ -699,7 +702,7 @@ function generateSitemap() {
   const sections = {};
   for (const route of routes) (sections[sitemapSection(route)] ||= []).push(route);
 
-  const order = ["pages", "visas", "file-processing", "visa-guides", "travel-agents", "visa-consultants", "visa-hubs", "hajj-umrah", "services", "locations", "tools", "blog"];
+  const order = ["pages", "visas", "file-processing", "visa-guides", "visa-consultants", "visa-hubs", "hajj-umrah", "services", "locations", "tools", "blog"];
   const written = [];
 
   for (const name of order) {
@@ -713,7 +716,9 @@ function generateSitemap() {
       xml += `    <lastmod>${lastmodFor(route)}</lastmod>\n`;
       xml += `    <changefreq>${route.changefreq}</changefreq>\n`;
       xml += `    <priority>${route.priority}</priority>\n`;
-      if (route.image) {
+      // Only our own images: stock photos hosted elsewhere don't belong to the
+      // page in image search and some aren't even rendered in the static HTML.
+      if (route.image && (route.image.startsWith("/") || route.image.startsWith(SITE_URL))) {
         const img = route.image.startsWith("http") ? route.image : `${SITE_URL}${route.image}`;
         xml += `    <image:image><image:loc>${xmlEsc(img)}</image:loc></image:image>\n`;
       }

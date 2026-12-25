@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { getPostBySlug, getRelatedPosts } from "../data/blogPosts";
+import { serviceLinksForPost } from "../data/blogLinks";
 import { site } from "../data/site";
 import SEO from "../components/SEO";
 import { blogPostKeywords } from "../data/seoKeywords";
@@ -160,6 +161,17 @@ export default function BlogPost() {
                     </details>
                   ))}
                 </div>
+              )}
+
+              {serviceLinksForPost(post).length > 0 && (
+                <section className="blogpost__apply">
+                  <h2>Apply With O.S Travel &amp; Tours</h2>
+                  <ul className="req__list">
+                    {serviceLinksForPost(post).map((l) => (
+                      <li key={l.path}><i className="ri-arrow-right-circle-fill"></i> <Link to={l.path}>{l.label}</Link></li>
+                    ))}
+                  </ul>
+                </section>
               )}
 
               <div className="blogpost__tags">

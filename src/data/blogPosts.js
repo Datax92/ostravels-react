@@ -22,7 +22,7 @@ const basePosts = [
   {
     slug: "malaysia-visa-guide-from-pakistan",
     category: "Visa Guides",
-    title: "Malaysia Visa from Pakistan: Complete 2026 Guide",
+    title: "Malaysia e-Visa Guide for Pakistanis: Documents & Tips",
     excerpt:
       "Everything Pakistani travellers need to know about the Malaysia eVISA — documents, bank balance, fees, processing time and the fastest way to apply through an authorised agent.",
     image:

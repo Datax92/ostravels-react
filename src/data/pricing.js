@@ -279,7 +279,7 @@ export function countryMetaDescription(country, kind = "visa") {
   const price = entry ? `${entry.options ? "from " : ""}${formatPrice(entry.price, entry.currency)}` : null;
   const lead = kind === "file"
     ? `${country.name} visa file processing for Pakistani citizens${price ? ` — ${price}` : ""}.`
-    : `${country.name} visa for Pakistani citizens${price ? ` — ${price}` : ""}.`;
+    : `${country.leadPhrase || `${country.name} visa for Pakistani citizens`}${price ? ` — ${price}` : ""}.`;
   const rest = country.metaDescription.replace(/\s*Apply\.?$/i, "").trim();
   const full = `${lead} ${rest.charAt(0).toUpperCase()}${rest.slice(1)}`;
   return full.length <= 160 ? full : full.slice(0, 157).replace(/\s+\S*$/, "") + "…";

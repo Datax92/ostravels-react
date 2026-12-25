@@ -4,7 +4,8 @@ import { countryMeta, defaultMeta } from "./fileProcessingMeta.js";
 
 // One entry per destination country, used by the keyword landing pages:
 //   /{key}-visa-for-pakistani/           → "Malaysia visa for Pakistani"
-//   /best-travel-agency-for-{key}-visa/  → "best travel agency for Malaysia visa"
+//   /{key}-visa-consultant-in-islamabad/ → "Malaysia visa consultant" (the old
+//   /best-travel-agency-for-{key}-visa/ pages 301 here since Dec 2026)
 // Both point back to the main service page (servicePath), which stays the
 // primary page for each country.
 
@@ -23,7 +24,6 @@ export function countryKey(name) {
 }
 
 export const guidePath = (key) => `/${key}-visa-for-pakistani/`;
-export const agencyPath = (key) => `/best-travel-agency-for-${key}-visa/`;
 export const consultantPath = (key) => `/${key}-visa-consultant-in-islamabad/`;
 
 const seen = new Set();

@@ -17,7 +17,7 @@
 // ============================================================================
 
 import { site } from "./site.js";
-import { sheetsFor, lowest, highest, rs, DURATIONS, CITIES, UMRAH_UPDATED } from "./umrahPackages.js";
+import { umrahSheets, sheetsFor, lowest, highest, rs, DURATIONS, CITIES, UMRAH_UPDATED } from "./umrahPackages.js";
 import { offerSchema } from "./umrahPages.js";
 
 const ALL = sheetsFor();
@@ -61,6 +61,14 @@ export function pilgrimagePages() {
           paragraphs: ["Choose a departure to see its dates and all 15 hotel packages. Tap Book to send the package to our WhatsApp."],
           umrah: {},
           umrahStatic: false,
+        },
+        {
+          h2: "Every Umrah Departure at a Glance",
+          paragraphs: [`Lowest and highest price per person for each departure (sharing room to double room), updated ${UMRAH_UPDATED}.`],
+          compare: {
+            head: ["Departure city", "Airline", "Days", "Month", "Price per person"],
+            rows: umrahSheets.map((x) => [x.cityName, x.airline, x.daysLabel, x.season === "ramadan" ? "Ramadan 2027" : "January 2027", `${rs(x.from)} – ${rs(x.to)}`]),
+          },
         },
         {
           h2: "Umrah Season 1448: Last Dates to Know",

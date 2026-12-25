@@ -27,7 +27,10 @@ export const visaCountriesRaw = [
     slug: "malaysia-visa",
     name: "Malaysia",
     route: "evisa",
-    metaDescription: "e-Visa or sticker visa through an authorized drop box agent in Islamabad. Documents, 30-day stay, MDAC and processing time.",
+    // Most-searched phrase for this page (owner's target keyword).
+    seoTitle: "Malaysia Visit Visa from Pakistan 2026-27",
+    leadPhrase: "Malaysia visit visa from Pakistan",
+    metaDescription: "e-Visa or sticker visa via our authorized drop box in Islamabad. 30-day stay, documents and processing time.",
     facts: [
       { label: "Visa Type", value: "Tourist e-Visa (online) or sticker visa (High Commission)" },
       { label: "Application", value: "Online on the official Malaysia eVisa portal, or by sticker visa through our authorized drop box in Islamabad" },
@@ -55,6 +58,19 @@ export const visaCountriesRaw = [
       "Malaysia is an easy first trip abroad for Pakistani families. Halal food is everywhere, English is widely spoken, and a direct flight takes about six hours.",
     ],
     more: [
+      {
+        h2: "How to Get a Malaysia Visit Visa from Pakistan",
+        ordered: [
+          "Send your passport bio-page, CNIC and travel dates on WhatsApp. We confirm whether the e-Visa or the sticker visa suits your plan.",
+          "We send a checklist for your profile (employed, business owner, student, family or single lady) and review the bank statement before anything is filed.",
+          "We prepare the visa request letter, return flight and hotel reservations so every date in the file matches.",
+          "e-Visa: we file it on the official Malaysia eVisa portal. Sticker visa: you hand the original passport to our authorized drop box in Blue Area, Islamabad.",
+          "The approved visa reaches you by email and WhatsApp (e-Visa) or with your passport (sticker visa). We then send the MDAC link to fill in within three days before landing.",
+        ],
+        paragraphs: [
+          "Clients from Rawalpindi, Lahore, Peshawar, Karachi and other cities apply for the e-Visa fully online through us. Only the sticker visa needs the original passport, which can be sent by courier.",
+        ],
+      },
       {
         h2: "Malaysia e-Visa or Sticker Visa: Which Should You Choose?",
         compare: {

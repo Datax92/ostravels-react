@@ -11,7 +11,7 @@
 
 import { site } from "./site.js";
 import { formatPrice, PRICES_UPDATED } from "./pricing.js";
-import { countryDirectory, guidePath, agencyPath, consultantPath } from "./countryDirectory.js";
+import { countryDirectory, guidePath, consultantPath } from "./countryDirectory.js";
 import { routeOf, ROUTE_LABEL, byKeys, byRoute } from "./countryRoutes.js";
 import { pilgrimagePages } from "./pilgrimage.js";
 import { umrahPackagePages } from "./umrahPages.js";
@@ -39,7 +39,7 @@ function countryLinks(entries, { withAgency = false } = {}) {
       label: `${e.name} visa for Pakistani citizens`,
       path: guidePath(e.key),
       note: [ROUTE_LABEL[routeOf(e)], stay && `stay ${short(stay, 40)}`, `O.S ${priceOf(e)}`].filter(Boolean).join(" · "),
-      extra: withAgency ? { label: `best agent for ${e.name} visa`, path: agencyPath(e.key) } : null,
+      extra: withAgency ? { label: `${e.name} visa consultant`, path: consultantPath(e.key) } : null,
     };
   });
 }
@@ -192,6 +192,13 @@ function hubs() {
           ],
         },
         { h2: "Fastest Alternatives: E-Visa Countries", links: countryLinks(byKeys(["sri-lanka", "azerbaijan", "cambodia", "kenya", "georgia", "qatar"])) },
+        {
+          h2: "Further Reading",
+          links: [
+            { label: "Visa-free countries for the Pakistani passport", path: "/blog/visa-free-countries-pakistani-passport/" },
+            { label: "Visa price list for Pakistanis", path: "/blog/visa-price-list-pakistan-2026/" },
+          ],
+        },
       ],
       faqs: [
         { question: "Does Dubai give Pakistanis a visa on arrival?", answer: "No. Pakistani passport holders need a UAE visa issued before travel, through a UAE sponsor such as a licensed travel agency or airline." },
@@ -564,10 +571,35 @@ function services() {
           h2: "Why Book Through Us",
           list: ["Hotel and flight dates checked against your visa", "One point of contact on WhatsApp for changes", "Family rooms, connecting rooms and accessibility requests handled", "Corporate rates and invoices for company travel"],
         },
+        {
+          h2: "How a Hotel Booking Works",
+          ordered: [
+            "Send the city, dates, number of guests and rooms, and your budget or preferred area on WhatsApp.",
+            "We send two or three options with the room type, meal plan, cancellation rule and distance to the places you will visit.",
+            "For a visa file we issue a reservation for every night of the itinerary; for a holiday we confirm the booking once you choose.",
+            "The voucher reaches you by email and WhatsApp, with the hotel's address and phone number for immigration and taxi drivers.",
+          ],
+        },
+        {
+          h2: "Choosing the Right Hotel",
+          table: [
+            { label: "Umrah (Makkah)", value: "Distance to the Haram matters most; shuttle hotels are cheaper but add travel time for each prayer" },
+            { label: "Dubai", value: "Deira and Bur Dubai suit shopping and budget stays; Marina and Downtown cost more" },
+            { label: "Kuala Lumpur", value: "Bukit Bintang is central; KLCC is close to the towers and malls" },
+            { label: "Istanbul", value: "Sultanahmet for the old city; Taksim for nightlife and shopping" },
+            { label: "Schengen city trips", value: "Stay near a metro line; the reservation must match the cities in your itinerary" },
+          ],
+        },
+        {
+          h2: "Cancellations and Changes",
+          paragraphs: ["Refundable rates cost a little more but can be cancelled until a set date; non-refundable rates are cheaper but cannot be changed. If your visa is still pending, we book refundable rates or keep the reservation unpaid until the decision."],
+        },
       ],
       faqs: [
         { question: "Do embassies accept hotel reservations instead of paid bookings?", answer: "Most embassies accept a confirmed reservation for the application. Some immigration desks on arrival — the UAE, Maldives, Seychelles — want a confirmed booking, which we provide." },
         { question: "Can you book hotels without a visa application?", answer: "Yes. We book hotels for holidays, business trips and Umrah whether or not you need a visa." },
+        { question: "Can you book Makkah and Madinah hotels on their own?", answer: "Yes. We book Haram-area and shuttle hotels for travellers who arrange their own Umrah visa and flights, or as part of our Umrah packages." },
+        { question: "Do I pay for the hotel before my visa is approved?", answer: "Not for a visa reservation. We hold the booking for the application and confirm and pay for it only after the visa is issued, where the hotel allows it." },
       ],
       related: [{ label: "Flight reservation for visa", path: "/flight-reservation-for-visa/" }, { label: "Air ticketing", path: "/air-ticketing/" }],
     },
@@ -596,10 +628,28 @@ function services() {
             { label: "UAE, Maldives, Seychelles", value: "Confirmed return ticket checked at arrival" },
           ],
         },
+        {
+          h2: "How to Get a Flight Reservation for Your Visa",
+          ordered: [
+            "Send your passport bio-page, travel dates and the cities in your itinerary on WhatsApp.",
+            "We hold a real reservation on an airline that flies the route and send the itinerary with its PNR.",
+            "You check the PNR on the airline's website before using it in the visa file.",
+            "After the visa decision we either issue the paid ticket or let the reservation lapse — no ticket cost if the visa is refused.",
+          ],
+        },
+        {
+          h2: "Keep Every Date in the File Consistent",
+          list: [
+            "The flight dates must match the cover letter, hotel bookings and travel insurance.",
+            "For Schengen, the first entry should be into the country you apply to, or the one where you spend the most nights.",
+            "Leave a little margin: if the appointment is far away, we time or reissue the reservation so it is still valid when the embassy checks it.",
+          ],
+        },
       ],
       faqs: [
         { question: "Is a dummy ticket legal for a visa?", answer: "A genuine reservation held in the airline system is accepted by embassies. Fake or edited ticket PDFs are not — embassies verify PNRs, and fraud leads to refusal and possible bans." },
         { question: "How long is a flight reservation valid?", answer: "It depends on the airline and fare; we time the reservation around your appointment date and extend or reissue it if needed." },
+        { question: "Can I get a flight reservation without applying through you?", answer: "Yes. We issue reservations for travellers who prepare their own visa file, as long as the dates and names match the passport." },
       ],
       related: [{ label: "Air ticketing", path: "/air-ticketing/" }, { label: "Hotel booking", path: "/hotel-booking/" }],
     },
@@ -624,6 +674,24 @@ function services() {
         {
           h2: "We Never Sell Slots",
           paragraphs: ["Appointments are booked in your name on the official systems at the official fee. Be careful with anyone selling 'guaranteed' or resold appointment slots — embassies cancel them."],
+        },
+        {
+          h2: "Prepare Before You Book",
+          list: [
+            "A passport valid for at least three months after the trip (six months for most non-Schengen countries), with blank pages.",
+            "Bank statements for the last six months, showing regular income rather than a sudden deposit.",
+            "Leave or employment letter, or business registration and tax documents.",
+            "Travel dates you can keep — changing an appointment often means waiting for a new slot.",
+          ],
+        },
+        {
+          h2: "On the Day of the Appointment",
+          list: [
+            "Arrive 15 minutes early with the printed confirmation and your original passport.",
+            "Carry originals and copies of every document in the order of the checklist.",
+            "Phones are usually kept at the entrance; bring printed copies of anything you need.",
+            "Biometrics take a few minutes; for an interview, answer briefly and consistently with your file.",
+          ],
         },
       ],
       faqs: [

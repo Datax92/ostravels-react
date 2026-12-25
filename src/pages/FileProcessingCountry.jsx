@@ -12,7 +12,7 @@ import { fileProcessingKeywords } from "../data/seoKeywords";
 import { countryMetaDescription, PRICES_UPDATED } from "../data/pricing";
 import { filePageTitle } from "../data/seoText";
 import { countryFaqs as searchFaqs } from "../data/countryFaqs";
-import { directoryEntryForName, guidePath, agencyPath, consultantPath } from "../data/countryDirectory";
+import { directoryEntryForName, guidePath, consultantPath } from "../data/countryDirectory";
 
 export default function FileProcessingCountry() {
   const { slug } = useParams();
@@ -153,10 +153,6 @@ export default function FileProcessingCountry() {
                       <span>•</span>
                       <Link to={consultantPath(dir.key)} style={{ fontSize: "0.85rem", color: "#b45309", textDecoration: "underline" }}>
                         {dir.name} Visa Consultant in Islamabad
-                      </Link>
-                      <span>•</span>
-                      <Link to={agencyPath(dir.key)} style={{ fontSize: "0.85rem", color: "#b45309", textDecoration: "underline" }}>
-                        Best Travel Agency for {dir.name} Visa
                       </Link>
                       <span>•</span>
                     </>

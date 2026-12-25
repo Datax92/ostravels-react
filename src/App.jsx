@@ -54,16 +54,9 @@ export default function App() {
           ))}
           {landingKeys.map((key) => (
             <Route
-              key={`agent-${key}`}
-              path={`/best-travel-agent-for-${key}-visa`}
-              element={<Navigate to={`/best-travel-agency-for-${key}-visa/`} replace />}
-            />
-          ))}
-          {landingKeys.map((key) => (
-            <Route
               key={`agency-${key}`}
               path={`/best-travel-agency-for-${key}-visa`}
-              element={<CountryLanding type="agency" countryKey={key} />}
+              element={<Navigate to={`/${key}-visa-consultant-in-islamabad/`} replace />}
             />
           ))}
           {landingKeys.map((key) => (

@@ -5,6 +5,8 @@ import { site } from "../data/site";
 import SEO from "../components/SEO";
 import ServiceSchema from "../components/ServiceSchema";
 import FAQAccordion from "../components/FAQAccordion";
+import ContentSections from "../components/ContentSections";
+import { insuranceGuide } from "../data/serviceGuides";
 import Reveal, { RevealGroup, RevealItem } from "../components/Reveal";
 import { insuranceKeywords } from "../data/seoKeywords";
 
@@ -518,6 +520,10 @@ export default function Insurance() {
             </form>
           </div>
         </Reveal>
+      </section>
+
+      <section className="section__container landing__body">
+        <ContentSections sections={insuranceGuide} />
       </section>
 
       {/* ── FAQ ── */}

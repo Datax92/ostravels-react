@@ -12,7 +12,8 @@ import { umrahSheetsHtml } from "./umrahPackages.js";
 import { site } from "./site.js";
 import { formatPrice, PRICES_UPDATED } from "./pricing.js";
 import { dropboxNotices } from "./dropboxNotices.js";
-import { guidePath, agencyPath, consultantPath } from "./countryDirectory.js";
+import { guidePath, consultantPath } from "./countryDirectory.js";
+import { postsForCountry } from "./blogLinks.js";
 import { fitTitle, seasonLabel, processingText } from "./seoText.js";
 import { countryDetails } from "./fileProcessingDetails.js";
 
@@ -191,34 +192,18 @@ export function guideContent(entry) {
     sections,
     faqs,
     official: officialLine(entry),
-    crossLink: { label: `Best travel agent for ${n} visa`, path: agencyPath(entry.key) },
-    related: [{ label: `Talk to a ${n} visa consultant in Islamabad`, path: consultantPath(entry.key) }],
+    crossLink: { label: `Talk to a ${n} visa consultant in Islamabad`, path: consultantPath(entry.key) },
+    related: [{ label: `${n} visa fee & service`, path: entry.servicePath }, ...postsForCountry(entry.key)],
   };
 }
 
-// ── "Best travel agency for {Country} visa" ────────────────────────────────
-export function agencyContent(entry) {
+// What the paid service covers for a country — shared with the consultant page.
+export function serviceIncluded(entry) {
   const n = entry.name;
-  const kind = visaKind(entry);
   const d = entry.data;
-  const price = d.priceEntry;
-  const priceText = price ? `${price.options ? "from " : ""}${formatPrice(price.price, price.currency)}` : "on request";
-  const notice = dropboxNotices[d.slug];
-
-  const processing = findFact(d.facts, /processing time/i);
-  const where = findFact(d.facts, /submission|^application$|application centre/i);
-  const details = countryDetails[d.slug];
-  const docs = d.requirements.filter((r) => r.length < 140);
-
-  const reasons = [
-    notice ? notice.heading + " — " + notice.text.split(".")[0] + "." : null,
-    `Licensed by the Department of Tourist Services (DTS), Government of Pakistan, with ${site.stats[0].value} years of visa experience.`,
-    `Physical office in Blue Area, Islamabad — walk in for a face-to-face ${n} file review.`,
-    `Transparent ${n} visa price (${priceText}) agreed before you pay.`,
-  ].filter(Boolean);
-
+  const kind = visaKind(entry);
   const arrival = NO_ADVANCE[d.route];
-  const included = d.included || (arrival ? [
+  return d.included || (arrival ? [
     `Advice on the ${n} entry rules for your passport and travel dates`,
     "Return flight and hotel bookings that check-in staff can verify",
     "Help with any online registration or arrival form",
@@ -252,6 +237,31 @@ export function agencyContent(entry) {
       "Status updates on WhatsApp",
     ],
   }[kind]);
+}
+
+// ── "Best travel agency for {Country} visa" ────────────────────────────────
+export function agencyContent(entry) {
+  const n = entry.name;
+  const kind = visaKind(entry);
+  const d = entry.data;
+  const price = d.priceEntry;
+  const priceText = price ? `${price.options ? "from " : ""}${formatPrice(price.price, price.currency)}` : "on request";
+  const notice = dropboxNotices[d.slug];
+
+  const processing = findFact(d.facts, /processing time/i);
+  const where = findFact(d.facts, /submission|^application$|application centre/i);
+  const details = countryDetails[d.slug];
+  const docs = d.requirements.filter((r) => r.length < 140);
+
+  const reasons = [
+    notice ? notice.heading + " — " + notice.text.split(".")[0] + "." : null,
+    `Licensed by the Department of Tourist Services (DTS), Government of Pakistan, with ${site.stats[0].value} years of visa experience.`,
+    `Physical office in Blue Area, Islamabad — walk in for a face-to-face ${n} file review.`,
+    `Transparent ${n} visa price (${priceText}) agreed before you pay.`,
+  ].filter(Boolean);
+
+  const arrival = NO_ADVANCE[d.route];
+  const included = serviceIncluded(entry);
 
   const sections = [
     notice && {

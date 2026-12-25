@@ -1,6 +1,6 @@
 // Country data for the /tools/ pages, derived from the same sources as the
 // country pages (countryDirectory + pricing) so tools never disagree with them.
-import { countryDirectory, guidePath, agencyPath } from "./countryDirectory.js";
+import { countryDirectory, guidePath } from "./countryDirectory.js";
 import { routeOf, ROUTE_LABEL } from "./countryRoutes.js";
 import { formatPrice } from "./pricing.js";
 
@@ -51,7 +51,6 @@ export const toolCountries = countryDirectory
       requirements: d.requirements || [],
       servicePath: e.servicePath,
       guidePath: guidePath(e.key),
-      agencyPath: agencyPath(e.key),
     };
   })
   .sort((a, b) => a.name.localeCompare(b.name));

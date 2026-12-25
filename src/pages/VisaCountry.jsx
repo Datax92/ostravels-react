@@ -12,8 +12,9 @@ import { countryMetaDescription, PRICES_UPDATED } from "../data/pricing";
 import { visaPageTitle, visaFeeHeading } from "../data/seoText";
 import { formatPrice } from "../data/pricing";
 import { countryFaqs as searchFaqs } from "../data/countryFaqs";
-import { directoryEntryForName, guidePath, agencyPath, consultantPath } from "../data/countryDirectory";
+import { directoryEntryForName, guidePath, consultantPath } from "../data/countryDirectory";
 import { routeOf } from "../data/countryRoutes";
+import { postsForCountry } from "../data/blogLinks";
 
 export default function VisaCountry() {
   const { slug } = useParams();
@@ -200,14 +201,16 @@ export default function VisaCountry() {
                         {country.name} Visa Consultant in Islamabad
                       </Link>
                       <span>•</span>
-                      <Link to={agencyPath(dir.key)} style={{ fontSize: "0.85rem", color: "#b45309", textDecoration: "underline" }}>
-                        Best Travel Agency for {country.name} Visa
-                      </Link>
-                      <span>•</span>
                       <Link to="/visa-guides/" style={{ fontSize: "0.85rem", color: "#b45309", textDecoration: "underline" }}>
                         Visa Price List {PRICES_UPDATED}
                       </Link>
                       <span>•</span>
+                      {postsForCountry(dir.key).map((p) => (
+                        <span key={p.path} style={{ display: "contents" }}>
+                          <Link to={p.path} style={{ fontSize: "0.85rem", color: "#b45309", textDecoration: "underline" }}>{p.label}</Link>
+                          <span>•</span>
+                        </span>
+                      ))}
                     </>
                   )}
                   <Link to="/tools/visa-fee-calculator/" style={{ fontSize: "0.85rem", color: "#b45309", textDecoration: "underline" }}>

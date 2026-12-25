@@ -32,7 +32,9 @@ export function clampDescription(desc) {
 // "Authorized" is used only where we hold an embassy drop-box authorization
 // (src/data/dropboxNotices.js) — never claim it for any other country.
 export const isAuthorizedVisa = (slug) => Boolean(dropboxNotices[slug]);
-export const visaPageTitle = (c) => `${isAuthorizedVisa(c.slug) ? "Authorized" : "Best"} ${c.name} Visa Services in Islamabad`;
+// A country may set `seoTitle` when people search a different phrase
+// (e.g. "Malaysia visit visa from Pakistan").
+export const visaPageTitle = (c) => c.seoTitle || `${isAuthorizedVisa(c.slug) ? "Authorized" : "Best"} ${c.name} Visa Services in Islamabad`;
 export const visaFeeHeading = (name, updated) => `${name} Visit Visa Fee from Pakistan (${updated})`;
 export const filePageTitle = (c) => `${c.name} Visa File Processing in Islamabad`;
 

@@ -44,7 +44,7 @@
 - Every destination has three pages:
   - Service page: https://ostravels.com/visa/{country}-visa/ or https://ostravels.com/schengen-visa-file-processing/{country}-visa/
   - Requirements guide: https://ostravels.com/{country}-visa-for-pakistani/ (e.g. https://ostravels.com/japan-visa-for-pakistani/)
-  - Agency page: https://ostravels.com/best-travel-agency-for-{country}-visa/ (e.g. https://ostravels.com/best-travel-agency-for-bahrain-visa/)
+  - Consultant page: https://ostravels.com/{country}-visa-consultant-in-islamabad/ (e.g. https://ostravels.com/malaysia-visa-consultant-in-islamabad/)
 - Destinations added in 2026: Japan, South Korea, South Africa, Morocco, Kenya (eTA), Uganda, Ethiopia, Tanzania, Zambia, Zimbabwe, Bahrain, Bangladesh, New Zealand.
 - Destinations added December 2026: Dubai (UAE), Qatar, Oman, Iran, Iraq, Jordan, Maldives, Bhutan, Georgia, Serbia, Albania, Russia, Rwanda, Seychelles, Tunisia, Mexico, Brazil, Austria, Finland, Iceland, Estonia, Latvia, Lithuania, Slovakia, Slovenia, Luxembourg, Malta, Croatia, Bulgaria, Romania, Liechtenstein, Ireland, Cyprus.
 

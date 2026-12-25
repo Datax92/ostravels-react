@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { site } from "../data/site";
 import SEO from "../components/SEO";
+import ContentSections from "../components/ContentSections";
+import { contactGuide } from "../data/serviceGuides";
 import { baseKeywords } from "../data/seoKeywords";
 
 export default function Contact() {
@@ -262,6 +264,10 @@ export default function Contact() {
             </div>
           </form>
         </div>
+      </section>
+
+      <section className="section__container landing__body">
+        <ContentSections sections={contactGuide} />
       </section>
     </>
   );

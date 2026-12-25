@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { countryByKey, guidePath, agencyPath, consultantPath } from "../data/countryDirectory";
+import { countryByKey, guidePath, consultantPath } from "../data/countryDirectory";
 import { consultantContent } from "../data/consultantContent";
-import { guideContent, agencyContent } from "../data/landingContent";
+import { guideContent } from "../data/landingContent";
 import { site } from "../data/site";
 import { baseKeywords } from "../data/seoKeywords";
 import SEO from "../components/SEO";
@@ -12,14 +12,13 @@ import NotFound from "./NotFound";
 
 // Renders both keyword landing pages:
 //   type="guide"  → /{key}-visa-for-pakistani/
-//   type="agency" → /best-travel-agency-for-{key}-visa/
 //   type="consultant" → /{key}-visa-consultant-in-islamabad/
 export default function CountryLanding({ type, countryKey }) {
   const entry = countryByKey[countryKey];
   if (!entry) return <NotFound />;
 
-  const c = type === "agency" ? agencyContent(entry) : type === "consultant" ? consultantContent(entry) : guideContent(entry);
-  const path = type === "agency" ? agencyPath(entry.key) : type === "consultant" ? consultantPath(entry.key) : guidePath(entry.key);
+  const c = type === "consultant" ? consultantContent(entry) : guideContent(entry);
+  const path = type === "consultant" ? consultantPath(entry.key) : guidePath(entry.key);
   const n = entry.name;
 
   const keywords = type === "consultant"
@@ -29,10 +28,6 @@ export default function CountryLanding({ type, countryKey }) {
         `${n} Visit Visa Consultant`,
         `${n} Visa Consultancy Islamabad`,
         `${n} Visa Advice Pakistan`,
-        ...baseKeywords,
-      ]
-    : type === "agency"
-    ? [
         `Best Travel Agent for ${n} Visa`,
         `Best Travel Agency for ${n} Visa`,
         `${n} Visa Agent in Pakistan`,
@@ -110,7 +105,7 @@ export default function CountryLanding({ type, countryKey }) {
 
               <ContentSections sections={c.sections} />
 
-              {type === "agency" && (
+              {type === "consultant" && (
                 <section>
                   <h2>What Our Clients Say</h2>
                   <div className="landing__quotes">
