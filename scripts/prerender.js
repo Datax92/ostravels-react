@@ -429,7 +429,9 @@ for (const a of articles) {
     h1: a.h1,
     content: contentToHtml(a),
     faqs: a.faqs,
-    crumbs: [[sec.crumb, sec.crumbPath], [a.h1]],
+    crumbs: [[a.crumb || sec.crumb, sec.crumbPath], [a.h1]],
+    lang: a.lang,
+    hreflang: a.hreflang,
     section: { hub: "visa-hubs", service: "services", city: "locations", pilgrimage: "hajj-umrah" }[a.kind],
     schema: a.schema,
   });
@@ -543,6 +545,16 @@ export function prerender() {
       html = html.replace('</head>', () => `  <link rel="canonical" href="${canonicalUrl}" />\n</head>`);
     }
 
+    // Language: Urdu pages are right-to-left; translated pages list each other
+    // (and English as x-default) with hreflang.
+    if (route.lang === "ur") {
+      html = html.replace(/<html lang="en"/i, '<html lang="ur"').replace(/(<meta property="og:locale" content=")en_PK/, "$1ur_PK");
+    }
+    if (route.hreflang) {
+      const alts = [...Object.entries(route.hreflang), ["x-default", route.hreflang.en]];
+      html = html.replace("</head>", () => `  ${alts.map(([code, href]) => `<link rel="alternate" hreflang="${code}" href="${SITE_URL}${href}" />`).join("\n  ")}\n</head>`);
+    }
+
     // Replace Open Graph metadata
     html = html.replace(/<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i, () => `<meta property="og:title" content="${route.title.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i, () => `<meta property="og:description" content="${route.description.replace(/"/g, '&quot;')}" />`);
@@ -563,13 +575,13 @@ export function prerender() {
       description: route.description,
       url: canonicalUrl,
       image: route.image,
-      inLanguage: "en-PK",
+      inLanguage: route.lang === "ur" ? "ur-PK" : "en-PK",
       isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "O.S Travel & Tours" },
       publisher: ORG_REF,
       ...(route.isArticle ? { datePublished: route.publishedTime, dateModified: route.lastmod, author: ORG_REF } : { dateModified: lastmodFor(route) }),
     }];
     if (route.path !== "/") {
-      const crumbs = [["Home", "/"], ...(route.crumbs || [[route.h1]])];
+      const crumbs = [[route.lang === "ur" ? "ہوم" : "Home", "/"], ...(route.crumbs || [[route.h1]])];
       ld.push({
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -617,14 +629,15 @@ export function prerender() {
     }
 
     // Inject prerendered semantic content inside <div id="root">
-    const prerenderedBody = `
+    const rtl = route.lang === "ur" ? ' dir="rtl" class="is-rtl"' : "";
+    const prerenderedBody = `<div${rtl}>
       <header class="page__header" style="padding: 2rem 1rem; text-align: center;">
         <h1>${esc(route.h1)}</h1>
       </header>
       <main class="section__container" style="padding: 1.5rem 1rem;">
         ${route.content}
         ${SITE_LINKS}
-      </main>
+      </main></div>
     `;
 
     // React's createRoot replaces this markup on load, so every page —

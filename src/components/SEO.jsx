@@ -69,6 +69,8 @@ export default function SEO({
   datePublished = null,
   dateModified = null,
   noindex = false,
+  lang = "en",
+  hreflang = null,
 }) {
   useEffect(() => {
     // Shared rules with the prerenderer (src/data/seoText.js): brand is added
@@ -105,7 +107,21 @@ export default function SEO({
     setMetaTag("property", "og:url", canonicalUrl);
     setMetaTag("property", "og:type", type === "article" ? "article" : "website");
     setMetaTag("property", "og:site_name", SITE_NAME);
-    setMetaTag("property", "og:locale", "en_PK");
+    setMetaTag("property", "og:locale", lang === "ur" ? "ur_PK" : "en_PK");
+
+    // ── Language: <html lang> (RTL is set on the page content only) and hreflang alternates ─────────────────────
+    document.documentElement.lang = lang;
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+    if (hreflang) {
+      const alts = [...Object.entries(hreflang), ["x-default", hreflang.en]];
+      for (const [code, href] of alts) {
+        const el = document.createElement("link");
+        el.setAttribute("rel", "alternate");
+        el.setAttribute("hreflang", code);
+        el.setAttribute("href", `${SITE_URL}${href}`);
+        document.head.appendChild(el);
+      }
+    }
     if (type === "article" && datePublished) {
       setMetaTag("property", "article:published_time", datePublished);
       setMetaTag("property", "article:modified_time", dateModified || datePublished);
@@ -158,7 +174,7 @@ export default function SEO({
     };
     setJsonLd("webpage", webPageSchema);
 
-  }, [title, description, keywords, image, path, type, breadcrumbs, datePublished, dateModified, noindex]);
+  }, [title, description, keywords, image, path, type, breadcrumbs, datePublished, dateModified, noindex, lang, JSON.stringify(hreflang)]);
 
   return null;
 }

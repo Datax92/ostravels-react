@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-export default function FAQAccordion({ items, id = "page" }) {
+export default function FAQAccordion({ items, id = "page", title = "Frequently Asked Questions", subtitle = "Quick answers to common questions about requirements, processing times, and fees." }) {
   const [openIndex, setOpenIndex] = useState(null);
 
   useEffect(() => {
@@ -42,8 +42,8 @@ export default function FAQAccordion({ items, id = "page" }) {
 
   return (
     <div className="faq-section" style={{ marginTop: "3rem", marginBottom: "2rem" }}>
-      <h2 style={{ fontSize: "1.75rem", color: "#1a1a2e", marginBottom: "0.5rem" }}>Frequently Asked Questions</h2>
-      <p style={{ color: "#64748b", marginBottom: "1.5rem" }}>Quick answers to common questions about requirements, processing times, and fees.</p>
+      <h2 style={{ fontSize: "1.75rem", color: "#1a1a2e", marginBottom: "0.5rem" }}>{title}</h2>
+      <p style={{ color: "#64748b", marginBottom: "1.5rem" }}>{subtitle}</p>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
         {items.map((item, idx) => {
@@ -69,7 +69,7 @@ export default function FAQAccordion({ items, id = "page" }) {
                 onClick={() => toggle(idx)}
                 style={{
                   width: "100%",
-                  textAlign: "left",
+                  textAlign: "start",
                   padding: "1.1rem 1.25rem",
                   background: isOpen ? "#f8faff" : "#ffffff",
                   border: "none",
@@ -85,7 +85,7 @@ export default function FAQAccordion({ items, id = "page" }) {
                 <span>{item.question}</span>
                 <i
                   className={isOpen ? "ri-subtract-line" : "ri-add-line"}
-                  style={{ fontSize: "1.2rem", color: isOpen ? "#1769d6" : "#64748b", marginLeft: "1rem" }}
+                  style={{ fontSize: "1.2rem", color: isOpen ? "#1769d6" : "#64748b", marginInlineStart: "1rem" }}
                   aria-hidden="true"
                 ></i>
               </button>

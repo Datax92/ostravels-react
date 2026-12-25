@@ -17,6 +17,7 @@ import { pilgrimagePages } from "./pilgrimage.js";
 import { umrahPackagePages } from "./umrahPages.js";
 import { asiaExtraPages } from "./asiaExtras.js";
 import { rejectionPages } from "./rejectionGuide.js";
+import { rejectionPagesUrdu } from "./rejectionGuideUrdu.js";
 
 const YEAR = PRICES_UPDATED.split(" ")[1];
 const WA = site.phones[1];
@@ -931,7 +932,7 @@ function cities() {
   }));
 }
 
-export const articles = [...hubs(), ...rejectionPages(), ...asiaExtraPages(), ...pilgrimagePages(), ...umrahPackagePages(), ...services(), ...cities()].map((a) => ({
+export const articles = [...hubs(), ...rejectionPages(), ...rejectionPagesUrdu(), ...asiaExtraPages(), ...pilgrimagePages(), ...umrahPackagePages(), ...services(), ...cities()].map((a) => ({
   image: IMG,
   related: [],
   ...a,

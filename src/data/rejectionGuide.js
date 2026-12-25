@@ -73,6 +73,7 @@ export function rejectionPages() {
     {
       slug: "visa-rejection-reasons-pakistan",
       kind: "hub",
+      hreflang: { en: REJECTION_PATH, ur: "/ur/visa-rejection-reasons-pakistan/" },
       title: "Visa Rejection Reasons for Pakistanis: Asia, USA, UK & Europe",
       h1: "Why Visas Get Rejected for Pakistanis — and How to Avoid It",
       metaDescription: "Why visas get rejected for Pakistanis: bank statements, salary slips, NTN and blacklisting for Asian visas; travel history and ties for USA, UK and Schengen.",
@@ -197,6 +198,7 @@ export function rejectionPages() {
         },
       ],
       related: [
+        { label: "یہ گائیڈ اردو میں پڑھیں (Urdu)", path: "/ur/visa-rejection-reasons-pakistan/" },
         { label: "Visa refusal review & reapplication", path: "/visa-refusal-reapplication/" },
         { label: "Visa fee vs agent service charge", path: "/blog/visa-fee-vs-service-charge-pakistan/" },
       ],
