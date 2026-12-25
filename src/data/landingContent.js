@@ -381,7 +381,7 @@ export function contentToHtml(c) {
   const ur = c.lang === "ur";
   h += `<h2>${ur ? "اکثر پوچھے جانے والے سوالات" : "Frequently Asked Questions"}</h2>`;
   c.faqs.forEach((f) => (h += `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`));
-  if (c.official) h += `<p>Official source: <a href="${esc(c.official.url)}" rel="noopener nofollow">${esc(c.official.label)}</a></p>`;
+  if (c.official) h += `<p>${ur ? "سرکاری ذریعہ:" : "Official source:"} <a href="${esc(c.official.url)}" rel="noopener nofollow">${esc(c.official.label)}</a></p>`;
   const more = [...(c.crossLink ? [c.crossLink] : []), ...(c.related || [])];
   if (more.length) h += `<h2>${ur ? "متعلقہ صفحات" : "Related Pages"}</h2><ul>${more.map((l) => `<li><a href="${l.path}">${esc(l.label)}</a></li>`).join("")}</ul>`;
   return h;

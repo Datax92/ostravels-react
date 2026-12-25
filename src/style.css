@@ -5872,9 +5872,9 @@ p, li, td, th, h1, h2, h3 {
 
 /* ── Urdu (RTL) article pages ─────────────────────────────────────────────── */
 .is-rtl { font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; }
-.is-rtl p, .is-rtl li, .is-rtl td, .is-rtl th { line-height: 2.1; }
-.is-rtl h1, .is-rtl h2, .is-rtl h3, .is-rtl .faq-section button { line-height: 1.9; }
-.is-rtl .landing__body p, .is-rtl .req__list li { font-size: 1.05rem; }
+.is-rtl :is(p, li, td, th):not([lang="en"] *) { line-height: 2.1; }
+.is-rtl :is(h1, h2, h3, .faq-section button):not([lang="en"] *) { line-height: 1.9; }
+.is-rtl :is(.landing__body p, .req__list li):not([lang="en"] *) { font-size: 1.05rem; }
 .is-rtl .landing__table th, .is-rtl .landing__table td { text-align: right; }
 .is-rtl .ri-arrow-right-circle-fill { display: inline-block; transform: scaleX(-1); }
 .is-rtl .detail__side p { direction: ltr; text-align: right; }
@@ -5882,3 +5882,7 @@ p, li, td, th, h1, h2, h3 {
 .lang-switch a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; padding: 0.35rem 0.9rem; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 999px; color: inherit; font-weight: 600; text-decoration: none; background: rgba(255, 255, 255, 0.12); }
 .lang-switch a:hover { background: rgba(255, 255, 255, 0.24); }
 .lang-switch a[lang="ur"] { font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; }
+/* English blocks inside Urdu pages (Umrah package board) keep the site font. */
+.is-rtl [lang="en"] { font-family: "DM Sans", "DM Sans Fallback", sans-serif; }
+.is-rtl .req__list li { padding: 0.5rem 1.6rem 0.5rem 0; }
+.is-rtl .req__list li i { left: auto; right: 0; }

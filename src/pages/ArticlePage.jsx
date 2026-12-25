@@ -15,7 +15,7 @@ const UI = {
     switchTo: { lang: "ur", label: "یہ گائیڈ اردو میں پڑھیں" }, official: "Official source:",
   },
   ur: {
-    home: "ہوم", faq: "اکثر پوچھے جانے والے سوالات", faqSub: "ویزا ریجیکشن کے بارے میں عام سوالات کے مختصر جوابات۔", related: "متعلقہ صفحات",
+    home: "ہوم", faq: "اکثر پوچھے جانے والے سوالات", faqSub: "عام سوالات کے مختصر جوابات۔", related: "متعلقہ صفحات",
     side: "ہمارے ویزا ڈیسک سے بات کریں", whatsapp: "واٹس ایپ", call: "کال کریں", prices: "ویزا قیمتوں کی فہرست ←", contact: "رابطہ اور دفتری اوقات ←",
     switchTo: { lang: "en", label: "Read this guide in English" }, official: "سرکاری ذریعہ:",
   },
@@ -85,7 +85,7 @@ export default function ArticlePage({ slug }) {
             <article className="detail__main landing__body">
               {a.intro.map((p, i) => <p key={i} className={i === 0 ? "landing__lead" : undefined}>{p}</p>)}
               <ContentSections sections={a.sections} />
-              <FAQAccordion items={a.faqs} id={`article-${a.slug}`} title={t.faq} {...(t.faqSub ? { subtitle: t.faqSub } : {})} />
+              <FAQAccordion items={a.faqs} id={`article-${a.slug}`} title={t.faq} {...(a.faqLead || t.faqSub ? { subtitle: a.faqLead || t.faqSub } : {})} />
               {a.official && (
                 <p>
                   {t.official}{" "}

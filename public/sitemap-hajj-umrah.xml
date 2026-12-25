@@ -29,6 +29,13 @@
     <image:image><image:loc>https://ostravels.com/img/og-cover.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://ostravels.com/ur/umrah-packages/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <image:image><image:loc>https://ostravels.com/img/og-cover.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://ostravels.com/15-days-umrah-package/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>

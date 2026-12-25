@@ -11,7 +11,11 @@ export default function ContentSections({ sections }) {
     <section key={s.h2}>
       <h2>{s.h2}</h2>
       {(s.paragraphs || []).map((p, i) => <p key={i}>{p}</p>)}
-      {s.umrah && <Suspense fallback={<p>Loading packages…</p>}><UmrahBoard filter={s.umrah} /></Suspense>}
+      {s.umrah && (
+        <div dir={s.ltr ? "ltr" : undefined} lang={s.ltr ? "en" : undefined}>
+          <Suspense fallback={<p>Loading packages…</p>}><UmrahBoard filter={s.umrah} /></Suspense>
+        </div>
+      )}
       {s.table && s.table.length > 0 && (
         <div className="landing__table-wrap">
           <table className="landing__table">

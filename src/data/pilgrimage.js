@@ -34,6 +34,7 @@ export function pilgrimagePages() {
     {
       slug: "umrah-packages",
       kind: "pilgrimage",
+      hreflang: { en: "/umrah-packages/", ur: "/ur/umrah-packages/" },
       title: "Umrah Packages 2027 from Pakistan — 15, 21 & 28 Days",
       h1: "Umrah Packages 2027 from Pakistan — 15, 21 & 28 Days",
       metaDescription: `Umrah packages 2027 from ${rs(lowest(ALL))} per person: 15, 21 and 28 days from Islamabad, Lahore, Peshawar, Multan, Sialkot and Faisalabad, with hotels and dates.`,
@@ -151,6 +152,7 @@ export function pilgrimagePages() {
       schema: offerSchema("Umrah packages 2027 from Pakistan", "/umrah-packages/", ALL),
       official: haj,
       related: [
+        { label: "عمرہ پیکجز اردو میں (Urdu)", path: "/ur/umrah-packages/" },
         { label: "Saudi Arabia visa for Pakistanis", path: "/saudi-arabia-visa-for-pakistani/" },
         { label: "Ziyarat travel guide", path: "/ziyarat-visa-from-pakistan/" },
         { label: "Umrah visa documents and fees (blog)", path: "/blog/umrah-visa-guide-pakistan/" },
