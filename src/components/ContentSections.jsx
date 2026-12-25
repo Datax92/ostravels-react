@@ -1,4 +1,7 @@
+import { Suspense, lazy } from "react";
 import { Link } from "react-router-dom";
+
+const UmrahBoard = lazy(() => import("./UmrahBoard"));
 
 // Renders the section objects produced by src/data/landingContent.js and
 // src/data/articles.js — the same objects scripts/prerender.js turns into the
@@ -8,6 +11,7 @@ export default function ContentSections({ sections }) {
     <section key={s.h2}>
       <h2>{s.h2}</h2>
       {(s.paragraphs || []).map((p, i) => <p key={i}>{p}</p>)}
+      {s.umrah && <Suspense fallback={<p>Loading packages…</p>}><UmrahBoard filter={s.umrah} /></Suspense>}
       {s.table && s.table.length > 0 && (
         <div className="landing__table-wrap">
           <table className="landing__table">

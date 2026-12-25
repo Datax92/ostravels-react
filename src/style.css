@@ -5721,3 +5721,79 @@ p, li, td, th, h1, h2, h3 {
   .guides__table thead tr { display: flex; background: #1a1a2e; }
   .guides__table thead th:first-child { flex: 1; }
 }
+
+/* ── Umrah package board (src/components/UmrahBoard.jsx) ───────────────── */
+.umrah { margin: 1.25rem 0 2rem; }
+.umrah__tabs { display: flex; gap: 0.6rem; overflow-x: auto; padding-bottom: 0.4rem; margin-bottom: 1rem; scrollbar-width: thin; }
+.umrah__tab {
+  flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem;
+  min-height: 44px; padding: 0.55rem 0.9rem; border-radius: 12px; cursor: pointer; font: inherit; text-align: left;
+  background: #fff; border: 1.5px solid #dbe3ef; color: var(--text-dark);
+}
+.umrah__tab strong { font-size: 0.92rem; }
+.umrah__tab span { font-size: 0.8rem; color: #475569; }
+.umrah__tab.is-active { border-color: var(--primary-color); background: #eef5ff; box-shadow: 0 0 0 3px rgba(23, 105, 214, 0.12); }
+.umrah__tab:focus-visible { outline: 3px solid rgba(23, 105, 214, 0.45); outline-offset: 2px; }
+.umrah__sheet {
+  border-radius: 20px; padding: 1.25rem; background: linear-gradient(180deg, #f7f9fc, #fff 30%);
+  border: 1px solid #e3e8f0; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+}
+.umrah__head { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; }
+.umrah__logo { width: 84px; height: auto; }
+.umrah__title h3 { margin: 0.35rem 0 0.15rem; font-size: clamp(1.25rem, 3.2vw, 1.75rem); color: #0b2a5b; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.01em; }
+.umrah__title p { margin: 0; font-size: 0.9rem; color: #475569; }
+.umrah__badge { display: inline-block; padding: 0.2rem 0.75rem; border-radius: 999px; background: #c2410c; color: #fff; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.umrah__days {
+  width: 82px; height: 82px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 5px solid #f08a1c; background: #fff; color: #0b2a5b; line-height: 1;
+}
+.umrah__days strong { font-size: 1.35rem; font-weight: 800; }
+.umrah__days span { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-top: 0.2rem; }
+.umrah__dates { margin: 1rem 0; padding: 0.8rem 0.9rem; border-radius: 14px; background: #fff; border: 1px solid #e3e8f0; }
+.umrah__dates-label { margin: 0 0 0.5rem; font-weight: 700; font-size: 0.9rem; color: #0b2a5b; }
+.umrah__dates ul { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.umrah__dates li { font-size: 0.82rem; padding: 0.25rem 0.55rem; border-radius: 8px; background: #f1f5fb; color: #334155; }
+.umrah__dates li strong { color: #0b2a5b; }
+.umrah__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0.9rem; }
+.umrah__card {
+  position: relative; display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem 1rem 0.9rem 1rem;
+  border-radius: 16px; background: #fff; border: 1.5px solid #f6c48f;
+}
+.umrah__pkg {
+  position: absolute; top: -0.6rem; right: 0.8rem; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 54px; height: 54px; border-radius: 50%; background: #0b2a5b; color: #fff; font-size: 0.62rem; font-weight: 700; line-height: 1;
+}
+.umrah__pkg strong { font-size: 1.15rem; }
+.umrah__hotels { display: grid; gap: 0.6rem; padding-right: 3.4rem; }
+.umrah__hotel { display: grid; grid-template-columns: 40px 1fr; gap: 0.6rem; align-items: start; }
+.umrah__hotel-icon { width: 40px; height: 40px; }
+.umrah__hotel p { margin: 0; line-height: 1.3; }
+.umrah__nights { font-size: 0.75rem; font-weight: 700; color: #c2620a; text-transform: uppercase; }
+.umrah__hotel-name { font-weight: 700; color: #0b2a5b; font-size: 0.93rem; }
+.umrah__dist { font-size: 0.8rem; color: #64748b; }
+.umrah__prices { display: grid; gap: 0.3rem; margin-top: auto; padding-top: 0.6rem; border-top: 1px dashed #e2e8f0; }
+.umrah__prices li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.umrah__prices span { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.2rem 0.55rem; border-radius: 6px; background: #fdecd8; color: #8a4a06; }
+.umrah__prices strong { font-size: 1.02rem; color: #0b1b33; }
+.umrah__book {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 44px; border-radius: 10px;
+  background: #e8f7ee; color: #0b6b37; font-weight: 700; font-size: 0.9rem;
+}
+.umrah__book:hover { background: #d4f0df; }
+.umrah__foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.1rem; }
+.umrah__foot h4 { margin: 0 0 0.5rem; color: #0b2a5b; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.umrah__includes { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.umrah__includes li { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.85rem; padding: 0.35rem 0.6rem; border-radius: 10px; background: #0b2a5b; color: #fff; }
+.umrah__includes i { color: #fbbf24; }
+.umrah__kids { margin: 0.6rem 0 0; font-size: 0.88rem; color: #334155; }
+.umrah__notes { display: grid; gap: 0.35rem; }
+.umrah__notes li { font-size: 0.85rem; padding: 0.35rem 0.6rem; border-radius: 8px; background: #f1f5f9; color: #334155; }
+.umrah__contact { margin: 1rem -1.25rem -1.25rem; padding: 0.7rem 1.25rem; border-radius: 0 0 20px 20px; background: #c2410c; color: #fff; font-weight: 600; font-size: 0.88rem; text-align: center; }
+@media (max-width: 560px) {
+  .umrah__sheet { padding: 1rem; }
+  .umrah__head { grid-template-columns: 1fr auto; }
+  .umrah__logo { display: none; }
+  .umrah__days { width: 66px; height: 66px; border-width: 4px; }
+  .umrah__contact { margin: 1rem -1rem -1rem; }
+}
+.umrah-summary { width: 100%; }

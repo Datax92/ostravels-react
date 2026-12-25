@@ -9,7 +9,7 @@
 // ============================================================================
 
 export const PRICES_UPDATED = "December 2026";
-export const PRICES_UPDATED_ISO = "2026-12-23"; // used as sitemap lastmod
+export const PRICES_UPDATED_ISO = "2026-12-25"; // used as sitemap lastmod
 
 const SCHENGEN_FILE = {
   price: 40000,
@@ -24,28 +24,39 @@ const SCHENGEN_FILE = {
 
 export const osPrices = {
   // ── Asia ────────────────────────────────────────────────────────────────
-  "malaysia-visa": { price: 8000, currency: "PKR", label: "Malaysia Visa Service Fee", note: "The official visa fee is paid separately." },
-  "thailand-visa": { price: 8000, currency: "PKR", label: "Thailand Visa Service Fee", note: "The official visa fee is paid separately." },
-  "singapore-visa": {
-    price: 18000,
+  "malaysia-visa": {
+    price: 13000,
     currency: "PKR",
-    label: "Singapore Visa",
+    label: "Malaysia e-Visa",
     options: [
-      { label: "Singapore Visa", price: 22000 },
-      { label: "Singapore Visa — Consulate Submission", price: 18000 },
+      { label: "Malaysia e-Visa (Normal, 15–30 working days)", price: 13000 },
+      { label: "Malaysia e-Visa — Single Lady", price: 23000 },
+      { label: "Malaysia e-Visa — Under 18", price: 25000 },
     ],
+    note: "Single entry, valid 6 months, stay up to 1 month. Urgent 2-working-day e-visa available — ask for the price.",
+  },
+  "thailand-visa": { price: 18000, currency: "PKR", label: "Thailand e-Visa", note: "Single entry, valid 3 months, stay up to 1 month. Processing about 15 working days." },
+  "singapore-visa": {
+    price: 12000,
+    currency: "PKR",
+    label: "Singapore e-Visa",
+    options: [
+      { label: "Singapore e-Visa — Direct", price: 18000 },
+      { label: "Singapore e-Visa — Karachi Consulate", price: 12000 },
+    ],
+    note: "Valid 2 months, stay up to 1 month. Bank statement closing balance of Rs 1.8 million needed.",
   },
   "indonesia-visa": {
-    price: 30000,
+    price: 28000,
     currency: "PKR",
     label: "Indonesia Visa",
     options: [
-      { label: "Indonesia e-Visa", price: 30000 },
-      { label: "Indonesia Sticker Visa", price: 30000 },
+      { label: "Indonesia e-Visa (60-day stay, 7–8 working days)", price: 28000 },
+      { label: "Indonesia Sticker Visa (8–10 days)", price: 30000 },
     ],
   },
-  "hongkong-visa": { price: 35000, currency: "PKR", label: "Hong Kong Visa" },
-  "hong-kong-visa": { price: 35000, currency: "PKR", label: "Hong Kong Visa File" },
+  "hongkong-visa": { price: 20000, currency: "PKR", label: "Hong Kong e-Visa", note: "Processing about 6–7 weeks." },
+  "hong-kong-visa": { price: 20000, currency: "PKR", label: "Hong Kong e-Visa File", note: "Processing about 6–7 weeks." },
   "china-visa": { price: 25000, currency: "PKR", label: "China Visa" },
   "philippine-visa": {
     price: 25000,
@@ -56,10 +67,29 @@ export const osPrices = {
       { label: "Philippines e-Visa", price: 40000 },
     ],
   },
-  "vietnam-visa": { price: 8000, currency: "PKR", label: "Vietnam Visa" },
-  "cambodia-visa": { price: 22000, currency: "PKR", label: "Cambodia e-Visa" },
-  "sri-lanka-visa": { price: 12000, currency: "PKR", label: "Sri Lanka ETA" },
-  nepal: { price: 15000, currency: "PKR", label: "Nepal Visa", note: "This covers an embassy visa arranged before travel. Pakistanis can also get a visa on arrival, free for 30 days once a year." },
+  "vietnam-visa": { price: 15000, currency: "PKR", label: "Vietnam e-Visa", note: "Processing 7–10 days. Sticker visa (needs a Vietnam approval letter): USD 95." },
+  "cambodia-visa": { price: 15000, currency: "PKR", label: "Cambodia e-Visa", note: "Valid 3 months, stay up to 1 month. Processing 7–10 days." },
+  "sri-lanka-visa": {
+    price: 15000,
+    currency: "PKR",
+    label: "Sri Lanka e-Visa",
+    options: [
+      { label: "Sri Lanka Tourist e-Visa (1 month stay)", price: 15000 },
+      { label: "Sri Lanka Transit Visa", price: 5000 },
+    ],
+  },
+  nepal: {
+    price: 15000,
+    currency: "PKR",
+    label: "Nepal Paper Visa",
+    options: [
+      { label: "Nepal Visa 15 or 30 Days — First Travel", price: 15000 },
+      { label: "Nepal Visa 90 Days", price: 65000 },
+      { label: "Nepal Visa 15 Days — Second Travel", price: 18000 },
+      { label: "Nepal Visa 30 Days — Second Travel", price: 29000 },
+    ],
+    note: "Processing 2 working days. Pakistanis can also get a visa on arrival, free for 30 days once a year.",
+  },
   "japan-visa": {
     price: 15000,
     currency: "PKR",
@@ -69,27 +99,33 @@ export const osPrices = {
       { label: "Japan Visa Appointment", price: 15000 },
     ],
   },
-  "south-korea-visa": { price: 25000, currency: "PKR", label: "South Korea Visa File Processing" },
+  "south-korea-visa": { price: 30000, currency: "PKR", label: "South Korea Visa File Processing" },
   "bangladesh-visa": { price: 60000, currency: "PKR", label: "Bangladesh Visa" },
 
   // ── Central Asia & Caucasus ─────────────────────────────────────────────
   "azerbaijan-visa": {
-    price: 15000,
+    price: 14000,
     currency: "PKR",
     label: "Azerbaijan e-Visa",
-  },
-  kazakhstan: { price: 25000, currency: "PKR", label: "Kazakhstan Visa" },
-  "tajikistan-visa": { price: 50000, currency: "PKR", label: "Tajikistan Visa" },
-  "uzbekistan-visa": {
-    price: 45000,
-    currency: "PKR",
-    label: "Uzbekistan Visa",
     options: [
-      { label: "Uzbekistan Tourist Visa — 1 Month", price: 45000 },
-      { label: "Uzbekistan Business Visa — 1 Month", price: 90000 },
-      { label: "Uzbekistan Business Visa — 3 Months", price: 145000 },
+      { label: "Azerbaijan e-Visa (3 working days)", price: 14000 },
+      { label: "Azerbaijan Urgent e-Visa (about 4 hours)", price: 30000 },
     ],
   },
+  kazakhstan: { price: 25000, currency: "PKR", label: "Kazakhstan Visa" },
+  "tajikistan-visa": {
+    price: 160,
+    currency: "USD",
+    label: "Tajikistan Sticker Visa",
+    options: [
+      { label: "Tajikistan 30 Days Single Entry", price: 160 },
+      { label: "Tajikistan 30 Days Multiple Entry", price: 180 },
+      { label: "Tajikistan 3 Months Single Entry", price: 230 },
+      { label: "Tajikistan 3 Months Multiple Entry", price: 280 },
+    ],
+    note: "Processing about 6 working days. Original passport and a confirmed ticket needed.",
+  },
+  "uzbekistan-visa": { price: 165, currency: "USD", label: "Uzbekistan Sticker Visa (30 Days)", note: "Processing 15–18 working days." },
 
   // ── Middle East & North Africa ──────────────────────────────────────────
   "turkey-visa": {
@@ -104,7 +140,7 @@ export const osPrices = {
     label: "Turkey Visa File Processing",
     note: "Embassy / visa centre fee is paid separately.",
   },
-  "egypt-visa": { price: 40000, currency: "PKR", label: "Egypt Visa" },
+  "egypt-visa": { price: 30000, currency: "PKR", label: "Egypt Sticker Visa", note: "Processing about 6–7 weeks. Bank statement closing balance of Rs 1 million needed." },
   "morocco-visa": {
     price: 20000,
     currency: "PKR",
@@ -115,12 +151,12 @@ export const osPrices = {
     ],
   },
   "bahrain-visa": {
-    price: 28000,
+    price: 25000,
     currency: "PKR",
     label: "Bahrain e-Visa",
     options: [
-      { label: "Bahrain e-Visa — 14 Days", price: 28000 },
-      { label: "Bahrain e-Visa — 1 Month", price: 40000 },
+      { label: "Bahrain e-Visa — 14 Days", price: 25000 },
+      { label: "Bahrain e-Visa — 30 Days", price: 35000 },
       { label: "Bahrain e-Visa — 1 Year", price: 65000 },
     ],
   },
@@ -135,7 +171,7 @@ export const osPrices = {
       { label: "South Africa ETA", price: 25000 },
     ],
   },
-  "kenya-visa": { price: 25000, currency: "PKR", label: "Kenya eTA" },
+  "kenya-visa": { price: 22000, currency: "PKR", label: "Kenya e-Visa", note: "Processing about 15 working days." },
   "uganda-visa": { price: 30000, currency: "PKR", label: "Uganda e-Visa" },
   "ethiopia-visa": { price: 30000, currency: "PKR", label: "Ethiopia e-Visa" },
   "tanzania-visa": { price: 30000, currency: "PKR", label: "Tanzania e-Visa" },

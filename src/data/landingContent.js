@@ -8,6 +8,7 @@
 //   agency → "Who should I hire to process my {country} visa, and why?"
 // ============================================================================
 
+import { umrahSheetsHtml } from "./umrahPackages.js";
 import { site } from "./site.js";
 import { formatPrice, PRICES_UPDATED } from "./pricing.js";
 import { dropboxNotices } from "./dropboxNotices.js";
@@ -355,6 +356,7 @@ export function sectionsToHtml(sections) {
   for (const s of sections) {
     h += `<h2>${esc(s.h2)}</h2>`;
     (s.paragraphs || []).forEach((p) => (h += `<p>${esc(p)}</p>`));
+    if (s.umrah && s.umrahStatic !== false) h += umrahSheetsHtml(s.umrah);
     if (s.table && s.table.length) h += `<table>${s.table.map((r) => `<tr><th>${esc(r.label)}</th><td>${esc(r.value)}</td></tr>`).join("")}</table>`;
     if (s.list) h += `<ul>${s.list.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
     if (s.ordered) h += `<ol>${s.ordered.map((i) => `<li>${esc(i)}</li>`).join("")}</ol>`;

@@ -77,6 +77,10 @@ export default function Footer() {
             <li><Link to="/visa/kenya-visa/">Kenya eTA</Link></li>
             <li><Link to="/visa/dubai-uae-visa/">Dubai (UAE) Visa</Link></li>
             <li><Link to="/umrah-packages/">Umrah Packages</Link></li>
+            <li><Link to="/15-days-umrah-package/">15 Days Umrah Package</Link></li>
+            <li><Link to="/21-days-umrah-package/">21 Days Umrah Package</Link></li>
+            <li><Link to="/28-days-umrah-package/">28 Days Ramadan Umrah</Link></li>
+            <li><Link to="/umrah-packages-from-islamabad/">Umrah Packages from Islamabad</Link></li>
             <li><Link to="/ramadan-umrah-packages/">Ramadan Umrah 2027</Link></li>
             <li><Link to="/hajj-packages/">Hajj 2027</Link></li>
             <li><Link to="/asia-visa-from-pakistan/">Asia Visas</Link></li>

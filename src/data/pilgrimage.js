@@ -11,11 +11,17 @@
 //   Hajj 2027 quota and cost  Ministry of Religious Affairs (mora.gov.pk),
 //                             Arab News and The News, 11 August 2026
 // Never say O.S Travel & Tours is a licensed Hajj or Umrah operator unless the
-// owner supplies the licence. Never publish a package price we do not sell.
+// owner supplies the licence. Umrah package prices come only from
+// umrahPackages.js (the per-duration and per-city pages are in umrahPages.js).
 // Update the dates each season (search for "1448" and "2027").
 // ============================================================================
 
 import { site } from "./site.js";
+import { sheetsFor, lowest, highest, rs, DURATIONS, CITIES, UMRAH_UPDATED } from "./umrahPackages.js";
+import { offerSchema } from "./umrahPages.js";
+
+const ALL = sheetsFor();
+const RAMADAN = sheetsFor({ season: "ramadan" });
 
 const WA = site.phones[1];
 export const PILGRIMAGE_CHECKED = "22 December 2026";
@@ -28,14 +34,34 @@ export function pilgrimagePages() {
     {
       slug: "umrah-packages",
       kind: "pilgrimage",
-      title: "Umrah Packages from Islamabad 2026-27 — 7 to 21 Days",
-      h1: "Umrah Packages from Islamabad & Rawalpindi (2026-27)",
-      metaDescription: "Umrah packages from Islamabad for 7, 10, 15 and 21 days: season dates to April 2027, what changes the price, documents and how to compare quotes.",
+      title: "Umrah Packages 2027 from Pakistan — 15, 21 & 28 Days",
+      h1: "Umrah Packages 2027 from Pakistan — 15, 21 & 28 Days",
+      metaDescription: `Umrah packages 2027 from ${rs(lowest(ALL))} per person: 15, 21 and 28 days from Islamabad, Lahore, Peshawar, Multan, Sialkot and Faisalabad, with hotels and dates.`,
       intro: [
-        "O.S Travel & Tours arranges Umrah for families, couples and groups from Islamabad, Rawalpindi and the rest of Pakistan: the Umrah visa through a licensed operator, return flights to Jeddah or Madinah, hotels in both cities and transport between them.",
-        `Every package is quoted for your dates. This page explains the season, the choice of days and what moves the price, so you can judge our quote or anyone else's. Dates were checked on ${PILGRIMAGE_CHECKED}.`,
+        "O.S Travel & Tours arranges Umrah for families, couples and groups from Islamabad and the rest of Pakistan: the Umrah visa through a licensed operator, return flights to Jeddah, hotels in Makkah and Madinah, transport and ziyarat.",
+        `January and Ramadan 2027 packages start at ${rs(lowest(ALL))} per person. Pick a duration or a departure city below, then compare the 15 hotel packages. Prices updated ${UMRAH_UPDATED}; season dates checked ${PILGRIMAGE_CHECKED}.`,
       ],
       sections: [
+        {
+          h2: "Umrah Packages by Duration and City",
+          compare: {
+            head: ["Package", "Departure cities", "Months", "From (per person)"],
+            rows: Object.keys(DURATIONS).map((d) => {
+              const sh = sheetsFor({ duration: d });
+              return [`${d} days Umrah package`, [...new Set(sh.map((s) => s.cityName))].join(", "), [...new Set(sh.map((s) => (s.season === "ramadan" ? "Ramadan" : "January")))].join(" & "), rs(lowest(sh))];
+            }),
+          },
+          links: [
+            ...Object.keys(DURATIONS).map((d) => ({ label: `${d} days Umrah package`, path: `/${d}-days-umrah-package/` })),
+            ...Object.keys(CITIES).map((c) => ({ label: `Umrah packages from ${CITIES[c].name}`, path: `/umrah-packages-from-${c}/`, note: `from ${rs(lowest(sheetsFor({ city: c })))}` })),
+          ],
+        },
+        {
+          h2: "All Umrah Packages 2027: Hotels, Dates and Prices",
+          paragraphs: ["Choose a departure to see its dates and all 15 hotel packages. Tap Book to send the package to our WhatsApp."],
+          umrah: {},
+          umrahStatic: false,
+        },
         {
           h2: "Umrah Season 1448: Last Dates to Know",
           paragraphs: ["The Saudi Ministry of Hajj and Umrah closes the season before Hajj. If you plan to travel after Ramadan, these dates decide whether you still can."],
@@ -47,14 +73,13 @@ export function pilgrimagePages() {
           ],
         },
         {
-          h2: "7, 10, 15 or 21 Days: Which Umrah Package Suits You?",
+          h2: "15, 21 or 28 Days: Which Umrah Package Suits You?",
           compare: {
-            head: ["Package", "Typical split", "Suits", "Watch out for"],
+            head: ["Package", "Nights in our packages", "Suits", "Watch out for"],
             rows: [
-              ["7 days", "4 nights Makkah, 3 Madinah", "People with limited leave", "The flight is the biggest share of the cost"],
-              ["10 days", "5–6 nights Makkah, 4 Madinah", "Families with school-age children", "Hotel changes near weekends"],
-              ["15 days", "8 nights Makkah, 7 Madinah", "First Umrah, and time for ziyarat", "Rooms far from the Haram in cheap quotes"],
-              ["21 days", "11–12 nights Makkah, 9 Madinah", "Retired travellers and slow pace", "Meals add up over three weeks"],
+              ["15 days", "6 nights Makkah, 8–10 Madinah", "First Umrah, two weeks of leave", "Cheapest rooms are on a shuttle route"],
+              ["21 days", "10–12 nights Makkah, 8–11 Madinah", "Retired travellers, a slower pace", "Meals add up over three weeks"],
+              ["28 days", "14 nights Makkah, 13–14 Madinah", "The whole of Ramadan, I'tikaf, Eid", "Only a few departures; book early"],
             ],
           },
         },
@@ -68,7 +93,7 @@ export function pilgrimagePages() {
             "Private car, shared bus or the Haramain train between the cities.",
             "Meals, ziyarat tours and laundry, which some quotes leave out.",
           ],
-          paragraphs: ["As a guide to the market, 15-day economy packages advertised by Pakistani agencies in December 2026 ranged from about Rs 256,000 to Rs 351,000 per person. These are other companies' published prices, not our quote, and they change every week."],
+          paragraphs: [`Our own packages show the effect clearly: the same flight costs ${rs(lowest(ALL))} with a shuttle hotel in a sharing room and up to ${rs(highest(ALL))} with a hotel near the Haram in a double room.`],
         },
         {
           h2: "Compare Umrah Quotes Line by Line",
@@ -109,12 +134,13 @@ export function pilgrimagePages() {
         },
       ],
       faqs: [
-        { question: "How much does an Umrah package cost from Islamabad?", answer: `It depends on the month, the walk to the Haram, room sharing and the airline. Advertised 15-day economy packages were about Rs 256,000 to Rs 351,000 per person in December 2026. Send your dates on WhatsApp ${WA} for a written quote with hotel names.` },
+        { question: "How much does an Umrah package cost in 2027?", answer: `Our January and Ramadan 2027 packages cost ${rs(lowest(ALL))} to ${rs(highest(ALL))} per person, depending on the days, departure city, hotels and room sharing. Infants are ${rs(75000)}. Send your dates on WhatsApp ${WA} to book.` },
         { question: "What is the last date for Umrah in 2027?", answer: "For the 1448 season the last Umrah visas are issued on 9 March 2027, the last entry is 23 March 2027 and everyone on an Umrah visa must leave by 7 April 2027." },
         { question: "How long does the Umrah visa take?", answer: "Usually a few working days once the passport, photo, vaccination certificates and Nusuk-registered hotels are in place. Allow longer before Ramadan." },
         { question: "Can women travel for Umrah without a mahram?", answer: "Yes. Saudi Arabia allows women aged 18 and over to perform Umrah without a mahram. Ask us to confirm the airline and operator conditions when you book." },
         { question: "Does O.S Travel & Tours issue Umrah visas itself?", answer: "Umrah visas are issued through licensed Umrah operators. We arrange the visa with one of them and tell you its name before you pay." },
       ],
+      schema: offerSchema("Umrah packages 2027 from Pakistan", "/umrah-packages/", ALL),
       official: haj,
       related: [
         { label: "Saudi Arabia visa for Pakistanis", path: "/saudi-arabia-visa-for-pakistani/" },
@@ -127,14 +153,24 @@ export function pilgrimagePages() {
     {
       slug: "ramadan-umrah-packages",
       kind: "pilgrimage",
-      title: "Ramadan Umrah Packages 2027 from Pakistan — Dates & Tips",
-      h1: "Ramadan Umrah 2027 from Pakistan",
-      metaDescription: "Plan Ramadan Umrah 2027 from Pakistan: expected dates, first or last ten days, visa deadline of 9 March, hotel booking tips and what drives the cost.",
+      title: "Ramadan Umrah Packages 2027 from Pakistan — Prices & Dates",
+      h1: "Ramadan Umrah Packages 2027 from Pakistan",
+      metaDescription: `Ramadan Umrah packages 2027 from ${rs(lowest(RAMADAN))}: 14 to 28 days from Islamabad, Lahore, Multan, Peshawar, Sialkot and Faisalabad, plus dates and deadlines.`,
       intro: [
         "Ramadan 1448 is expected to begin around 8 February 2027, subject to the moon. It is the busiest and most expensive month for Umrah, and in 2027 it falls right before the season closes, so late plans leave little room for error.",
         "This page helps you choose which part of Ramadan to go, book in the right order and stay within the Saudi deadlines.",
       ],
       sections: [
+        {
+          h2: "Ramadan 2027 Umrah Packages and Prices",
+          paragraphs: [`February and Ramadan departures start at ${rs(lowest(RAMADAN))} per person. Choose a departure to see its dates and all 15 hotel packages.`],
+          compare: {
+            head: ["Departure", "Airline", "Dates", "From"],
+            rows: RAMADAN.map((x) => [`${x.cityName} · ${x.daysLabel}`, x.airline, x.dates.map((d) => d[0]).slice(0, 4).join(", ") + (x.dates.length > 4 ? ` +${x.dates.length - 4} more` : ""), rs(x.from)]),
+          },
+          umrah: { season: "ramadan" },
+          umrahStatic: false,
+        },
         {
           h2: "First, Middle or Last Ten Days of Ramadan?",
           compare: {
@@ -179,9 +215,10 @@ export function pilgrimagePages() {
       faqs: [
         { question: "When is Ramadan 2027 in Saudi Arabia?", answer: "It is expected to start around 8 February 2027 and end around 9 March 2027. The exact dates depend on the moon sighting." },
         { question: "Which part of Ramadan is cheapest for Umrah?", answer: "The first ten days. Prices climb through the month, and the last ten nights cost the most." },
-        { question: "How much is a Ramadan Umrah package from Pakistan?", answer: `Packages advertised in December 2026 started at about Rs 260,000 to Rs 336,000 per person for basic hotels, and the last ten days cost much more. These are published market prices, not our quote. Send your dates to ${WA} for a written one.` },
+        { question: "How much is a Ramadan Umrah package from Pakistan?", answer: `Our Ramadan 2027 packages start at ${rs(lowest(RAMADAN))} per person (sharing room) and reach ${rs(highest(RAMADAN))} for a 28-day double room near the Haram. Send your dates to ${WA} to book.` },
         { question: "Can I stay for Eid in Makkah?", answer: "Yes, if your visa and hotel cover it. Pilgrims on an Umrah visa must leave Saudi Arabia by 7 April 2027." },
       ],
+      schema: offerSchema("Ramadan Umrah packages 2027", "/ramadan-umrah-packages/", RAMADAN),
       official: haj,
       related: [
         { label: "All Umrah packages", path: "/umrah-packages/" },

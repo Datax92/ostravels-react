@@ -14,6 +14,7 @@ import { formatPrice, PRICES_UPDATED } from "./pricing.js";
 import { countryDirectory, guidePath, agencyPath, consultantPath } from "./countryDirectory.js";
 import { routeOf, ROUTE_LABEL, byKeys, byRoute } from "./countryRoutes.js";
 import { pilgrimagePages } from "./pilgrimage.js";
+import { umrahPackagePages } from "./umrahPages.js";
 import { asiaExtraPages } from "./asiaExtras.js";
 
 const YEAR = PRICES_UPDATED.split(" ")[1];
@@ -857,7 +858,7 @@ function cities() {
   }));
 }
 
-export const articles = [...hubs(), ...asiaExtraPages(), ...pilgrimagePages(), ...services(), ...cities()].map((a) => ({
+export const articles = [...hubs(), ...asiaExtraPages(), ...pilgrimagePages(), ...umrahPackagePages(), ...services(), ...cities()].map((a) => ({
   image: IMG,
   related: [],
   ...a,

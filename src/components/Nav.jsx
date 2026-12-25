@@ -31,7 +31,9 @@ const POPULAR_VISAS = [
 
 const SERVICES = [
   { to: "/air-ticketing/", icon: "ri-flight-takeoff-line", label: "Air Ticketing", note: "Domestic & international flights" },
-  { to: "/umrah-packages/", icon: "ri-moon-clear-line", label: "Umrah Packages", note: "Visa, flights & hotels" },
+  { to: "/umrah-packages/", icon: "ri-moon-clear-line", label: "Umrah Packages 2027", note: "15, 21 & 28 days, hotels & prices" },
+  { to: "/15-days-umrah-package/", icon: "ri-moon-clear-line", label: "15 Days Umrah Package", note: "Hotels, dates & prices" },
+  { to: "/21-days-umrah-package/", icon: "ri-moon-clear-line", label: "21 Days Umrah Package", note: "January & Ramadan" },
   { to: "/ramadan-umrah-packages/", icon: "ri-moon-clear-line", label: "Ramadan Umrah 2027", note: "Dates, deadlines & costs" },
   { to: "/hajj-packages/", icon: "ri-government-line", label: "Hajj 2027", note: "Government & private schemes" },
   { to: "/hotel-booking/", icon: "ri-hotel-line", label: "Hotel Booking", note: "Confirmed stays worldwide" },

@@ -23,7 +23,7 @@ export const october2026Posts = [
       "https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=1400&auto=format&fit=crop",
     author: "O.S Travel & Tours Desk",
     date: "2026-10-29",
-    updated: "2026-12-23",
+    updated: "2026-12-25",
     readTime: "6 mins read",
     tags: [
       "Visa Price List Pakistan 2026",
@@ -42,17 +42,17 @@ export const october2026Posts = [
       {
         type: "list",
         items: [
-          `Malaysia visa service fee — ${p("malaysia-visa")} (official visa fee separate)`,
-          `Thailand visa service fee — ${p("thailand-visa")} (official visa fee separate)`,
-          `Singapore visa — ${p("singapore-visa", 0)} | consulate submission — ${p("singapore-visa", 1)}`,
+          `Malaysia e-Visa — ${p("malaysia-visa", 0)} | single lady — ${p("malaysia-visa", 1)} | under 18 — ${p("malaysia-visa", 2)}`,
+          `Thailand e-Visa — ${p("thailand-visa")}`,
+          `Singapore e-Visa direct — ${p("singapore-visa", 0)} | via Karachi consulate — ${p("singapore-visa", 1)}`,
           `Indonesia e-Visa — ${p("indonesia-visa", 0)} | Indonesia sticker visa — ${p("indonesia-visa", 1)}`,
-          `Hong Kong visa — ${p("hongkong-visa")}`,
+          `Hong Kong e-Visa — ${p("hongkong-visa")}`,
           `China visa — ${p("china-visa")}`,
           `Philippines visa file — ${p("philippine-visa", 0)} | Philippines e-Visa — ${p("philippine-visa", 1)}`,
-          `Vietnam visa — ${p("vietnam-visa")}`,
+          `Vietnam e-Visa — ${p("vietnam-visa")} | sticker visa with approval — USD 95`,
           `Cambodia e-Visa — ${p("cambodia-visa")}`,
-          `Sri Lanka ETA — ${p("sri-lanka-visa")}`,
-          `Nepal visa — ${p("nepal")}`,
+          `Sri Lanka e-Visa — ${p("sri-lanka-visa", 0)} | transit visa — ${p("sri-lanka-visa", 1)}`,
+          `Nepal visa 15/30 days (first travel) — ${p("nepal", 0)} | 90 days — ${p("nepal", 1)} | second travel 15 days — ${p("nepal", 2)}, 30 days — ${p("nepal", 3)}`,
           `Japan visa file processing — ${p("japan-visa", 0)} | appointment — ${p("japan-visa", 1)}`,
           `South Korea visa file processing — ${p("south-korea-visa")}`,
           `Bangladesh visa — ${p("bangladesh-visa")}`,
@@ -62,14 +62,14 @@ export const october2026Posts = [
       {
         type: "list",
         items: [
-          `Azerbaijan e-Visa — ${p("azerbaijan-visa")}`,
+          `Azerbaijan e-Visa — ${p("azerbaijan-visa", 0)} | urgent (about 4 hours) — ${p("azerbaijan-visa", 1)}`,
           `Kazakhstan visa — ${p("kazakhstan")}`,
-          `Tajikistan visa — ${p("tajikistan-visa")}`,
-          `Uzbekistan tourist visa (1 month) — ${p("uzbekistan-visa", 0)} | business visa 1 month — ${p("uzbekistan-visa", 1)} | business visa 3 months — ${p("uzbekistan-visa", 2)}`,
+          `Tajikistan sticker visa — 30 days single ${p("tajikistan-visa", 0)} | 30 days multiple ${p("tajikistan-visa", 1)} | 3 months single ${p("tajikistan-visa", 2)} | 3 months multiple ${p("tajikistan-visa", 3)}`,
+          `Uzbekistan sticker visa (30 days) — ${p("uzbekistan-visa")}`,
           `Turkey visa file processing — ${p("turkey-visa")} (embassy fee separate)`,
-          `Egypt visa — ${p("egypt-visa")}`,
+          `Egypt sticker visa — ${p("egypt-visa")}`,
           `Morocco visa file — ${p("morocco-visa", 0)} | Morocco e-Visa — ${p("morocco-visa", 1)}`,
-          `Bahrain e-Visa — 14 days ${p("bahrain-visa", 0)} | 1 month ${p("bahrain-visa", 1)} | 1 year ${p("bahrain-visa", 2)}`,
+          `Bahrain e-Visa — 14 days ${p("bahrain-visa", 0)} | 30 days ${p("bahrain-visa", 1)} | 1 year ${p("bahrain-visa", 2)}`,
         ],
       },
       { type: "h2", text: "Africa" },
@@ -77,7 +77,7 @@ export const october2026Posts = [
         type: "list",
         items: [
           `South Africa visa file processing — ${p("south-africa-visa", 0)} | South Africa ETA — ${p("south-africa-visa", 1)}`,
-          `Kenya eTA — ${p("kenya-visa")}`,
+          `Kenya e-Visa — ${p("kenya-visa")}`,
           `Uganda e-Visa — ${p("uganda-visa")}`,
           `Ethiopia e-Visa — ${p("ethiopia-visa")}`,
           `Tanzania e-Visa — ${p("tanzania-visa")}`,
@@ -110,7 +110,7 @@ export const october2026Posts = [
     faqs: [
       {
         q: "Do these prices include the embassy fee?",
-        a: "For most Asian, Gulf and African visas the listed price is our package price; for Malaysia and Thailand it is our service fee and the official visa fee is paid separately. For UK, USA, Canada, Australia, New Zealand, Turkey and Schengen countries it is our service charge and the government visa fee is paid separately. The Ireland price includes the visa fee.",
+        a: "For Asian, Gulf and African visas the listed price is our package price. Tajikistan, Uzbekistan and the Vietnam sticker visa are quoted in US dollars. For UK, USA, Canada, Australia, New Zealand, Turkey and Schengen countries it is our service charge and the government visa fee is paid separately. The Ireland price includes the visa fee.",
       },
       {
         q: "How often are visa prices updated?",
@@ -380,8 +380,8 @@ export const october2026Posts = [
 
 // Short "current price" notes appended to older guides when prices change.
 export const priceUpdates = {
-  "malaysia-visa-guide-from-pakistan": `Our current Malaysia visa service fee is ${p("malaysia-visa")}, plus the official visa fee (December 2026).`,
-  "thailand-e-visa-vs-sticker-visa": `Our current Thailand visa service fee is ${p("thailand-visa")}, plus the official visa fee (December 2026).`,
+  "malaysia-visa-guide-from-pakistan": `Our current Malaysia e-Visa price is ${p("malaysia-visa")} (December 2026).`,
+  "thailand-e-visa-vs-sticker-visa": `Our current Thailand e-Visa price is ${p("thailand-visa")} (December 2026).`,
   "vietnam-visa-pakistan-guide": `Our current Vietnam visa price is ${p("vietnam-visa")} (December 2026).`,
   "schengen-visa-guide-pakistan": `Our Schengen visa file processing charge is ${p("france-visa", 0)} for any Schengen country; the consular visa fee is paid separately (December 2026).`,
   "uk-visa-guide-pakistan": `Our UK visa charge (file, appointment, document upload and UKVI account) is ${p("united-kingdom-uk-visa")}; the Home Office visa fee is paid separately (December 2026).`,
