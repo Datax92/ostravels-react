@@ -27,6 +27,7 @@ export const schengenSteps = [
 ];
 
 export const schengenRefusalReasons = [
+  "A fresh passport with no travel history — build it with trips to Asian countries first",
   "Bank statement with large unexplained deposits or a balance that doesn't match the trip",
   "Weak ties to Pakistan — no clear employment, business or family reasons to return",
   "Itinerary, hotel and flight dates that don't match each other",

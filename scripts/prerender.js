@@ -49,6 +49,7 @@ const SITE_LINKS = `<nav aria-label="Site sections"><h2>Explore O.S Travel &amp;
   link("/gulf-visit-visa-from-pakistan/", "Gulf Visit Visas (Dubai, Saudi, Qatar, Oman)"),
   link("/asia-visa-from-pakistan/", "Asia Visas"),
   link("/schengen-visa-ratio-from-pakistan/", "Schengen Visa Ratio from Pakistan"),
+  link("/visa-rejection-reasons-pakistan/", "Why Visas Get Rejected for Pakistanis"),
   link("/umrah-packages/", "Umrah Packages 2027"),
   link("/15-days-umrah-package/", "15 Days Umrah Package"),
   link("/21-days-umrah-package/", "21 Days Umrah Package"),
@@ -113,7 +114,7 @@ function fileDetailsHtml(country) {
   if (facts.length) h += `<h2>${esc(country.name)} Visa Key Facts</h2>${table(facts.map((f) => [f.label, f.value]))}`;
   const steps = schengen ? schengenSteps : d?.steps || [];
   if (steps.length) h += `<h2>How We Process Your ${esc(country.name)} Visa File</h2><ol>${steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`;
-  if (schengen) h += `<h2>Common Reasons for Refusal</h2>${ul(schengenRefusalReasons.map(esc))}`;
+  if (schengen) h += `<h2>Common Reasons for Refusal</h2>${ul(schengenRefusalReasons.map(esc))}<p>${link("/visa-rejection-reasons-pakistan/", "Why visas get rejected for Pakistanis — full guide")}</p>`;
   if (d?.tip) h += `<h2>Expert Tip</h2><p>${esc(d.tip)}</p>`;
   return h;
 }

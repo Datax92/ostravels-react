@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { countryDetails, schengenFacts, schengenSteps, schengenRefusalReasons, SCHENGEN_MEMBER_COUNT } from "../data/fileProcessingDetails";
 import { schengenDocList } from "../data/fileProcessingCountries";
 
@@ -71,6 +72,7 @@ export default function FileProcessingDetails({ country }) {
               <li key={r}><i className="ri-error-warning-fill"></i> {r}</li>
             ))}
           </ul>
+          <p><Link to="/visa-rejection-reasons-pakistan/">Why visas get rejected for Pakistanis — full guide</Link></p>
         </>
       )}
 

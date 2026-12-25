@@ -16,6 +16,7 @@ import { routeOf, ROUTE_LABEL, byKeys, byRoute } from "./countryRoutes.js";
 import { pilgrimagePages } from "./pilgrimage.js";
 import { umrahPackagePages } from "./umrahPages.js";
 import { asiaExtraPages } from "./asiaExtras.js";
+import { rejectionPages } from "./rejectionGuide.js";
 
 const YEAR = PRICES_UPDATED.split(" ")[1];
 const WA = site.phones[1];
@@ -718,7 +719,11 @@ function services() {
             { label: "Intention to return doubted", value: "Weak employment, family or property ties to Pakistan" },
             { label: "Unreliable documents", value: "Statements, letters or bookings that couldn't be verified" },
             { label: "Previous immigration history", value: "Overstays or past refusals not declared" },
+            { label: "No travel history", value: "Fresh passport applying for USA, UK or Schengen with no earlier trips" },
+            { label: "Missing tax or salary proof", value: "No salary slips / NOC for employees, or no NTN and paid FBR returns for business owners" },
+            { label: "Deported or passport blocked", value: "Earlier deportation, blacklisting or a passport blocked in Pakistan" },
           ],
+          links: [{ label: "Why visas get rejected for Pakistanis — Asian vs USA, UK & Schengen", path: "/visa-rejection-reasons-pakistan/" }],
         },
         {
           h2: "Our Refusal Review",
@@ -926,7 +931,7 @@ function cities() {
   }));
 }
 
-export const articles = [...hubs(), ...asiaExtraPages(), ...pilgrimagePages(), ...umrahPackagePages(), ...services(), ...cities()].map((a) => ({
+export const articles = [...hubs(), ...rejectionPages(), ...asiaExtraPages(), ...pilgrimagePages(), ...umrahPackagePages(), ...services(), ...cities()].map((a) => ({
   image: IMG,
   related: [],
   ...a,

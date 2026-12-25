@@ -18,6 +18,7 @@ import { dropboxNotices } from "./dropboxNotices.js";
 import { countryDirectory, guidePath, consultantPath } from "./countryDirectory.js";
 import { serviceIncluded } from "./landingContent.js";
 import { postsForCountry } from "./blogLinks.js";
+import { isAsianVisa, isStrictVisa, asianRefusals, strictRefusals, REJECTION_PATH } from "./rejectionGuide.js";
 import { routeOf, ROUTE_LABEL } from "./countryRoutes.js";
 import { REGION_BY_KEY, processingDays } from "./toolData.js";
 import { fitTitle, processingText, lowerFirst } from "./seoText.js";
@@ -217,6 +218,16 @@ function profiles(entry, kind) {
 
 function refusals(entry, kind) {
   const n = entry.name;
+  const base = baseRefusals(entry, kind);
+  if (kind === "arrival") return base;
+  // Our visa desk's experience first, then the technical mistakes.
+  if (isStrictVisa(entry)) return [...strictRefusals(n), ...base.slice(2)];
+  if (isAsianVisa(entry)) return [...asianRefusals(n), ...base.slice(0, 2)];
+  return base;
+}
+
+function baseRefusals(entry, kind) {
+  const n = entry.name;
   return {
     online: [
       "Blurred passport scan or a photo with the wrong background or size",
@@ -347,6 +358,7 @@ export function consultantContent(entry) {
       h2: kind === "arrival" ? `Why Travellers Get Turned Back for ${n} — and How We Prevent It` : `Common ${n} Visa Refusal Reasons We Help You Avoid`,
       list: refusals(entry, kind),
       paragraphs: kind === "arrival" ? [] : [`Already refused? Bring the refusal letter — we explain the reason and whether to reapply now or after fixing the file.`],
+      links: kind === "arrival" ? undefined : [{ label: "Why visas get rejected for Pakistanis — full guide", path: REJECTION_PATH }],
     },
     {
       h2: `${n} Visa Timeline — From Consultation to Decision`,
@@ -436,6 +448,10 @@ export function consultantContent(entry) {
       answer: kind === "arrival"
         ? `There is nothing to apply for in advance — but a short consultation helps you carry the right bookings and funds so check-in and immigration go smoothly.`
         : `Yes. ${d.officialSite ? `The official channel is ${d.officialSite.label}. ` : ""}A consultant is useful when you want your profile assessed, the file checked for mistakes, or help after a refusal.`,
+    },
+    kind !== "arrival" && {
+      question: `Why do ${n} visas get rejected for Pakistanis?`,
+      answer: `${refusals(entry, kind).slice(0, 3).join(". ")}. We check each of these before your ${n} file is submitted.`,
     },
     kind !== "arrival" && {
       question: `My ${n} visa was refused — can a consultant help?`,
