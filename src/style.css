@@ -1495,170 +1495,130 @@ footer {
   }
 }
 
+.dropbox__grid--compact {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
 .dropbox__card {
   position: relative;
   display: flex;
   flex-direction: column;
-  aspect-ratio: 4 / 5;
-  border-radius: 24px;
+  border-radius: 16px;
   overflow: hidden;
   text-decoration: none;
-  color: #fff;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
+  color: var(--text-dark);
+  background: linear-gradient(180deg, #fff 45%, color-mix(in srgb, var(--accent) 11%, #fff));
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, #fff);
+  border-bottom: 3px solid var(--accent);
+  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--accent) 45%, transparent);
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .dropbox__card:hover {
-  box-shadow: 0 26px 55px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 16px 30px -12px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.dropbox__card-photo,
+.dropbox__card-tint {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 92px;
 }
 
 .dropbox__card-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-  filter: blur(2px) grayscale(30%) brightness(0.65);
-  transform: scale(1.1);
-  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), filter 0.6s ease;
+  transition: transform 0.5s ease;
 }
 
 .dropbox__card:hover .dropbox__card-photo {
-  transform: scale(1.16);
-  filter: blur(1px) grayscale(20%) brightness(0.7);
-}
-
-.dropbox__card-tint {
-  position: absolute;
-  inset: 0;
-}
-
-.dropbox__card-pattern {
-  position: absolute;
-  inset: 0;
-  background-image:
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0px, rgba(255, 255, 255, 0.06) 2px, transparent 2px, transparent 26px);
-  pointer-events: none;
-}
-
-.dropbox__card-glow {
-  position: absolute;
-  top: -30%;
-  left: -20%;
-  width: 70%;
-  height: 70%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, transparent 70%);
-  filter: blur(10px);
-  pointer-events: none;
-  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.dropbox__card:hover .dropbox__card-glow {
-  transform: translate(10%, 10%) scale(1.15);
+  transform: scale(1.08);
 }
 
 .dropbox__card-top {
   position: relative;
   display: flex;
   justify-content: flex-end;
-  padding: 1.25rem;
-  transform: translateZ(40px);
+  height: 64px;
+  padding: 0.5rem;
 }
 
 .dropbox__arrow {
-  width: 40px;
-  height: 40px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), background 0.3s ease;
+  font-size: 0.95rem;
+  color: color-mix(in srgb, var(--accent) 80%, #000);
+  background: rgba(255, 255, 255, 0.92);
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 .dropbox__card:hover .dropbox__arrow {
-  transform: scale(1.15) rotate(15deg);
-  background: rgba(255, 255, 255, 0.32);
+  color: #fff;
+  background: var(--accent);
 }
 
 .dropbox__card-center {
   position: relative;
-  flex: 1;
   display: flex;
-  align-items: center;
   justify-content: center;
-  transform: translateZ(50px);
 }
 
 .dropbox__flag {
-  width: 148px;
-  height: 148px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   object-fit: cover;
-  border: 5px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  border: 3px solid #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
   background: #fff;
-  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.dropbox__card:hover .dropbox__flag {
-  transform: scale(1.08) translateZ(20px);
 }
 
 .dropbox__card-bottom {
   position: relative;
-  padding: 1.5rem;
+  padding: 0.45rem 0.6rem 0.8rem;
   text-align: center;
-  transform: translateZ(40px);
 }
 
 .dropbox__card-bottom h3 {
-  font-size: 1.5rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  margin: 0 0 0.2rem;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  line-height: 1.3;
+  margin: 0 0 0.15rem;
 }
 
 .dropbox__card-bottom p {
-  font-size: 0.85rem;
-  opacity: 0.9;
-  margin: 0 0 1rem;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text-light);
+  margin: 0;
 }
 
-.dropbox__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  font-size: 0.85rem;
-  font-weight: 600;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), background 0.3s ease;
+.dropbox__card-bottom small {
+  display: block;
+  font-size: 0.75rem;
 }
 
-.dropbox__card:hover .dropbox__btn {
-  opacity: 1;
-  transform: translateY(0);
-  background: rgba(255, 255, 255, 0.3);
+.dropbox__card-bottom b {
+  font-size: 0.95rem;
+  color: color-mix(in srgb, var(--accent) 75%, #000);
 }
 
-/* touch devices don't have :hover — show the button by default */
-@media (hover: none) {
-  .dropbox__btn {
-    opacity: 1;
-    transform: translateY(0);
+@media (max-width: 1024px) {
+  .dropbox__grid--compact {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dropbox__grid--compact {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
   }
 }
 
@@ -5886,3 +5846,94 @@ p, li, td, th, h1, h2, h3 {
 .is-rtl [lang="en"] { font-family: "DM Sans", "DM Sans Fallback", sans-serif; }
 .is-rtl .req__list li { padding: 0.5rem 1.6rem 0.5rem 0; }
 .is-rtl .req__list li i { left: auto; right: 0; }
+
+/* ==================================================================
+   Homepage country cards: compact versions of the Visa Services and
+   Drop Box cards (/visa/ and the file-processing index keep the large ones)
+   ================================================================== */
+.home__content .visa__grid { gap: 1.1rem; }
+
+.home__content .travel__card {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  border-radius: 16px;
+  color: var(--text-dark);
+  background: linear-gradient(180deg, #fff 55%, #e9f2fe);
+  border: 1px solid #cfe0f7;
+  border-bottom: 3px solid var(--primary-color);
+  box-shadow: 0 6px 18px -8px rgba(23, 105, 214, 0.35);
+}
+.home__content .travel__card:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px -12px rgba(23, 105, 214, 0.5);
+}
+.home__content .travel__card-img { position: static; flex: none; height: 130px; object-position: center 22%; }
+.home__content .travel__card:hover .travel__card-img { transform: scale(1.05); }
+.home__content .travel__card-overlay,
+.home__content .travel__card-top,
+.home__content .travel__card-label { display: none; }
+.home__content .travel__card-content {
+  flex: 1;
+  height: auto;
+  gap: 0.7rem;
+  padding: 0.8rem 1rem 0.9rem;
+  background: linear-gradient(180deg, #fff 55%, #e9f2fe);
+}
+.home__content .travel__card-mid,
+.home__content .travel__card:hover .travel__card-mid { transform: none; }
+.home__content .travel__card-mid h3 { font-size: 1.15rem; }
+.home__content .travel__card-location { font-size: 0.78rem; margin: 0.1rem 0 0.4rem; opacity: 1; color: var(--primary-color-dark); }
+.home__content .travel__card-overview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  opacity: 1;
+  color: var(--text-light);
+}
+.home__content .travel__card-bottom { position: static; padding: 0; align-items: center; opacity: 1; }
+.home__content .travel__card-price { font-size: 1.1rem; }
+.home__content .travel__card-price small { opacity: 1; color: var(--text-light); }
+.home__content .travel__card-btn { padding: 0.4rem 0.85rem; border-radius: 50px; font-size: 0.8rem; color: #fff; background: var(--primary-color); }
+.home__content .travel__card:hover .travel__card-btn { background: var(--primary-color-dark); }
+
+.home__content .dropbox__grid--authorized { gap: 1rem; }
+.home__content .dropbox-card {
+  height: 210px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, #fff);
+  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.home__content .dropbox-card:hover { transform: translateY(-4px); }
+.home__content .dropbox-card__overlay {
+  background: linear-gradient(to top,
+      color-mix(in srgb, var(--accent) 55%, #000) 10%,
+      color-mix(in srgb, color-mix(in srgb, var(--accent) 60%, #000) 75%, transparent) 50%,
+      transparent 85%);
+}
+.home__content .dropbox-card__content { padding: 0.9rem; }
+.home__content .dropbox-card__title { font-size: 1.2rem; }
+.home__content .dropbox-card__flag { width: 24px; height: 24px; border: 2px solid #fff; }
+.home__content .dropbox-card__stats { font-size: 0.78rem; color: #fff; }
+.home__content .dropbox-card__btn { margin-top: 0.7rem; padding: 0.4rem 0.75rem; border-radius: 50px; background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.45); }
+.home__content .dropbox-card:hover .dropbox-card__btn { background: rgba(255, 255, 255, 0.3); border-color: #fff; }
+.home__content .dropbox-card__btn span { font-size: 0.8rem; }
+
+@media (max-width: 600px) {
+  .home__content .visa__grid,
+  .home__content .dropbox__grid--authorized { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  .home__content .travel__card-img { height: 92px; }
+  .home__content .travel__card-content { padding: 0.65rem 0.7rem 0.75rem; }
+  .home__content .travel__card-location,
+  .home__content .travel__card-overview { display: none; }
+  .home__content .travel__card-bottom { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+  .home__content .travel__card-btn { justify-content: center; }
+  .home__content .dropbox-card { height: 190px; }
+  .home__content .dropbox-card__content { padding: 0.7rem; }
+  .home__content .dropbox-card__title { font-size: 1.05rem; }
+}

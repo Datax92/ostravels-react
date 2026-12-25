@@ -424,7 +424,7 @@ export default function Home() {
           <p className="section__description">
             One Schengen visa covers 29 European countries — complete file preparation for {formatPrice(osPrices["france-visa"].price)} (embassy fee separate)
           </p>
-          <div className="dropbox__grid">
+          <div className="dropbox__grid dropbox__grid--compact">
             {schengenCards.map((c) => (
               <FileProcCard key={c.slug} {...c} />
             ))}
@@ -434,7 +434,7 @@ export default function Home() {
         <section className="section__container">
           <h2 className="section__header">UK, USA, Canada, Australia &amp; New Zealand</h2>
           <p className="section__description">Visa file processing for the world's most in-demand destinations</p>
-          <div className="dropbox__grid">
+          <div className="dropbox__grid dropbox__grid--compact">
             {westernCards.map((c) => (
               <FileProcCard key={c.slug} {...c} />
             ))}
