@@ -378,7 +378,7 @@ export function consultantContent(entry) {
     {
       h2: `How to Choose a Genuine ${n} Visa Consultant`,
       list: [
-        "Check the agency's DTS licence on the government website before handing over your passport.",
+        `Check the agency's DTS licence on the government website before handing over your passport (ours is DTS #${site.dtsNumber}).`,
         price?.includesVisaFee
           ? `Ask for the full ${n} price in writing and what it includes (ours is ${priceText}, visa fee included).`
           : `Ask for the ${n} service charge in writing, separate from the official ${kind === "online" ? "visa" : "embassy"} fee (ours is ${priceText}).`,

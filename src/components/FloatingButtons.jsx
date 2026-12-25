@@ -1,53 +1,37 @@
 import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import ChatMarkdown from "./ChatMarkdown";
+import useTravelChat from "./useTravelChat";
 
 const WHATSAPP_NUMBER = "923335542877";
 
-const WELCOME = {
-  role: "assistant",
-  content: "Hi! I'm the O.S Travel & Tours visa assistant. Ask me about visa fees, requirements, or processing times for any country we handle.",
-};
+const WELCOME = "Hi! I'm Your Own Travel Assistant from O.S Travel & Tours. Ask me about visa prices and documents, Umrah packages, air tickets or insurance.";
 
 export default function FloatingButtons() {
   const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}`;
+  const { pathname } = useLocation();
+  const onAssistantPage = pathname.startsWith("/travel-assistant");
 
   const [chatOpen, setChatOpen] = useState(false);
-  const [messages, setMessages] = useState([WELCOME]);
+  const { messages, loading, send } = useTravelChat();
   const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
   const scrollRef = useRef(null);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages, loading]);
+  }, [messages, loading, chatOpen]);
 
-  const send = async () => {
+  const submit = () => {
     const text = input.trim();
     if (!text || loading) return;
-
-    const nextMessages = [...messages, { role: "user", content: text }];
-    setMessages(nextMessages);
+    send(text);
     setInput("");
-    setLoading(true);
-
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: nextMessages.filter((m) => m !== WELCOME) }),
-      });
-      const data = await res.json();
-      setMessages((m) => [...m, { role: "assistant", content: data.reply || "Sorry, something went wrong." }]);
-    } catch {
-      setMessages((m) => [...m, { role: "assistant", content: "Connection issue — please try again." }]);
-    } finally {
-      setLoading(false);
-    }
   };
 
   const onKeyDown = (e) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      send();
+      submit();
     }
   };
 
@@ -65,27 +49,28 @@ export default function FloatingButtons() {
           <i className="ri-whatsapp-fill"></i>
         </a>
 
-        <button
+        {!onAssistantPage && <button
           type="button"
           onClick={() => setChatOpen((o) => !o)}
           className="floating__btn floating__btn--chatbot"
           aria-label={chatOpen ? "Close chat" : "Chat with our bot"}
         >
           <i className={chatOpen ? "ri-close-line" : "ri-customer-service-2-fill"}></i>
-        </button>
+        </button>}
       </div>
 
-      {chatOpen && (
-          <div className="chatbot__window chatbot__window--enter" role="dialog" aria-label="Visa assistant chat">
+      {chatOpen && !onAssistantPage && (
+          <div className="chatbot__window chatbot__window--enter" role="dialog" aria-label="Your Own Travel Assistant chat">
             <div className="chatbot__header">
-              <p className="chatbot__title">Visa Assistant</p>
+              <p className="chatbot__title">Your Own Travel Assistant</p>
               <p className="chatbot__subtitle">O.S Travel &amp; Tours</p>
             </div>
 
             <div className="chatbot__messages" ref={scrollRef}>
+              <div className="chatbot__bubble assistant">{WELCOME}</div>
               {messages.map((m, i) => (
                 <div key={i} className={`chatbot__bubble ${m.role}`}>
-                  {m.content}
+                  {m.role === "assistant" ? <ChatMarkdown text={m.content} /> : m.content}
                 </div>
               ))}
               {loading && (
@@ -100,16 +85,17 @@ export default function FloatingButtons() {
             <div className="chatbot__input-row">
               <textarea
                 rows={1}
-                aria-label="Type your visa question"
-                placeholder="Ask about a visa..."
+                aria-label="Type your travel question"
+                placeholder="Ask about a visa, Umrah, ticket…"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={onKeyDown}
               />
-              <button onClick={send} disabled={loading || !input.trim()} aria-label="Send">
+              <button onClick={submit} disabled={loading || !input.trim()} aria-label="Send">
                 <i className="ri-send-plane-fill"></i>
               </button>
             </div>
+            <Link to="/travel-assistant/" className="chatbot__more" onClick={() => setChatOpen(false)}>Open the full assistant →</Link>
           </div>
         )}
     </>

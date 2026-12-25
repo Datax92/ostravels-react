@@ -77,6 +77,7 @@ export default function Footer() {
             <li><Link to="/visa/kenya-visa/">Kenya eTA</Link></li>
             <li><Link to="/visa/dubai-uae-visa/">Dubai (UAE) Visa</Link></li>
             <li><Link to="/umrah-packages/">Umrah Packages</Link></li>
+            <li><Link to="/travel-assistant/">Ask Our Travel Assistant</Link></li>
             <li><Link to="/15-days-umrah-package/">15 Days Umrah Package</Link></li>
             <li><Link to="/21-days-umrah-package/">21 Days Umrah Package</Link></li>
             <li><Link to="/28-days-umrah-package/">28 Days Ramadan Umrah</Link></li>
@@ -147,7 +148,11 @@ export default function Footer() {
             <span>•</span>
             <Link to="/about/registrations-and-licenses/">Government DTS Verification</Link>
             <span>•</span>
-            <a href={site.dtsGovUrl} target="_blank" rel="noopener noreferrer">DTS Govt Portal</a>
+            <a href={site.dtsGovUrl} target="_blank" rel="noopener noreferrer">DTS #{site.dtsNumber} — Govt Portal</a>
+            <span>•</span>
+            <a href={site.googleBusiness} target="_blank" rel="noopener noreferrer">Google Reviews &amp; Map</a>
+            <span>•</span>
+            <Link to="/travel-assistant/">Your Own Travel Assistant</Link>
             <span>•</span>
             <a href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook (32K+ Community)</a>
             <span>•</span>

@@ -5797,3 +5797,75 @@ p, li, td, th, h1, h2, h3 {
   .umrah__contact { margin: 1rem -1rem -1rem; }
 }
 .umrah-summary { width: 100%; }
+
+/* ==========================================================================
+   Your Own Travel Assistant — /travel-assistant/ (chat page)
+   ========================================================================== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.ta { background: linear-gradient(180deg, #eef4fd 0%, #f8fafc 55%, #fff 100%); padding: 1.25rem 1rem 2rem; }
+.ta__shell { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; height: calc(100vh - 120px); min-height: 560px; background: #fff; border: 1px solid #e3e8ef; border-radius: 20px; box-shadow: 0 18px 50px rgba(15, 35, 70, 0.08); overflow: hidden; }
+.ta__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1.1rem; border-bottom: 1px solid #edf0f4; }
+.ta__who { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+.ta__name { font-size: 1.05rem; font-weight: 700; line-height: 1.2; margin: 0; color: #0b1b33; }
+.ta__sub { font-size: 0.8rem; color: #5f6368; margin: 0.1rem 0 0; }
+.ta__avatar { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-size: 1.15rem; background: linear-gradient(135deg, #1769d6, #7c3aed); }
+.ta__avatar--lg { width: 56px; height: 56px; border-radius: 16px; font-size: 1.6rem; margin: 0 auto 1rem; }
+.ta__avatar--sm { width: 30px; height: 30px; border-radius: 9px; font-size: 0.95rem; }
+.ta__bar-actions { display: flex; gap: 0.5rem; flex: 0 0 auto; }
+.ta__ghost { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 40px; padding: 0 0.85rem; border-radius: 10px; border: 1px solid #dfe4ea; background: #fff; color: #1f2937; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: background 0.15s, border-color 0.15s; }
+.ta__ghost:hover { background: #f3f6fa; border-color: #c9d2de; }
+.ta__ghost--wa { color: #0f7a3d; }
+.ta__ghost--wa i { color: #16a34a; font-size: 1.05rem; }
+.ta__scroll { flex: 1 1 auto; overflow-y: auto; padding: 1.5rem 1.25rem; scroll-behavior: smooth; }
+.ta__welcome { max-width: 640px; margin: 1.5rem auto 0; text-align: center; }
+.ta__welcome h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); color: #0b1b33; margin: 0 0 0.6rem; }
+.ta__welcome > p { color: #4b5563; line-height: 1.6; margin: 0 auto 1.5rem; }
+.ta__starters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; text-align: left; }
+.ta__starter { display: grid; grid-template-columns: auto 1fr; column-gap: 0.65rem; row-gap: 0.15rem; align-items: start; padding: 0.85rem 0.95rem; border: 1px solid #e3e8ef; border-radius: 14px; background: #fbfcfe; font: inherit; cursor: pointer; text-align: left; transition: border-color 0.15s, background 0.15s, transform 0.15s; }
+.ta__starter:hover { border-color: #9cc0f0; background: #f2f7ff; transform: translateY(-1px); }
+.ta__starter i { grid-row: span 2; font-size: 1.2rem; color: #1769d6; margin-top: 0.1rem; }
+.ta__starter-title { font-weight: 700; font-size: 0.9rem; color: #0b1b33; }
+.ta__starter-q { font-size: 0.84rem; color: #5f6368; line-height: 1.4; }
+.ta__thread { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
+.ta__msg--user { align-self: flex-end; max-width: 85%; background: #1769d6; color: #fff; padding: 0.7rem 1rem; border-radius: 18px 18px 4px 18px; }
+.ta__msg--user p { margin: 0; white-space: pre-wrap; line-height: 1.55; }
+.ta__msg--bot { display: flex; gap: 0.7rem; align-items: flex-start; }
+.ta__bot-body { min-width: 0; flex: 1; color: #1f2937; line-height: 1.65; font-size: 0.97rem; }
+.ta__msg--error .ta__bot-body { color: #9a3412; }
+.ta__actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; }
+.ta__action { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 32px; padding: 0 0.6rem; border-radius: 8px; border: 1px solid transparent; background: none; color: #5f6368; font: inherit; font-size: 0.8rem; cursor: pointer; text-decoration: none; }
+.ta__action:hover { background: #f3f4f6; color: #111827; }
+.ta__typing { display: flex; gap: 5px; padding: 0.7rem 0; }
+.ta__typing span { width: 7px; height: 7px; border-radius: 50%; background: #9aa5b5; animation: taDot 1.2s infinite ease-in-out; }
+.ta__typing span:nth-child(2) { animation-delay: 0.15s; }
+.ta__typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes taDot { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.ta__composer { display: flex; align-items: flex-end; gap: 0.5rem; margin: 0 1rem; padding: 0.5rem 0.5rem 0.5rem 0.95rem; border: 1px solid #d5dce6; border-radius: 16px; background: #fff; box-shadow: 0 4px 16px rgba(15, 35, 70, 0.06); transition: border-color 0.15s, box-shadow 0.15s; }
+.ta__composer:focus-within { border-color: #1769d6; box-shadow: 0 0 0 3px rgba(23, 105, 214, 0.15); }
+.ta__composer textarea { flex: 1; border: 0; outline: none; resize: none; font: inherit; font-size: 1rem; line-height: 1.5; padding: 0.45rem 0; max-height: 160px; background: transparent; color: #111827; }
+.ta__send { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; border: 0; background: #1769d6; color: #fff; font-size: 1.15rem; cursor: pointer; display: grid; place-items: center; transition: background 0.15s; }
+.ta__send:hover:not(:disabled) { background: #1458b8; }
+.ta__send:disabled { background: #c3cfdf; cursor: not-allowed; }
+.ta__note { text-align: center; font-size: 0.76rem; color: #6b7280; margin: 0.5rem 1rem 0.8rem; }
+.ta__about { max-width: 860px; }
+.md p { margin: 0 0 0.6rem; }
+.md p:last-child { margin-bottom: 0; }
+.md .md__h { font-weight: 700; color: #0b1b33; }
+.md ul, .md ol { margin: 0 0 0.6rem; padding-left: 1.25rem; }
+.md ul { list-style: disc; }
+.md ol { list-style: decimal; }
+.md li { margin: 0.2rem 0; display: list-item; }
+.md a { color: #1458b8; text-decoration: underline; text-underline-offset: 2px; }
+.md strong { color: #0b1b33; }
+.chatbot__bubble.assistant .md { font-size: inherit; }
+.chatbot__more { display: block; text-align: center; font-size: 0.8rem; padding: 0.45rem; color: #1458b8; text-decoration: underline; }
+@media (max-width: 640px) {
+  .ta { padding: 0; background: #fff; }
+  .ta__shell { height: calc(100vh - 150px); height: calc(100dvh - 150px); min-height: 460px; border-radius: 0; border: 0; box-shadow: none; }
+  .ta__starters { grid-template-columns: 1fr; }
+  .ta__ghost--wa span { display: none; }
+  .ta__sub { display: none; }
+  .ta__scroll { padding: 1rem 0.85rem; }
+  .ta__composer { margin: 0 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ta__typing span { animation: none; } .ta__starter:hover { transform: none; } }

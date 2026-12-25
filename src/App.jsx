@@ -17,6 +17,7 @@ const BlogIndex = lazy(() => import("./pages/BlogIndex"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Reviews = lazy(() => import("./pages/Reviews"));
+const TravelAssistant = lazy(() => import("./pages/TravelAssistant"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const Terms = lazy(() => import("./pages/Terms"));
 const BranchesIndex = lazy(() => import("./pages/BranchesIndex"));
@@ -80,6 +81,7 @@ export default function App() {
           <Route path="/air-ticketing" element={<Ticketing />} />
           <Route path="/ticketing" element={<Navigate to="/air-ticketing/" replace />} />
           <Route path="/reviews" element={<Reviews />} />
+          <Route path="/travel-assistant" element={<TravelAssistant />} />
           <Route path="/branches" element={<BranchesIndex />} />
           <Route path="/branches/islamabad-blue-area" element={<BranchIslamabad />} />
           <Route path="/branches/peshawar" element={<Navigate to="/branches/islamabad-blue-area/" replace />} />

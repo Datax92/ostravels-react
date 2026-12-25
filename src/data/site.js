@@ -18,6 +18,9 @@ export const site = {
     { name: "BookMyFlight.pk", url: "https://bookmyflight.pk/", note: "Search and book cheap domestic and international flights online." },
   ],
 
+  dtsNumber: "402",
+  // Google Business Profile (share link from the owner).
+  googleBusiness: "https://share.google/MWebpJOXZDIh0Lb74",
   dtsGovUrl: "http://dts.gov.pk/Detail/NDAyY2I2ZWItYTMzNC00MWMwLThkYjktZjk0ZDliZjUwYTRj",
   address: "Office No. 03, Aaly Plaza, 44-East, Fazal-e-Haq Road, Block E, G-6/2, Blue Area, Islamabad",
   stats: [

@@ -7,6 +7,7 @@ import { fileProcessingCountries } from "../src/data/fileProcessingCountries.js"
 import { blogPosts } from "../src/data/blogPosts.js";
 import { serviceLinksForPost, postsForCountry } from "../src/data/blogLinks.js";
 import { ticketingGuide, insuranceGuide, contactGuide } from "../src/data/serviceGuides.js";
+import { assistantPage } from "../src/data/travelAssistant.js";
 import { site } from "../src/data/site.js";
 import { countryDirectory, guidePath, consultantPath } from "../src/data/countryDirectory.js";
 import { consultantContent } from "../src/data/consultantContent.js";
@@ -41,6 +42,7 @@ const SITE_LINKS = `<nav aria-label="Site sections"><h2>Explore O.S Travel &amp;
   link("/visa-guides/", `Visa Price List ${PRICES_UPDATED}`),
   link("/visa-consultant-in-islamabad/", "Visa Consultants in Islamabad by Country"),
   link("/tools/", "Free Travel Tools (Visa Fee Calculator, Schengen 90/180)"),
+  link("/travel-assistant/", "Your Own Travel Assistant — ask about visas, Umrah & tickets"),
   link("/air-ticketing/", "Air Ticketing & Flight Booking"),
   link("/travel-insurance/", "Travel Insurance"),
   link("/e-visa-countries-for-pakistani/", "E-Visa Countries for Pakistanis"),
@@ -251,6 +253,19 @@ const routes = [
     content: "<p>Conveniently located at Office # 3, Aaly Plaza on Fazal-e-Haq Road in Blue Area, Islamabad. Serving the Twin Cities with full visa and ticketing services.</p>",
   },
   {
+    path: assistantPage.path,
+    title: assistantPage.title,
+    description: assistantPage.description,
+    image: `${SITE_URL}/img/og-cover.jpg`,
+    priority: "0.70",
+    changefreq: "monthly",
+    h1: assistantPage.name,
+    content:
+      `<p>${esc(assistantPage.intro)}</p><h2>Try Asking</h2>${ul(assistantPage.starters.map((x) => `<strong>${esc(x.title)}:</strong> ${esc(x.q)}`))}` +
+      `<h2>What You Can Ask</h2>${ul(assistantPage.topics.map((t) => link(t.path, t.label)))}`,
+    faqs: assistantPage.faqs,
+  },
+  {
     path: "/reviews/",
     title: "Client Reviews — Google Reviews Islamabad | O.S Travel & Tours",
     description: "Read genuine Google reviews from happy travellers who used O.S Travel & Tours for visa services & air ticketing in Islamabad. Rated 5 stars by 12,000+ clients.",
@@ -317,7 +332,7 @@ const coreContent = {
   "/blog/": `<p>Visa guides, embassy updates, travel tips and price lists for Pakistani travellers.</p><h2>Latest Articles</h2>${blogList}`,
   "/branches/": `<h2>Islamabad Head Office — Blue Area</h2><p>${esc(site.address)}</p>${link("/branches/islamabad-blue-area/", "Office details & directions")}<h2>Clients in Other Cities</h2>${ul(articles.filter((a) => a.kind === "city").map((a) => link(a.path, a.h1)))}${servicesHtml}${contactBlock}`,
   "/branches/islamabad-blue-area/": `<h2>Address</h2><p>${esc(site.address)}</p><h2>Services at This Office</h2>${ul(["Walk-in visa consultation & document review", "Authorized visa drop box submissions", "Air ticketing & Umrah bookings", "Travel insurance"])}${contactBlock}`,
-  "/about/registrations-and-licenses/": `<h2>Department of Tourist Services (DTS)</h2><p>O.S Travel &amp; Tours is registered with the Department of Tourist Services, Government of Pakistan. <a href="${site.dtsGovUrl}" rel="noopener">Verify our DTS record</a>.</p><h2>Why Licensing Matters</h2><p>Licensed agencies are accountable to the government regulator — always check an agency's registration before handing over passports or payments.</p>${contactBlock}`,
+  "/about/registrations-and-licenses/": `<h2>Department of Tourist Services (DTS)</h2><p>O.S Travel &amp; Tours is registered with the Department of Tourist Services, Government of Pakistan, under DTS #${site.dtsNumber} (Islamabad directory listing). <a href="${site.dtsGovUrl}" rel="noopener">Verify our DTS record</a>.</p><h2>Why Licensing Matters</h2><p>Licensed agencies are accountable to the government regulator — always check an agency's registration before handing over passports or payments.</p>${contactBlock}`,
 };
 
 for (const r of routes) {

@@ -30,6 +30,7 @@ const POPULAR_VISAS = [
 ];
 
 const SERVICES = [
+  { to: "/travel-assistant/", icon: "ri-sparkling-2-fill", label: "Your Own Travel Assistant", note: "Ask about visas, Umrah & tickets" },
   { to: "/air-ticketing/", icon: "ri-flight-takeoff-line", label: "Air Ticketing", note: "Domestic & international flights" },
   { to: "/umrah-packages/", icon: "ri-moon-clear-line", label: "Umrah Packages 2027", note: "15, 21 & 28 days, hotels & prices" },
   { to: "/15-days-umrah-package/", icon: "ri-moon-clear-line", label: "15 Days Umrah Package", note: "Hotels, dates & prices" },
@@ -46,7 +47,7 @@ const COMPANY = [
   { to: "/about/", icon: "ri-building-line", label: "About Us", note: "10+ years in Islamabad" },
   { to: "/branches/islamabad-blue-area/", icon: "ri-map-pin-line", label: "Our Office", note: "Blue Area, Islamabad" },
   { to: "/reviews/", icon: "ri-star-line", label: "Client Reviews", note: "What travellers say" },
-  { to: "/about/registrations-and-licenses/", icon: "ri-government-line", label: "Licenses & DTS", note: "Verify our registration" },
+  { to: "/about/registrations-and-licenses/", icon: "ri-government-line", label: "Licenses & DTS", note: "DTS #402 — verify our registration" },
   { to: "/contact/", icon: "ri-customer-service-2-line", label: "Contact Us", note: "Call, WhatsApp or visit" },
 ];
 
