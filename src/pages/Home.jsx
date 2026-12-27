@@ -456,6 +456,33 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="section__container" aria-labelledby="golf-title">
+          <h2 className="section__header" id="golf-title">Islamabad Golf Tour Package</h2>
+          <p className="section__description">
+            Visiting Pakistan? Play three golf courses in six days, with hotel, private car and city tour arranged for you
+          </p>
+          <Link to="/islamabad-golf-tour-package/" className="golf-card">
+            <img
+              src="/img/golf/margalla-greens-fairway.webp"
+              alt="Margalla Greens golf course in Islamabad with Faisal Mosque behind"
+              className="golf-card__img"
+              loading="lazy"
+              decoding="async"
+              width="640"
+              height="479"
+            />
+            <div className="golf-card__body">
+              <p className="golf-card__price"><b>$900</b> per person, minimum 2 people</p>
+              <ul className="golf-card__list">
+                <li><i className="ri-checkbox-circle-fill"></i> 6 days, 5 nights in a five-star hotel</li>
+                <li><i className="ri-checkbox-circle-fill"></i> 18 holes each at Margalla Greens, Islamabad Club and DHA Pine Hills</li>
+                <li><i className="ri-checkbox-circle-fill"></i> Airport pick-up, private car and full-day city tour</li>
+              </ul>
+              <span className="btn golf-card__btn">View Golf Package <i className="ri-arrow-right-line"></i></span>
+            </div>
+          </Link>
+        </section>
+
         <section className="section__container">
           <h2 className="section__header">Our Services</h2>
           <p className="section__description">
