@@ -5937,3 +5937,88 @@ p, li, td, th, h1, h2, h3 {
   .home__content .dropbox-card__content { padding: 0.7rem; }
   .home__content .dropbox-card__title { font-size: 1.05rem; }
 }
+
+
+/* ============================================
+   ISLAMABAD GOLF TOUR PACKAGE — homepage card + page
+   ============================================ */
+.golf-card {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  max-width: 1000px;
+  margin-inline: auto;
+  border-radius: 20px;
+  overflow: hidden;
+  color: var(--text-dark);
+  background: linear-gradient(180deg, #fff 40%, #e6effd);
+  border: 1px solid #b7cdf3;
+  box-shadow: 0 8px 22px rgba(23, 73, 160, 0.16);
+}
+
+.golf-card:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 14px 30px rgba(23, 73, 160, 0.24);
+}
+
+.golf-card__img {
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+}
+
+.golf-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding: 2rem;
+}
+
+.golf-card__price b {
+  display: block;
+  font-size: 2.75rem;
+  line-height: 1.1;
+}
+
+.golf-card__list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.golf-card__list li {
+  display: flex;
+  gap: 0.6rem;
+  line-height: 1.45;
+}
+
+.golf-card__list i {
+  color: var(--primary-color);
+}
+
+.golf-page img {
+  height: auto;
+}
+
+.golf-page ul {
+  list-style: disc;
+}
+
+.golf-page [id] {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 760px) {
+  .golf-card {
+    grid-template-columns: 1fr;
+  }
+
+  .golf-card__img {
+    min-height: 0;
+    height: 220px;
+  }
+
+  .golf-card__body {
+    padding: 1.4rem;
+  }
+}

@@ -26,6 +26,7 @@ const Credentials = lazy(() => import("./pages/Credentials"));
 const CountryLanding = lazy(() => import("./pages/CountryLanding"));
 const VisaGuides = lazy(() => import("./pages/VisaGuides"));
 const ArticlePage = lazy(() => import("./pages/ArticlePage"));
+const GolfPackage = lazy(() => import("./pages/GolfPackage"));
 const ToolPage = lazy(() => import("./pages/ToolPage"));
 const ToolsIndex = lazy(() => import("./pages/ToolPage").then((m) => ({ default: m.ToolsIndex })));
 
@@ -80,6 +81,7 @@ export default function App() {
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/air-ticketing" element={<Ticketing />} />
           <Route path="/ticketing" element={<Navigate to="/air-ticketing/" replace />} />
+          <Route path="/islamabad-golf-tour-package" element={<GolfPackage />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/travel-assistant" element={<TravelAssistant />} />
           <Route path="/branches" element={<BranchesIndex />} />
