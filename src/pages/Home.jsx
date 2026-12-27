@@ -462,15 +462,26 @@ export default function Home() {
             Visiting Pakistan? Play three golf courses in six days, with hotel, private car and city tour arranged for you
           </p>
           <Link to="/islamabad-golf-tour-package/" className="golf-card">
-            <img
-              src="/img/golf/margalla-greens-fairway.webp"
-              alt="Margalla Greens golf course in Islamabad with Faisal Mosque behind"
-              className="golf-card__img"
-              loading="lazy"
-              decoding="async"
-              width="640"
-              height="479"
-            />
+            <div className="golf-card__photos">
+              <img
+                src="/img/golf/golfer-swing.webp"
+                alt="Golfer finishing his swing in front of a clubhouse"
+                className="golf-card__img golf-card__img--golfer"
+                loading="lazy"
+                decoding="async"
+                width="768"
+                height="1024"
+              />
+              <img
+                src="/img/golf/margalla-greens-fairway.webp"
+                alt="Margalla Greens golf course in Islamabad with Faisal Mosque behind"
+                className="golf-card__img"
+                loading="lazy"
+                decoding="async"
+                width="640"
+                height="479"
+              />
+            </div>
             <div className="golf-card__body">
               <p className="golf-card__price"><b>$900</b> per person, minimum 2 people</p>
               <ul className="golf-card__list">
