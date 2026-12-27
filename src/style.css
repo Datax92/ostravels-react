@@ -5944,7 +5944,7 @@ p, li, td, th, h1, h2, h3 {
    ============================================ */
 .golf-card {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1.35fr 1fr;
   max-width: 1000px;
   margin-inline: auto;
   border-radius: 20px;
@@ -5960,10 +5960,22 @@ p, li, td, th, h1, h2, h3 {
   box-shadow: 0 14px 30px rgba(23, 73, 160, 0.24);
 }
 
+.golf-card__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
 .golf-card__img {
   height: 100%;
-  min-height: 300px;
+  min-height: 370px;
+  max-height: 460px;
   object-fit: cover;
+  object-position: 52% 50%;
+}
+
+.golf-card__img--golfer {
+  object-position: 50% 10%;
 }
 
 .golf-card__body {
@@ -6015,7 +6027,7 @@ p, li, td, th, h1, h2, h3 {
 
   .golf-card__img {
     min-height: 0;
-    height: 220px;
+    height: 240px;
   }
 
   .golf-card__body {
