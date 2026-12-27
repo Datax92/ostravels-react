@@ -22,6 +22,7 @@ import { articles, articleSections } from "../src/data/articles.js";
 import { dropboxNotices } from "../src/data/dropboxNotices.js";
 import { routeOf } from "../src/data/countryRoutes.js";
 import { tools, toolsHub, toolPath } from "../src/data/tools.js";
+import { golfPage, golfFaqs, golfStaticHtml } from "../src/data/golfPackage.js";
 import { toolCountries, ROUTE_LABEL } from "../src/data/toolData.js";
 
 // Homepage hero slide 1 (public/img/hero/) — keep in sync with src/pages/Home.jsx.
@@ -319,6 +320,7 @@ const servicesHtml = `<h2>Our Travel Services</h2>${ul([
   `${link("/air-ticketing/", "Air ticketing")} on PIA, Emirates, Qatar Airways, Turkish Airlines, Saudia, Airblue, Fly Jinnah and all major airlines.`,
   `${link("/travel-insurance/", "Travel insurance")} including Schengen-compliant €30,000 medical cover.`,
   "Hotel bookings, Umrah packages and corporate travel management.",
+  `${link(golfPage.path, "Islamabad golf tour package")} — 6 days, three golf courses, five-star hotel and city tour.`,
 ])}`;
 
 const coreContent = {
@@ -436,6 +438,22 @@ for (const a of articles) {
     schema: a.schema,
   });
 }
+
+// Islamabad golf tour package
+routes.push({
+  path: golfPage.path,
+  title: golfPage.title,
+  description: golfPage.description,
+  image: golfPage.image,
+  priority: "0.80",
+  changefreq: "monthly",
+  h1: golfPage.h1,
+  content: golfStaticHtml,
+  faqs: golfFaqs,
+  crumbs: [["Islamabad Golf Tour Package"]],
+  section: "services",
+  lastmod: golfPage.updated,
+});
 
 // Free travel tools
 const toolLinks = (except) => ul(tools.filter((t) => t.slug !== except).map((t) => `${link(toolPath(t.slug), t.title)} — ${esc(t.short)}`));
