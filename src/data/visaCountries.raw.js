@@ -892,7 +892,7 @@ export const visaCountriesRaw = [
     facts: [
       { label: "Visa Type", value: "Sticker visa, tourist or business" },
       { label: "Submission", value: "Embassy of Uzbekistan, Islamabad, with a telex (invitation) approved in Tashkent" },
-      { label: "Visa Validity", value: "1-month visa: 1 month from the start date on the visa" },
+      { label: "Visa Validity", value: "1-month visa (tourist or business): 1 month. 3-month business visa: 3 months. Counted from the start date on the visa" },
       { label: "Start Date", value: "You give us your travel date, and it is printed on the visa" },
       { label: "Duration Of Stay", value: "Up to 30 days on the tourist visa; 1 or 3 months on the business visa" },
       { label: "Processing Time", value: "14 working days, including the telex" },
@@ -912,7 +912,7 @@ export const visaCountriesRaw = [
     ],
     description: [
       "Yes, Pakistani citizens need a visa for Uzbekistan. It is a sticker visa issued by the Embassy of Uzbekistan in Islamabad. O.S Travel & Tours charges Rs 37,000 for the 1-month tourist visa, including the embassy visa fee, the telex (invitation) and our service charges. Business visas cost Rs 80,000 for 1 month and Rs 125,000 for 3 months. Processing takes 14 working days.",
-      "The visa starts on a fixed date. You give us your travel date, we give it to the embassy, and that start date is printed on the visa. A 1-month visa is valid for 1 month from that date, so decide your dates before you apply.",
+      "The visa starts on a fixed date. You give us your travel date, we give it to the embassy, and that start date is printed on the visa. A 1-month visa is valid for 1 month from that date, and the 3-month business visa for 3 months, so decide your dates before you apply.",
       "Uzbekistan's e-visa is not available for Pakistani passport holders. Be careful with websites that offer Pakistanis an Uzbekistan e-visa.",
     ],
     whyUs: [
@@ -940,13 +940,14 @@ export const visaCountriesRaw = [
       {
         h2: "Tourist or Business Visa: Which One Do You Need?",
         compare: {
-          head: ["Visa", "Price", "Best for"],
+          head: ["Visa", "Price", "Validity"],
           rows: [
-            ["Tourist, 1 month", "Rs 37,000", "Holidays, ziyarat and sightseeing"],
-            ["Business, 1 month", "Rs 80,000", "A short business trip"],
-            ["Business, 3 months", "Rs 125,000", "Longer or ongoing business work"],
+            ["Tourist, 1 month", "Rs 37,000", "1 month"],
+            ["Business, 1 month", "Rs 80,000", "1 month"],
+            ["Business, 3 months", "Rs 125,000", "3 months"],
           ],
         },
+        paragraphs: ["Choose the tourist visa for holidays, ziyarat and sightseeing, and a business visa for meetings and trade. Validity counts from the start date printed on the visa."],
       },
       {
         h2: "Registration After You Arrive",
