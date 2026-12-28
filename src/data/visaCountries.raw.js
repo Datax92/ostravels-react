@@ -940,11 +940,11 @@ export const visaCountriesRaw = [
       {
         h2: "Tourist or Business Visa: Which One Do You Need?",
         compare: {
-          head: ["", "Tourist, 1 month", "Business, 1 month", "Business, 3 months"],
+          head: ["Visa", "Price", "Best for"],
           rows: [
-            ["Price", "Rs 37,000", "Rs 80,000", "Rs 125,000"],
-            ["Processing time", "14 working days", "14 working days", "14 working days"],
-            ["Best for", "Holidays, ziyarat and sightseeing", "A short business trip", "Longer or ongoing business work"],
+            ["Tourist, 1 month", "Rs 37,000", "Holidays, ziyarat and sightseeing"],
+            ["Business, 1 month", "Rs 80,000", "A short business trip"],
+            ["Business, 3 months", "Rs 125,000", "Longer or ongoing business work"],
           ],
         },
       },
