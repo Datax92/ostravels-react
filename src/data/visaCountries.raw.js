@@ -496,11 +496,9 @@ export const visaCountriesRaw = [
     ],
     requirements: [
       "Passport",
-      "Picture (passport-size photograph)",
-      "CNIC",
     ],
     description: [
-      "Azerbaijan has one of the lightest visa processes open to Pakistanis. The ASAN e-Visa needs only your passport, a picture and your CNIC, and it usually arrives in 3 working days. If you are in a hurry, the urgent service costs more but takes 3 working hours.",
+      "Azerbaijan has one of the lightest visa processes open to Pakistanis. The ASAN e-Visa needs only your passport, and it usually arrives in 3 working days. If you are in a hurry, the urgent service costs more but takes 3 working hours.",
       "A direct flight to Baku takes about three and a half hours, which makes it a realistic long-weekend trip. The old sticker visa through the embassy is rarely worth the extra time.",
       "Apply only on evisa.gov.az or through an agent you trust. Look-alike websites sell the same visa for several times the official fee.",
     ],

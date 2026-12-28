@@ -74,7 +74,7 @@ export default function DocumentChecklist() {
   const groups = useMemo(() => {
     if (!c) return [];
     const country = c.requirements.length ? c.requirements : ["Passport valid for at least 6 months with blank pages", "CNIC copy", "Recent passport-size photographs"];
-    // Azerbaijan e-visa: passport, picture and CNIC only — no profile papers or bookings.
+    // Azerbaijan e-visa: passport only — no profile papers or bookings.
     if (c.key === "azerbaijan") return [{ title: `${c.name} requirements`, items: country }];
     const travel = [...TRAVEL];
     if (c.route === "schengen") travel.push("Schengen travel insurance (minimum €30,000 medical cover)");

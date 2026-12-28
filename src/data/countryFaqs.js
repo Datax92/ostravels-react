@@ -90,11 +90,11 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
           },
           {
             question: `${n} e visa for Pakistani — who can apply?`,
-            answer: `Pakistani passport holders travelling for tourism, a family visit or a short business trip, with ${country.minimalDocs ? "a valid passport, a picture and a CNIC" : "a passport valid for at least 6 months, funds, a return ticket and accommodation"}. Any extra condition for ${n} is explained in the overview on this page.${processing ? ` Processing: ${processing}.` : ""}`,
+            answer: `Pakistani passport holders travelling for tourism, a family visit or a short business trip, with ${country.minimalDocs ? "a valid passport" : "a passport valid for at least 6 months, funds, a return ticket and accommodation"}. Any extra condition for ${n} is explained in the overview on this page.${processing ? ` Processing: ${processing}.` : ""}`,
           },
           {
             question: `${n} e visa apply online for Pakistani`,
-            answer: `Send scanned copies of your ${country.minimalDocs ? "passport, picture and CNIC" : "passport, photo, CNIC, bank statement and bookings"} to O.S Travel & Tours on WhatsApp or email. We check them, fill the official ${n} e-visa application and send you the approved e-visa to print. You don't need to visit our office.`,
+            answer: `Send ${country.minimalDocs ? "a scanned copy of your passport" : "scanned copies of your passport, photo, CNIC, bank statement and bookings"} to O.S Travel & Tours on WhatsApp or email. We check ${country.minimalDocs ? "it" : "them"}, fill the official ${n} e-visa application and send you the approved e-visa to print. You don't need to visit our office.`,
           },
         ]
       : [

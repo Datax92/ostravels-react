@@ -164,7 +164,7 @@ function scope(entry, kind, where) {
   const base = {
     online: [
       `Confirm you are eligible for the ${n} online visa on a Pakistani passport and that your passport has enough validity and blank pages.`,
-      `Check your photo and scans against the ${n} portal's specifications — the most common reason online applications bounce back.`,
+      `Check your ${entry.data.minimalDocs ? "passport scan" : "photo and scans"} against the ${n} portal's specifications — the most common reason online applications bounce back.`,
       `Review every field before submission so the name, passport number and dates match your passport exactly.`,
       `Plan the itinerary, hotel and return flight that the application and airport immigration will look at.`,
       card ? `Remind you to complete the ${card} before departure — it is separate from the visa.` : `Brief you on what immigration may ask for on arrival in ${n}.`,
@@ -201,7 +201,7 @@ function purposes(entry, kind) {
     { label: "Visiting family or friends", value: `Visit visa supported by an invitation letter and your host's ID / residence proof in ${n}.` },
     { label: "Business meetings / exhibitions", value: `Business visit visa with an invitation from the ${n} company or event organiser and a cover letter from your employer or chamber.` },
   ];
-  if (entry.data.minimalDocs) rows[0].value = `${n} tourist e-visa${stay ? ` — stay: ${lowerFirst(stay)}` : ""}. Only your passport, a picture and your CNIC are needed.`;
+  if (entry.data.minimalDocs) rows[0].value = `${n} tourist e-visa${stay ? ` — stay: ${lowerFirst(stay)}` : ""}. Only your passport is needed.`;
   if (kind === "arrival") rows[0].value = `No visa in advance — show the return ticket, hotel booking and funds on arrival${stay ? ` (stay ${lowerFirst(stay)})` : ""}.`;
   return rows;
 }
@@ -209,7 +209,7 @@ function purposes(entry, kind) {
 function profiles(entry, kind) {
   const n = entry.name;
   const light = kind === "online" || kind === "arrival";
-  if (entry.data.minimalDocs) return [{ label: "All applicants", value: "Passport, picture and CNIC. No bank statement, job letter or bookings are needed for the e-visa." }];
+  if (entry.data.minimalDocs) return [{ label: "All applicants", value: "Passport only. No bank statement, job letter or bookings are needed for the e-visa." }];
   return [
     { label: "Salaried employee", value: light ? "Passport, CNIC and a short bank statement are usually enough; we check the statement covers the trip." : `Employment letter, leave approval, 3–6 salary slips and a statement where the salary credits are visible — the core of a ${n} file.` },
     { label: "Business owner", value: light ? "Business card or NTN is helpful but rarely required; funds and booking proof matter more." : "NTN, tax returns, business bank statement and registration documents — consistency between them is what we check." },
@@ -232,7 +232,7 @@ function baseRefusals(entry, kind) {
   const n = entry.name;
   return {
     online: [
-      "Blurred passport scan or a photo with the wrong background or size",
+      entry.data.minimalDocs ? "Blurred or cropped passport scan" : "Blurred passport scan or a photo with the wrong background or size",
       "Passport with less than 6 months' validity on the travel date",
       "Name entered differently from the passport (missing middle name, swapped surname)",
       `Previous overstay or refusal for ${n} not declared on the form`,
