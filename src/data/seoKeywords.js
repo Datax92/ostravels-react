@@ -1,5 +1,5 @@
-import { visaCountriesRaw } from "./visaCountries.raw";
-import { fileProcessingCountriesData } from "./fileProcessingCountries.raw";
+import { visaCountriesRaw } from "./visaCountries.raw.js";
+import { fileProcessingCountriesData } from "./fileProcessingCountries.raw.js";
 import { newVisaCountriesRaw, newFileProcessingCountries } from "./newVisaCountries.raw.js";
 
 export { baseKeywords } from "./baseKeywords.js";
