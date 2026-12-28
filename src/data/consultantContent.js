@@ -21,7 +21,7 @@ import { postsForCountry } from "./blogLinks.js";
 import { isAsianVisa, isStrictVisa, asianRefusals, strictRefusals, REJECTION_PATH } from "./rejectionGuide.js";
 import { routeOf, ROUTE_LABEL } from "./countryRoutes.js";
 import { REGION_BY_KEY, processingDays } from "./toolData.js";
-import { fitTitle, processingText, lowerFirst } from "./seoText.js";
+import { fixAzerbaijanGrammar, fitTitle, processingText, lowerFirst } from "./seoText.js";
 import { consultantNotes, schengenNotes } from "./consultantNotes.js";
 
 const fact = (entry, re) => {
@@ -316,7 +316,9 @@ function notesSection(entry) {
   return null;
 }
 
-export function consultantContent(entry) {
+export const consultantContent = (entry) => fixAzerbaijanGrammar(entry, buildConsultantContent(entry));
+
+function buildConsultantContent(entry) {
   const n = entry.name;
   const kind = kindOf(entry);
   const d = entry.data;
@@ -395,6 +397,7 @@ export function consultantContent(entry) {
         `Check the agency's DTS licence on the government website before handing over your passport (ours is DTS licence ${site.dtsNumber}).`,
         price?.includesVisaFee
           ? `Ask for the full ${n} price in writing and what it includes (ours is ${priceText}, visa fee included).`
+          : entry.key === "azerbaijan" ? `Ask for one written price and check what it covers (ours is ${priceText}, with the government visa fee included).`
           : `Ask for the ${n} service charge in writing, separate from the official ${kind === "online" ? "visa" : "embassy"} fee (ours is ${priceText}).`,
         "Walk away from anyone who promises a guaranteed visa — only the embassy decides.",
         "Never accept fake bank statements, invitations or bookings — they lead to refusals and bans.",

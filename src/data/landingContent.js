@@ -14,7 +14,7 @@ import { formatPrice, PRICE_YEAR } from "./pricing.js";
 import { dropboxNotices } from "./dropboxNotices.js";
 import { guidePath, consultantPath } from "./countryDirectory.js";
 import { postsForCountry } from "./blogLinks.js";
-import { fitTitle, seasonLabel, processingText } from "./seoText.js";
+import { fixAzerbaijanGrammar, fitTitle, seasonLabel, processingText } from "./seoText.js";
 import { countryDetails } from "./fileProcessingDetails.js";
 
 // Arrival rules for countries that don't need a visa in advance.
@@ -101,7 +101,9 @@ function officialLine(entry) {
 }
 
 // ── "{Country} visa for Pakistani" ─────────────────────────────────────────
-export function guideContent(entry) {
+export const guideContent = (entry) => fixAzerbaijanGrammar(entry, buildGuideContent(entry));
+
+function buildGuideContent(entry) {
   const n = entry.name;
   const kind = visaKind(entry);
   const d = entry.data;

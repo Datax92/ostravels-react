@@ -59,3 +59,7 @@ export const seasonLabel = (updated) => {
   const y = Number(String(updated).match(/\d{4}/)?.[0]);
   return y ? String(y) : "";
 };
+
+// Azerbaijan pages: "a Azerbaijan visa" → "an Azerbaijan visa".
+export const fixAzerbaijanGrammar = (entry, content) =>
+  entry.key === "azerbaijan" ? JSON.parse(JSON.stringify(content).replace(/\b([Aa]) Azerbaijan\b/g, "$1n Azerbaijan")) : content;

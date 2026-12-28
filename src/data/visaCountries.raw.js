@@ -484,7 +484,11 @@ export const visaCountriesRaw = [
     route: "evisa",
     // Only the documents listed below are needed: the shared FAQs must not ask for a bank statement or bookings.
     minimalDocs: true,
-    metaDescription: "Baku e-visa, normal and urgent. Documents, 3-month validity, 30-day stay, the 15-day registration rule and flights from Pakistan.",
+    // Most-searched phrase for this page.
+    seoTitle: "Azerbaijan Visa from Pakistan 2027 – Baku e-Visa",
+    leadPhrase: "Azerbaijan visa from Pakistan",
+    updated: "2026-12-28",
+    metaDescription: "Baku e-visa in 3 working days, urgent in 3 working hours. Only a passport needed. Apply on WhatsApp.",
     facts: [
       { label: "Visa Type", value: "Single-entry tourist e-Visa (ASAN)" },
       { label: "Application", value: "Online on the official ASAN Visa portal (evisa.gov.az)" },
@@ -498,22 +502,58 @@ export const visaCountriesRaw = [
       "Passport",
     ],
     description: [
-      "Azerbaijan has one of the lightest visa processes open to Pakistanis. The ASAN e-Visa needs only your passport, and it usually arrives in 3 working days. If you are in a hurry, the urgent service costs more but takes 3 working hours.",
-      "A direct flight to Baku takes about three and a half hours, which makes it a realistic long-weekend trip. The old sticker visa through the embassy is rarely worth the extra time.",
-      "Apply only on evisa.gov.az or through an agent you trust. Look-alike websites sell the same visa for several times the official fee.",
+      "Yes, Pakistani citizens need a visa for Azerbaijan, and it is issued online. O.S Travel & Tours charges Rs 13,000 for the normal Azerbaijan e-Visa (3 working days) and Rs 26,000 for the urgent one (3 working hours). Both prices include the government visa fee and our service charges. The only document you send is your passport.",
+      "The Baku visa, the ASAN visa and the Azerbaijan e-Visa are the same thing. It is a single-entry tourist visa, valid for 3 months, with a stay of up to 30 days. You receive it by email and WhatsApp, so there is no embassy visit and no passport to courier.",
+    ],
+    whyUs: [
+      "O.S Travel & Tours is a government-licensed (DTS ID-1878) and IATA-approved travel agency in Blue Area, Islamabad, with 10+ years of experience.",
+      "We check your passport scan before filing, fill the application on the official ASAN portal, and give you one written price with the visa fee included. We can also book your Baku flights and hotel.",
     ],
     more: [
       {
-        h2: "Normal or Urgent Azerbaijan e-Visa?",
-        paragraphs: ["Choose normal processing if you have a week or more. Choose urgent only when the flight is a few days away: the visa is the same, and you are paying for speed. Check the name and passport number carefully in either case, because a mistake can mean a new application and a new fee."],
+        h2: "How to Apply for an Azerbaijan Visa from Pakistan",
+        ordered: [
+          "Send a clear scan or photo of your passport's bio-page on WhatsApp (0333-5542877), with your travel dates.",
+          "Choose normal (3 working days) or urgent (3 working hours) and pay the all-inclusive price.",
+          "We fill the application on the official ASAN Visa portal and match every detail with your passport.",
+          "You receive the approved e-Visa by email and WhatsApp. Check your name, passport number and dates, then print a copy for the airport.",
+        ],
+        paragraphs: ["Clients in Lahore, Karachi, Peshawar, Rawalpindi, Faisalabad, Multan and other cities apply the same way. Nobody has to visit our Islamabad office."],
       },
       {
-        h2: "Five Days in Azerbaijan",
+        h2: "Normal or Urgent Azerbaijan e-Visa: Which One Do You Need?",
+        compare: {
+          head: ["", "Normal e-Visa", "Urgent e-Visa"],
+          rows: [
+            ["Price", "Rs 13,000", "Rs 26,000"],
+            ["Processing time", "3 working days", "3 working hours"],
+            ["Visa fee and service charges", "Included", "Included"],
+            ["Validity and stay", "3 months, stay up to 30 days", "3 months, stay up to 30 days"],
+            ["Best for", "Travel in a week or more", "A flight in the next few days"],
+          ],
+        },
+        paragraphs: ["The visa itself is the same. With urgent processing you pay only for speed."],
+      },
+      {
+        h2: "Azerbaijan 15-Day Registration Rule",
+        paragraphs: ["If you stay more than 15 days, you must be registered with the State Migration Service of Azerbaijan. Hotels normally do this for their guests. In a rented apartment or a friend's home, ask the host to register you, because travellers who miss it can be fined at the airport on the way out."],
+      },
+      {
+        h2: "Mistakes That Delay a Baku Visa",
         list: [
-          "Baku Old City, the Flame Towers and the seaside boulevard",
-          "Gobustan rock carvings and mud volcanoes, a half-day trip",
-          "Gabala or Shahdag for mountains, and for snow in winter",
-          "Tbilisi in Georgia as an add-on; Georgia has its own entry rules",
+          "Surname and given names entered in the wrong boxes",
+          "A blurred passport scan with the bottom lines cut off",
+          "Travel dates outside the visa's validity",
+          "Paying a look-alike website instead of the official portal, evisa.gov.az, or a licensed agent",
+        ],
+      },
+      {
+        h2: "Baku Trip from Pakistan: Flights and a Five-Day Plan",
+        paragraphs: ["Azerbaijan Airlines flies direct from Islamabad to Baku in about four hours, and there are direct flights from Lahore too. Schedules change by season, so ask us for current dates and fares."],
+        list: [
+          "Days 1–2: Baku Old City, the Flame Towers and the seaside boulevard",
+          "Day 3: Gobustan rock carvings and mud volcanoes",
+          "Days 4–5: Gabala or Shahdag for mountains, and for snow in winter",
         ],
       },
     ],

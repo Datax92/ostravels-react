@@ -166,6 +166,24 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
       { question: "Malaysia visit visa for 6 months — is it possible?", answer: "An e-Visa is valid for 6 months and a sticker visa is usually valid for up to 6 months, but each visit is limited to 30 days. Longer stays need a different visa category." },
     );
   }
+  if (country.slug === "azerbaijan-visa") {
+    const own = {
+      "Azerbaijan visa agent in Islamabad": { question: "Which is the best Azerbaijan visa agent in Islamabad?", answer: "Choose an agent with a government DTS licence, a real office and one written price. O.S Travel & Tours meets all three: DTS licence ID-1878, IATA-approved, with an office at Aaly Plaza, Fazal-e-Haq Road, Blue Area, Islamabad. WhatsApp 0333-5542877 to start." },
+      "Is Azerbaijan visa free for Pakistani passport holders?": { question: "Is Azerbaijan visa free or on arrival for Pakistani passport holders?", answer: "No. Pakistani citizens need an approved visa before they fly. The easiest route is the online ASAN e-Visa, which takes 3 working days, or 3 working hours with urgent processing." },
+      "Azerbaijan visa for Pakistani processing time": { question: "Azerbaijan visa for Pakistani processing time", answer: "Normal processing takes 3 working days. Urgent processing takes 3 working hours. The authorities can take longer if they need to check something, so do not leave it to the last day." },
+    };
+    const out = faqs.map((f) => own[f.question] || { question: f.question.replace(/\b([Aa]) Azerbaijan\b/g, "$1n Azerbaijan"), answer: f.answer.replace(/\b([Aa]) Azerbaijan\b/g, "$1n Azerbaijan").replace("the Azerbaijan company", "the Azerbaijani company").replace("The Azerbaijan authorities", "The Azerbaijani authorities").replace("allows: Up to", "allows a stay of up to") });
+    out.splice(1, 0,
+      { question: "How can I get an urgent Azerbaijan visa from Pakistan?", answer: "Send your passport copy on WhatsApp and choose urgent processing. It takes 3 working hours and costs Rs 26,000, including the government visa fee and our service charges." },
+      { question: "Is a bank statement, hotel booking or CNIC required for an Azerbaijan visa?", answer: "No. For the tourist e-Visa we only need your passport. You do not need to send a bank statement, hotel booking, picture or CNIC." },
+      { question: "Is a Baku visa different from an Azerbaijan visa?", answer: "No. Baku is the capital of Azerbaijan, and the same e-Visa covers Baku, Gabala, Shahdag and the rest of the country." },
+    );
+    out.push(
+      { question: "Can I apply for an Azerbaijan visa from Lahore, Karachi or Peshawar?", answer: "Yes. The visa is fully online. Send your passport copy on WhatsApp from any city in Pakistan and you receive the e-Visa by email and WhatsApp." },
+      { question: "What happens if I stay more than 15 days in Azerbaijan?", answer: "You must be registered with the State Migration Service. Hotels normally do it for guests. If you stay in an apartment or with friends, ask the host to register you, or you can be fined when you leave." },
+    );
+    return out;
+  }
   if (country.slug === "egypt-visa") {
     // Pakistanis cannot rely on the e-Visa portal, so the generic answers are replaced.
     const own = {
