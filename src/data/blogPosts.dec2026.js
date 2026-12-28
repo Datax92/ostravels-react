@@ -3,7 +3,7 @@
 // requirements and "authorized agent" pages. O.S prices come from pricing.js;
 // "authorized" is only said for the drop-box countries in dropboxNotices.js.
 // ============================================================================
-import { osPrices, formatPrice, PRICES_UPDATED } from "./pricing.js";
+import { osPrices, formatPrice, PRICE_YEAR } from "./pricing.js";
 
 const p = (slug, i) => {
   const e = osPrices[slug];
@@ -50,7 +50,7 @@ export const december2026Posts = [
         type: "quote",
         text: "An authorized agent cannot change the embassy's decision or its fee. What it guarantees is that your file reaches the embassy through a recognised channel, checked and complete.",
       },
-      { type: "h2", text: `Prices for the four drop box countries (${PRICES_UPDATED})` },
+      { type: "h2", text: `Prices for the four drop box countries (${PRICE_YEAR})` },
       {
         type: "list",
         items: [
@@ -193,7 +193,7 @@ export const december2026Posts = [
       { type: "h2", text: "How O.S Travel & Tours quotes prices" },
       {
         type: "p",
-        text: `Every country page shows one price from our ${PRICES_UPDATED} price list, with a note where an embassy fee is paid separately. For example: Malaysia ${p("malaysia-visa")}, Thailand ${p("thailand-visa")}, Vietnam ${p("vietnam-visa")}. Our visa fee calculator multiplies the price by the number of travellers so families can see the full cost.`,
+        text: `Every country page shows one price from our ${PRICE_YEAR} price list, with a note where an embassy fee is paid separately. For example: Malaysia ${p("malaysia-visa")}, Thailand ${p("thailand-visa")}, Vietnam ${p("vietnam-visa")}. Our visa fee calculator multiplies the price by the number of travellers so families can see the full cost.`,
       },
       { type: "h2", text: "Is a visa fee refundable?" },
       {

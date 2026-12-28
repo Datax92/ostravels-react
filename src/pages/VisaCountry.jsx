@@ -8,7 +8,7 @@ import ContentSections from "../components/ContentSections";
 import ServiceSchema from "../components/ServiceSchema";
 import { visaCountryKeywords } from "../data/seoKeywords";
 import { dropboxNotices } from "../data/dropboxNotices";
-import { countryMetaDescription, PRICES_UPDATED } from "../data/pricing";
+import { countryMetaDescription, PRICES_UPDATED, PRICE_YEAR } from "../data/pricing";
 import { visaPageTitle, visaFeeHeading } from "../data/seoText";
 import { formatPrice } from "../data/pricing";
 import { countryFaqs as searchFaqs } from "../data/countryFaqs";
@@ -129,7 +129,7 @@ export default function VisaCountry() {
 
               {country.priceEntry && (
                 <>
-                  <h2>{visaFeeHeading(country.name, PRICES_UPDATED)}</h2>
+                  <h2>{visaFeeHeading(country.name, PRICE_YEAR)}</h2>
                   <table className="fee__table">
                     <tbody>
                       {(country.priceEntry.options || [{ label: country.priceEntry.label, price: country.priceEntry.price }]).map((o) => (
@@ -165,12 +165,28 @@ export default function VisaCountry() {
               {country.more && <ContentSections sections={country.more} />}
 
               <h2>Why Apply Through Us</h2>
+              {country.whyUs ? country.whyUs.map((p) => <p key={p}>{p}</p>) : (
               <p>
                 Our experienced team guides you through the entire {country.name}{" "}
                 visa application process, from document review to submission,
                 helping make the process smooth and hassle-free. O.S Travel &amp; Tours
                 is one of the best {country.name} visa consultants in Islamabad, Pakistan.
               </p>
+              )}
+
+              {country.letter && (
+                <section>
+                  <h2>{country.letter.h2}</h2>
+                  <p>{country.letter.text}</p>
+                  <figure style={{ margin: "1rem 0 1.5rem", maxWidth: "360px" }}>
+                    <a href={country.letter.image} target="_blank" rel="noopener noreferrer">
+                      <img src={country.letter.thumb} alt={country.letter.alt} width={country.letter.width} height={country.letter.height} loading="lazy" decoding="async"
+                        style={{ width: "100%", height: "auto", display: "block", border: "1px solid #e2e8f0", borderRadius: "10px", boxShadow: "0 6px 18px rgba(15, 23, 42, 0.12)" }} />
+                    </a>
+                    <figcaption style={{ fontSize: "0.85rem", color: "#475569", marginTop: "0.6rem" }}>{country.letter.caption}</figcaption>
+                  </figure>
+                </section>
+              )}
 
               {/* Official immigration reference */}
               <div className="official__box">
@@ -205,7 +221,7 @@ export default function VisaCountry() {
                       </Link>
                       <span>•</span>
                       <Link to="/visa-guides/" style={{ fontSize: "0.85rem", color: "#b45309", textDecoration: "underline" }}>
-                        Visa Price List {PRICES_UPDATED}
+                        Visa Price List {PRICE_YEAR}
                       </Link>
                       <span>•</span>
                       {postsForCountry(dir.key).map((p) => (
@@ -239,7 +255,7 @@ export default function VisaCountry() {
               </div>
 
               {/* FAQ Section with schema */}
-              <FAQAccordion items={[...searchFaqs(country, { route: dir ? routeOf(dir) : null }), ...countryFaqs.slice(3).filter((f) => slug !== "egypt-visa" || !f.question.startsWith("Why choose"))]} id={`visa-${country.slug}`} />
+              <FAQAccordion items={[...searchFaqs(country, { route: dir ? routeOf(dir) : null }), ...countryFaqs.slice(3).filter((f) => !["egypt-visa", "indonesia-visa"].includes(slug) || !f.question.startsWith("Why choose"))]} id={`visa-${country.slug}`} />
             </div>
 
             <aside className="detail__side">

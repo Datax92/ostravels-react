@@ -16,7 +16,7 @@ export const october2026Posts = [
   {
     slug: "visa-price-list-pakistan-2026",
     category: "News & Updates",
-    title: "Visa Price List for Pakistani Citizens — December 2026",
+    title: "Visa Price List for Pakistani Citizens — 2027",
     excerpt:
       "Updated O.S Travel & Tours visa prices for 35+ countries — Malaysia, Thailand, Indonesia, Japan, South Korea, Bahrain, Kenya, UK, USA, Canada, Schengen and more — with what each price covers.",
     image:
@@ -26,7 +26,7 @@ export const october2026Posts = [
     updated: "2026-12-25",
     readTime: "6 mins read",
     tags: [
-      "Visa Price List Pakistan 2026",
+      "Visa Price List Pakistan 2027",
       "Visa Fee for Pakistani Citizens",
       "Malaysia Visa Price Pakistan",
       "Thailand Visa Fee Pakistan",
@@ -380,10 +380,10 @@ export const october2026Posts = [
 
 // Short "current price" notes appended to older guides when prices change.
 export const priceUpdates = {
-  "malaysia-visa-guide-from-pakistan": `Our current Malaysia e-Visa price is ${p("malaysia-visa")} (December 2026).`,
-  "thailand-e-visa-vs-sticker-visa": `Our current Thailand e-Visa price is ${p("thailand-visa")} (December 2026).`,
-  "vietnam-visa-pakistan-guide": `Our current Vietnam visa price is ${p("vietnam-visa")} (December 2026).`,
-  "schengen-visa-guide-pakistan": `Our Schengen visa file processing charge is ${p("france-visa", 0)} for any Schengen country; the consular visa fee is paid separately (December 2026).`,
-  "uk-visa-guide-pakistan": `Our UK visa charge (file, appointment, document upload and UKVI account) is ${p("united-kingdom-uk-visa")}; the Home Office visa fee is paid separately (December 2026).`,
-  "usa-visa-b1-b2-guide": `Our USA B1/B2 visa service charge is ${p("united-states-usa-visa", 0)}; the MRV fee is paid separately (December 2026).`,
+  "malaysia-visa-guide-from-pakistan": `Our current Malaysia e-Visa price is ${p("malaysia-visa")} (2027).`,
+  "thailand-e-visa-vs-sticker-visa": `Our current Thailand e-Visa price is ${p("thailand-visa")} (2027).`,
+  "vietnam-visa-pakistan-guide": `Our current Vietnam visa price is ${p("vietnam-visa")} (2027).`,
+  "schengen-visa-guide-pakistan": `Our Schengen visa file processing charge is ${p("france-visa", 0)} for any Schengen country; the consular visa fee is paid separately (2027).`,
+  "uk-visa-guide-pakistan": `Our UK visa charge (file, appointment, document upload and UKVI account) is ${p("united-kingdom-uk-visa")}; the Home Office visa fee is paid separately (2027).`,
+  "usa-visa-b1-b2-guide": `Our USA B1/B2 visa service charge is ${p("united-states-usa-visa", 0)}; the MRV fee is paid separately (2027).`,
 };

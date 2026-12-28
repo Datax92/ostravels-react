@@ -35,7 +35,7 @@ export default function VisaIndex() {
     <>
       <SEO
         title="Best Visa Services Islamabad — All Countries"
-        description="Best visa services for Pakistanis — Malaysia, Thailand, Japan, Bahrain, Kenya, Saudi Arabia, China & 30+ more. Visa price list 2026 & document prep in Islamabad."
+        description="Best visa services for Pakistanis — Malaysia, Thailand, Japan, Bahrain, Kenya, Saudi Arabia, China & 30+ more. Visa price list 2027 & document prep in Islamabad."
         keywords={visaIndexKeywords}
         path="/visa/"
         breadcrumbs={[

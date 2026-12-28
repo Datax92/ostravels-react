@@ -16,7 +16,7 @@ export const newVisaCountriesRaw = [
     slug: "japan-visa",
     name: "Japan",
     metaDescription:
-      "Japan visa for Pakistani citizens 2026 — tourist & business visit visa file processing in Islamabad. Documents, VFS submission, processing time & price.",
+      "Japan visa for Pakistani citizens 2027 — tourist & business visit visa file processing in Islamabad. Documents, VFS submission, processing time & price.",
     officialSite: { label: "Embassy of Japan in Pakistan", url: "https://www.pk.emb-japan.go.jp/itprtop_en/index.html" },
     facts: [
       { label: "Visa Type", value: "Short-Term Stay (Tourist / Business / Family Visit)" },
@@ -48,7 +48,7 @@ export const newVisaCountriesRaw = [
     slug: "south-korea-visa",
     name: "South Korea",
     metaDescription:
-      "South Korea visa for Pakistani citizens 2026 — C-3 tourist & business visa file processing in Islamabad. Requirements, bank statement, processing time & price.",
+      "South Korea visa for Pakistani citizens 2027 — C-3 tourist & business visa file processing in Islamabad. Requirements, bank statement, processing time & price.",
     officialSite: { label: "Embassy of the Republic of Korea in Pakistan", url: "https://overseas.mofa.go.kr/pk-en/index.do" },
     facts: [
       { label: "Visa Type", value: "C-3 Short-Term Visit (Tourism / Business)" },
@@ -78,7 +78,7 @@ export const newVisaCountriesRaw = [
     slug: "south-africa-visa",
     name: "South Africa",
     metaDescription:
-      "South Africa visa for Pakistani citizens 2026 — visitor visa file processing via VFS Islamabad. Document checklist, BI-84 form, processing time & price.",
+      "South Africa visa for Pakistani citizens 2027 — visitor visa file processing via VFS Islamabad. Document checklist, BI-84 form, processing time & price.",
     officialSite: { label: "South Africa Department of Home Affairs", url: "https://www.dha.gov.za/index.php/immigration-services/apply-for-a-south-african-visa" },
     facts: [
       { label: "Visa Type", value: "Visitor's Visa — Section 11 (Tourism / Business / Family)" },
@@ -108,7 +108,7 @@ export const newVisaCountriesRaw = [
     slug: "morocco-visa",
     name: "Morocco",
     metaDescription:
-      "Morocco visa for Pakistani citizens 2026 — e-Visa eligibility check & embassy visa processing in Islamabad. Requirements, processing time & price.",
+      "Morocco visa for Pakistani citizens 2027 — e-Visa eligibility check & embassy visa processing in Islamabad. Requirements, processing time & price.",
     officialSite: { label: "ACCES MAROC — Official Morocco e-Visa Portal", url: "https://www.acces-maroc.ma/" },
     facts: [
       { label: "Visa Type", value: "Tourist Visa (e-Visa or Embassy Visa)" },
@@ -134,7 +134,7 @@ export const newVisaCountriesRaw = [
     slug: "kenya-visa",
     name: "Kenya",
     metaDescription:
-      "Kenya eTA for Pakistani citizens 2026 — Electronic Travel Authorisation applied online in 3 working days. Requirements, yellow fever rules & price.",
+      "Kenya eTA for Pakistani citizens 2027 — Electronic Travel Authorisation applied online in 3 working days. Requirements, yellow fever rules & price.",
     officialSite: { label: "Kenya eTA — Official Portal", url: "https://www.etakenya.go.ke/" },
     facts: [
       { label: "Visa Type", value: "eTA (Electronic Travel Authorisation)" },
@@ -160,7 +160,7 @@ export const newVisaCountriesRaw = [
     slug: "uganda-visa",
     name: "Uganda",
     metaDescription:
-      "Uganda visa for Pakistani citizens 2026 — online e-Visa via Uganda immigration portal. Yellow fever certificate, documents, processing time & price.",
+      "Uganda visa for Pakistani citizens 2027 — online e-Visa via Uganda immigration portal. Yellow fever certificate, documents, processing time & price.",
     officialSite: { label: "Uganda Directorate of Citizenship & Immigration Control", url: "https://visas.immigration.go.ug/" },
     facts: [
       { label: "Visa Type", value: "Tourist / Business e-Visa" },
@@ -187,7 +187,7 @@ export const newVisaCountriesRaw = [
     slug: "ethiopia-visa",
     name: "Ethiopia",
     metaDescription:
-      "Ethiopia e-Visa for Pakistani citizens 2026 — 30 & 90 day tourist e-Visa via official portal. Requirements, entry via Addis Ababa, processing time & price.",
+      "Ethiopia e-Visa for Pakistani citizens 2027 — 30 & 90 day tourist e-Visa via official portal. Requirements, entry via Addis Ababa, processing time & price.",
     officialSite: { label: "Ethiopia e-Visa — Official Portal", url: "https://www.evisa.gov.et/" },
     facts: [
       { label: "Visa Type", value: "Tourist e-Visa (30 or 90 days)" },
@@ -212,7 +212,7 @@ export const newVisaCountriesRaw = [
     slug: "tanzania-visa",
     name: "Tanzania",
     metaDescription:
-      "Tanzania visa for Pakistani citizens 2026 — online e-Visa for Zanzibar, Kilimanjaro & safari trips. Requirements, processing time & price.",
+      "Tanzania visa for Pakistani citizens 2027 — online e-Visa for Zanzibar, Kilimanjaro & safari trips. Requirements, processing time & price.",
     officialSite: { label: "Tanzania Immigration — Official e-Visa Portal", url: "https://visa.immigration.go.tz/" },
     facts: [
       { label: "Visa Type", value: "Ordinary (Tourist) e-Visa" },
@@ -237,7 +237,7 @@ export const newVisaCountriesRaw = [
     slug: "zambia-visa",
     name: "Zambia",
     metaDescription:
-      "Zambia visa for Pakistani citizens 2026 — online e-Visa for Victoria Falls & business trips. Requirements, processing time & price from Islamabad.",
+      "Zambia visa for Pakistani citizens 2027 — online e-Visa for Victoria Falls & business trips. Requirements, processing time & price from Islamabad.",
     officialSite: { label: "Zambia Department of Immigration — e-Visa", url: "https://eservices.zambiaimmigration.gov.zm/" },
     facts: [
       { label: "Visa Type", value: "Tourist / Business e-Visa (single or double entry)" },
@@ -262,7 +262,7 @@ export const newVisaCountriesRaw = [
     slug: "zimbabwe-visa",
     name: "Zimbabwe",
     metaDescription:
-      "Zimbabwe visa for Pakistani citizens 2026 — e-Visa applied online in advance. Requirements, processing time & price with O.S Travel & Tours.",
+      "Zimbabwe visa for Pakistani citizens 2027 — e-Visa applied online in advance. Requirements, processing time & price with O.S Travel & Tours.",
     officialSite: { label: "Zimbabwe e-Visa — Official Portal", url: "https://www.evisa.gov.zw/" },
     facts: [
       { label: "Visa Type", value: "Tourist / Business e-Visa (pre-approved)" },
@@ -287,7 +287,7 @@ export const newVisaCountriesRaw = [
     slug: "bahrain-visa",
     name: "Bahrain",
     metaDescription:
-      "Bahrain visit visa for Pakistani citizens 2026 — 14-day, 1-month & 1-year e-Visa from Rs 28,000. Requirements, processing time & instant WhatsApp support.",
+      "Bahrain visit visa for Pakistani citizens 2027 — 14-day, 1-month & 1-year e-Visa from Rs 28,000. Requirements, processing time & instant WhatsApp support.",
     officialSite: { label: "Kingdom of Bahrain e-Visa — NPRA", url: "https://www.evisa.gov.bh/" },
     facts: [
       { label: "Visa Type", value: "Tourist e-Visa" },
@@ -313,7 +313,7 @@ export const newVisaCountriesRaw = [
     slug: "bangladesh-visa",
     name: "Bangladesh",
     metaDescription:
-      "Bangladesh visa for Pakistani citizens 2026 — tourist & business visa via Bangladesh High Commission Islamabad. Documents, processing time & price.",
+      "Bangladesh visa for Pakistani citizens 2027 — tourist & business visa via Bangladesh High Commission Islamabad. Documents, processing time & price.",
     officialSite: { label: "Bangladesh Online Visa Application", url: "https://www.visa.gov.bd/" },
     facts: [
       { label: "Visa Type", value: "Tourist / Business Visa" },
@@ -345,7 +345,7 @@ export const newFileProcessingCountries = [
     slug: "new-zealand-visa",
     name: "New Zealand",
     metaDescription:
-      "New Zealand visitor visa for Pakistani citizens 2026 — complete file processing in Islamabad. Online application, documents, IVL levy & price.",
+      "New Zealand visitor visa for Pakistani citizens 2027 — complete file processing in Islamabad. Online application, documents, IVL levy & price.",
     officialSite: { label: "Immigration New Zealand", url: "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/visitor-visa" },
     facts: [
       { label: "Visa Type", value: "Visitor Visa (Tourism / Family / Business visit)" },

@@ -732,7 +732,7 @@ export const blogPosts = [
           updated: "2026-12-23",
           content: [
             ...post.content,
-            { type: "h2", text: "Current Price (December 2026)" },
+            { type: "h2", text: "Current Price (2027)" },
             { type: "p", text: priceUpdates[post.slug] },
           ],
         }

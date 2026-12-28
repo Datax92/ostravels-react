@@ -45,7 +45,7 @@ export default function Footer() {
             <li><Link to="/about/registrations-and-licenses/">Government DTS License</Link></li>
             <li><Link to="/reviews/">Client Reviews</Link></li>
             <li><Link to="/blog/">Travel Blog</Link></li>
-            <li><Link to="/visa-guides/">Visa Price List 2026</Link></li>
+            <li><Link to="/visa-guides/">Visa Price List 2027</Link></li>
             <li><Link to="/visa-consultant-in-islamabad/">Visa Consultants by Country</Link></li>
             <li><Link to="/tools/">Free Travel Tools</Link></li>
           </ul>

@@ -9,13 +9,13 @@
 // FAQs never target work/study searches.
 // ============================================================================
 
-import { formatPrice, PRICES_UPDATED } from "./pricing.js";
+import { formatPrice, PRICE_YEAR } from "./pricing.js";
 import { countryDetails } from "./fileProcessingDetails.js";
 import { visaStatus, STATUS_CHECKED } from "./visaStatus.js";
 import { schengenStats, STATS_YEAR } from "./schengenStats.js";
 import { processingText } from "./seoText.js";
 
-const YEAR = PRICES_UPDATED.split(" ")[1];
+const YEAR = PRICE_YEAR;
 const SHORT = { "United Kingdom (UK)": "UK", "United States (USA)": "USA" };
 
 
@@ -41,7 +41,7 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
   const detailFact = (re) => (details?.facts ? fact(details.facts, re) : null);
 
   const p = country.priceEntry;
-  const price = p ? `${p.options ? "from " : ""}${formatPrice(p.price, p.currency)}` : null;
+  const price = p ? `${p.options && !p.singlePrice ? "from " : ""}${formatPrice(p.price, p.currency)}` : null;
   const processing = detailFact(/decision|processing|wait/i) || fact(facts, /processing time/i);
   const stay = detailFact(/^stay/i) || fact(facts, /duration of stay|stay allowed/i);
   const validity = fact(facts, /validity/i) || detailFact(/validity/i);
@@ -55,7 +55,7 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
   const noAdvance = route === "voa" || route === "visafree";
 
   const priceAnswer = price
-    ? `The O.S Travel & Tours ${isFileService ? "file processing charge" : "price"} for a ${n} visa is ${price} (${PRICES_UPDATED}).` +
+    ? `The O.S Travel & Tours ${isFileService ? "file processing charge" : "price"} for a ${n} visa is ${price} (${PRICE_YEAR}).` +
       (p.options ? " Options: " + p.options.map((o) => `${o.label} — ${formatPrice(o.price, p.currency)}`).join("; ") + "." : "") +
       (p.note ? ` ${p.note}` : "") +
       (govFee ? ` Government fee: ${govFee}.` : "")
@@ -80,13 +80,13 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
     },
     !noAdvance && {
       question: `${n} visit visa price in Pakistan for 1 month`,
-      answer: `${stay ? `A ${n} visit visa allows: ${stay}. ` : ""}${price ? `Our price for the ${n} visit visa is ${price} (${PRICES_UPDATED}) — a one-month holiday uses the standard visit visa.` : `Ask us on WhatsApp for the current ${n} visit visa price.`} The embassy decides the exact length of stay printed on the visa.`,
+      answer: `${stay ? `A ${n} visit visa allows: ${stay}. ` : ""}${price ? `Our price for the ${n} visit visa is ${price} (${PRICE_YEAR}) — a one-month holiday uses the standard visit visa.` : `Ask us on WhatsApp for the current ${n} visit visa price.`} The embassy decides the exact length of stay printed on the visa.`,
     },
     ...(online
       ? [
           {
             question: `${n} e visa price in Pakistan`,
-            answer: `${price ? `The ${n} e-visa through O.S Travel & Tours costs ${price} (${PRICES_UPDATED}).` : `Ask us for the current ${n} e-visa price.`}${p?.note ? ` ${p.note}` : ""} The e-visa is issued electronically — no passport submission at the embassy.`,
+            answer: `${price ? `The ${n} e-visa through O.S Travel & Tours costs ${price} (${PRICE_YEAR}).` : `Ask us for the current ${n} e-visa price.`}${p?.note ? ` ${p.note}` : ""} The e-visa is issued electronically — no passport submission at the embassy.`,
           },
           {
             question: `${n} e visa for Pakistani — who can apply?`,
@@ -186,6 +186,25 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
       { question: "Do you offer Egypt visa file preparation and processing?", answer: "Yes. Our Egypt visa consultants review your documents and bank statement, prepare the request letter, day-by-day plan, hotel bookings and flight reservation, and guide the file through embassy processing. Clients outside Islamabad can start on WhatsApp." },
     );
     out.push({ question: "Why choose O.S Travel & Tours for your Egypt visa?", answer: `O.S Travel & Tours is a trusted, government-licensed (DTS ID-1878) and IATA-approved travel agency in Blue Area, Islamabad, with 10+ years of experience. We have processed multiple Egypt visa cases for Pakistani travellers, including couples, and clients mention our Egypt visa service in their Google reviews. Our team checks your bank statement and documents before submission, prepares your request letter, hotel bookings and day-by-day plan, and keeps you updated until the embassy decides. The price is clear from the start: ${price} for the Egypt sticker visa, with the embassy fee and our service charges included. The final decision always rests with the embassy, but we make sure your file is complete and well prepared.` });
+    return out;
+  }
+  if (country.slug === "indonesia-visa") {
+    const own = {
+      "Indonesia visa agent in Islamabad": { question: "Who is an authorized Indonesia visa agent in Islamabad?", answer: "O.S Travel & Tours is an authorized visa drop box agent for Indonesia, approved by the Embassy of Indonesia in Islamabad. Our office is in Blue Area, Islamabad, and we are also government-licensed (DTS ID-1878). WhatsApp 0333-5542877 to start." },
+      "Indonesia visa for Pakistani open or not?": { question: "Indonesia visa for Pakistani open or not?", answer: "Pakistani passport holders apply for a single-entry tourist e-Visa (C1) or a sticker visa before travel. Rules can change without notice, so ask us on WhatsApp for the current position before you buy non-refundable tickets." },
+      "Is Indonesia visa free for Pakistani passport holders?": { question: "Is Indonesia visa free or on arrival for Pakistani passport holders?", answer: "No. Pakistan is not on Indonesia's visa-free or visa-on-arrival lists, and this includes Bali. You need an approved e-Visa or sticker visa before you board." },
+    };
+    const out = faqs.map((f) => own[f.question] || { question: f.question, answer: f.answer.replace(/\b([Aa]) Indonesia\b/g, "$1n Indonesia").replace("the Indonesia company", "the Indonesian company").replace("The Indonesia authorities", "The Indonesian authorities").replace("allows: Up to", "allows a stay of up to") });
+    out.splice(1, 0,
+      { question: "Where is the authorized Indonesia visa drop box in Islamabad?", answer: "At O.S Travel & Tours, Office No. 03, Aaly Plaza, 44-East, Fazal-e-Haq Road, Blue Area, Islamabad. The Embassy of Indonesia in Islamabad has authorized us as a visa drop box, so you can submit your e-Visa or sticker visa documents at our office." },
+      { question: "How do Pakistanis get a Bali visa?", answer: "Bali uses the normal Indonesia visa. Apply for the tourist e-Visa or sticker visa from Pakistan before you travel, with a passport valid for 6 months, a return ticket, a hotel booking and a three-month bank statement. The Bali tourist levy is separate and is paid online." },
+      { question: "How much bank balance is required for an Indonesia visa from Pakistan?", answer: "At least USD 2,000 or the equivalent in rupees, shown on a bank statement covering the last three months." },
+    );
+    out.push(
+      { question: "Can I apply for an Indonesia visa from Lahore, Karachi or another city?", answer: "Yes. The e-Visa is fully online, so clients in Lahore, Karachi, Peshawar, Rawalpindi, Faisalabad, Multan and other cities can send documents on WhatsApp. For the sticker visa, the original passport must reach our drop box in Islamabad." },
+      { question: "Which is the best visa consultant for an Indonesia visa in Pakistan?", answer: "Choose a consultant that the embassy has authorized, with a government licence, a real office and a written price. O.S Travel & Tours is an embassy-authorized Indonesia visa drop box, licensed by the Department of Tourist Services (ID-1878) and IATA-approved, with an office in Blue Area, Islamabad." },
+      { question: "Why choose O.S Travel & Tours for your Indonesia visa?", answer: `We are authorized by the Embassy of Indonesia in Islamabad as a visa drop box, so your file goes through an approved channel. Our consultants check your bank statement and documents before submission, clients have mentioned their Indonesia visas in our reviews, and one price of ${price} covers the embassy fee and our service charges. The final decision always rests with the Indonesian authorities.` },
+    );
     return out;
   }
   return faqs;

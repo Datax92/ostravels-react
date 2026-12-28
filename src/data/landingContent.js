@@ -10,7 +10,7 @@
 
 import { umrahSheetsHtml } from "./umrahPackages.js";
 import { site } from "./site.js";
-import { formatPrice, PRICES_UPDATED } from "./pricing.js";
+import { formatPrice, PRICE_YEAR } from "./pricing.js";
 import { dropboxNotices } from "./dropboxNotices.js";
 import { guidePath, consultantPath } from "./countryDirectory.js";
 import { postsForCountry } from "./blogLinks.js";
@@ -47,7 +47,7 @@ export function glanceRows(entry) {
   add("Processing time", findFact(facts, /processing time/i));
   if (entry.data.priceEntry) {
     const p = entry.data.priceEntry;
-    add(`O.S price (${PRICES_UPDATED})`, `${p.options ? "From " : ""}${formatPrice(p.price, p.currency)}`);
+    add(`O.S price (${PRICE_YEAR})`, `${p.options && !p.singlePrice ? "From " : ""}${formatPrice(p.price, p.currency)}`);
   }
   return rows;
 }
@@ -107,11 +107,11 @@ export function guideContent(entry) {
   const d = entry.data;
   const processing = findFact(d.facts, /processing time/i);
   const price = d.priceEntry;
-  const priceText = price ? `${price.options ? "from " : ""}${formatPrice(price.price, price.currency)}` : "on request";
+  const priceText = price ? `${price.options && !price.singlePrice ? "from " : ""}${formatPrice(price.price, price.currency)}` : "on request";
 
   const arrival = NO_ADVANCE[d.route];
   const intro = [
-    `${arrival ? `Pakistani passport holders do not need to apply in advance for ${n} — entry is by ${arrival}, subject to the documents checked at the airport.` : `Yes — Pakistani passport holders need a visa to visit ${n}.`} This ${PRICES_UPDATED} guide explains the ${n} visa requirements for Pakistani citizens: which visa to apply for, the documents you need, processing time, current price and how to apply from Islamabad, Lahore, Karachi or anywhere in Pakistan.`,
+    `${arrival ? `Pakistani passport holders do not need to apply in advance for ${n} — entry is by ${arrival}, subject to the documents checked at the airport.` : `Yes — Pakistani passport holders need a visa to visit ${n}.`} This ${PRICE_YEAR} guide explains the ${n} visa requirements for Pakistani citizens: which visa to apply for, the documents you need, processing time, current price and how to apply from Islamabad, Lahore, Karachi or anywhere in Pakistan.`,
     d.description[0],
   ];
 
@@ -121,7 +121,7 @@ export function guideContent(entry) {
       table: glanceRows(entry),
     },
     {
-      h2: `${n} Visa Cost for Pakistanis (${PRICES_UPDATED})`,
+      h2: `${n} Visa Cost for Pakistanis (${PRICE_YEAR})`,
       paragraphs: [
         `The O.S Travel & Tours price for a ${n} visa is ${priceText}.${price && price.note ? " " + price.note : ""} Prices change when embassies revise their fees, so confirm the final amount on WhatsApp before you pay.`,
       ],
@@ -164,7 +164,7 @@ export function guideContent(entry) {
     },
     {
       question: `How much does a ${n} visa cost for Pakistani citizens?`,
-      answer: price ? `With O.S Travel & Tours the ${n} visa costs ${priceText} (${PRICES_UPDATED} price list).${price.note ? " " + price.note : ""}` : `We quote the ${n} visa on request, because the cost depends on the visa type and your profile. Ask on WhatsApp for a written price.`,
+      answer: price ? `With O.S Travel & Tours the ${n} visa costs ${priceText} (${PRICE_YEAR} price list).${price.note ? " " + price.note : ""}` : `We quote the ${n} visa on request, because the cost depends on the visa type and your profile. Ask on WhatsApp for a written price.`,
     },
     {
       question: `How long does a ${n} visa take from Pakistan?`,
@@ -182,12 +182,12 @@ export function guideContent(entry) {
 
   return {
     title: fitTitle([
-      `${n} Visa Requirements for Pakistani Citizens ${seasonLabel(PRICES_UPDATED)}`,
-      `${n} Visa Requirements for Pakistani ${seasonLabel(PRICES_UPDATED)}`,
-      `${n} Visa Requirements ${seasonLabel(PRICES_UPDATED)}`,
+      `${n} Visa Requirements for Pakistani Citizens ${seasonLabel(PRICE_YEAR)}`,
+      `${n} Visa Requirements for Pakistani ${seasonLabel(PRICE_YEAR)}`,
+      `${n} Visa Requirements ${seasonLabel(PRICE_YEAR)}`,
     ]),
-    metaDescription: `${n} visa requirements for Pakistani citizens ${seasonLabel(PRICES_UPDATED)}: documents, processing time & price (${priceText}). Apply from Islamabad with O.S Travel & Tours.`,
-    h1: `${n} Visa Requirements for Pakistani Citizens ${seasonLabel(PRICES_UPDATED)}`,
+    metaDescription: `${n} visa requirements for Pakistani citizens ${seasonLabel(PRICE_YEAR)}: documents, processing time & price (${priceText}). Apply from Islamabad with O.S Travel & Tours.`,
+    h1: `${n} Visa Requirements for Pakistani Citizens ${seasonLabel(PRICE_YEAR)}`,
     intro,
     sections,
     faqs,
@@ -245,7 +245,7 @@ export function agencyContent(entry) {
   const kind = visaKind(entry);
   const d = entry.data;
   const price = d.priceEntry;
-  const priceText = price ? `${price.options ? "from " : ""}${formatPrice(price.price, price.currency)}` : "on request";
+  const priceText = price ? `${price.options && !price.singlePrice ? "from " : ""}${formatPrice(price.price, price.currency)}` : "on request";
   const notice = dropboxNotices[d.slug];
 
   const processing = findFact(d.facts, /processing time/i);
@@ -301,7 +301,7 @@ export function agencyContent(entry) {
       list: included,
     },
     {
-      h2: `${n} Visa Service Price (${PRICES_UPDATED})`,
+      h2: `${n} Visa Service Price (${PRICE_YEAR})`,
       paragraphs: [`Our ${n} visa service is ${priceText}${price && price.note ? ` — ${price.note.replace(/\.$/, "")}` : ""}. The price is agreed before you pay; see the ${n} visa page for every option.`],
     },
   ].filter(Boolean);
@@ -327,7 +327,7 @@ export function agencyContent(entry) {
     },
     {
       question: `How much does O.S Travel & Tours charge for a ${n} visa?`,
-      answer: `Our ${n} visa price is ${priceText} (${PRICES_UPDATED}).${price && price.note ? " " + price.note : ""}`,
+      answer: `Our ${n} visa price is ${priceText} (${PRICE_YEAR}).${price && price.note ? " " + price.note : ""}`,
     },
     {
       question: `Can a travel agent guarantee my ${n} visa?`,

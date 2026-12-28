@@ -2,7 +2,7 @@
 // (src/pages/ToolPage.jsx) and scripts/prerender.js, so the static HTML Google
 // reads matches what visitors see. The interactive part lives in
 // src/components/tools/.
-import { PRICES_UPDATED } from "./pricing.js";
+import { PRICE_YEAR } from "./pricing.js";
 
 export const tools = [
   {
@@ -11,9 +11,9 @@ export const tools = [
     title: "Visa Fee Calculator for Pakistani Citizens",
     h1: "Visa Fee Calculator for Pakistani Citizens",
     short: "Work out the total visa cost for your family or group, for 80+ countries.",
-    metaDescription: `Free visa fee calculator for Pakistanis: pick a country and number of travellers to see the total visa cost from our ${PRICES_UPDATED} price list. 80+ countries.`,
+    metaDescription: `Free visa fee calculator for Pakistanis: pick a country and number of travellers to see the total visa cost from our ${PRICE_YEAR} price list. 80+ countries.`,
     intro: [
-      `Choose the country, the visa option and how many people are travelling, and the calculator adds up the cost using the O.S Travel & Tours price list (${PRICES_UPDATED}) — the same prices shown on every country page.`,
+      `Choose the country, the visa option and how many people are travelling, and the calculator adds up the cost using the O.S Travel & Tours price list (${PRICE_YEAR}) — the same prices shown on every country page.`,
       "Where a country charges an embassy or government fee separately, the note under the result says so. Send the result to our visa desk on WhatsApp to confirm the final amount for your profile before paying.",
     ],
     how: [

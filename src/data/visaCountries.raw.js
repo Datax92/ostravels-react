@@ -28,7 +28,7 @@ export const visaCountriesRaw = [
     name: "Malaysia",
     route: "evisa",
     // Most-searched phrase for this page (owner's target keyword).
-    seoTitle: "Malaysia Visit Visa from Pakistan 2026-27",
+    seoTitle: "Malaysia Visit Visa from Pakistan 2027",
     leadPhrase: "Malaysia visit visa from Pakistan",
     metaDescription: "e-Visa or sticker visa via our authorized drop box in Islamabad. 30-day stay, documents and processing time.",
     facts: [
@@ -298,13 +298,31 @@ export const visaCountriesRaw = [
     slug: "indonesia-visa",
     name: "Indonesia",
     route: "evisa",
-    metaDescription: "Bali e-Visa and sticker visa through an authorized agent. USD 2,000 statement rule, 60-day stay, levy and arrival form.",
+    seoTitle: "Indonesia Visa from Pakistan 2027: Authorized Drop Box",
+    leadPhrase: "Indonesia visa from Pakistan",
+    metaDescription: "Embassy-authorized visa drop box in Islamabad for Bali e-Visa and sticker visa. Embassy fee included, 60-day stay.",
+    updated: "2026-12-28",
+    // Replaces the generic "Why Apply Through Us" text on this page.
+    whyUs: [
+      "O.S Travel & Tours is authorized by the Embassy of Indonesia in Islamabad. The embassy has given us an official visa drop box, so our Blue Area office works as a visa facilitation centre where Pakistani applicants can submit their Indonesia visa documents.",
+      "Our team checks your documents and bank statement, prepares the file and submits your e-Visa or sticker visa application. One price covers the embassy fee and our service charges for either visa.",
+    ],
+    // A thank-you letter, not the drop box authorization: keep the wording that way.
+    letter: {
+      h2: "Letter of Appreciation from the Ambassador of Indonesia",
+      text: "In August 2025 the Ambassador of the Republic of Indonesia to Pakistan wrote to our CEO, Mr. Obaid Ur Rehman, to thank O.S Travel & Tours for its support during Indonesia's 80th Independence Day celebrations at the embassy in Islamabad.",
+      image: "/img/letters/indonesia-ambassador-appreciation-letter-os-travel.webp",
+      thumb: "/img/letters/indonesia-ambassador-appreciation-letter-os-travel-480.webp",
+      alt: "Letter of appreciation from the Ambassador of Indonesia to Pakistan to the CEO of O.S Travel & Tours, 21 August 2025",
+      caption: "Letter dated 21 August 2025. Signature blurred for security. Tap to enlarge.",
+      width: 480, height: 668,
+    },
     facts: [
       { label: "Visa Type", value: "Single-entry tourist e-Visa (C1) or sticker visa" },
       { label: "Application", value: "Online on Indonesia's official e-Visa portal, or by sticker visa through our authorized drop box" },
       { label: "Visa Validity", value: "Enter within 90 days of issue" },
       { label: "Duration Of Stay", value: "Up to 60 days" },
-      { label: "Processing Time", value: "Usually 3–7 working days" },
+      { label: "Processing Time", value: "Usually 7–10 working days" },
       { label: "Visa On Arrival", value: "Not available to Pakistani passports" },
       terms,
     ],
@@ -317,14 +335,52 @@ export const visaCountriesRaw = [
       "Hotel booking in Bali, Jakarta or your first stop",
       "CNIC copy",
       "Employment letter or business proof",
-      POLIO,
     ],
     description: [
-      "Bali is a favourite with Pakistani honeymooners, and the visa has to be ready before you fly. Indonesia offers a visa on arrival to many nationalities, but Pakistan is not on that list, so you need an approved e-Visa or sticker visa to board.",
+      "Yes, Pakistani passport holders need a visa for Indonesia, including Bali, and it must be approved before you fly. Indonesia offers a visa on arrival to many nationalities, but Pakistan is not on that list. You can apply for an e-Visa or a sticker visa; both cost the same through O.S Travel & Tours, with the embassy fee included.",
       "The tourist e-Visa allows a single stay of up to 60 days. The key document is a bank statement for the last three months showing at least USD 2,000 or its equivalent in rupees. If a spouse or parent is paying, send their statement with proof of relationship.",
-      "O.S Travel & Tours is an authorized drop box agent for Indonesia, so we can file the e-Visa online or submit a sticker visa in Islamabad.",
+      "O.S Travel & Tours is an authorized Indonesia visa drop box in Islamabad, so we can file the e-Visa online or submit your sticker visa through the embassy's approved channel.",
     ],
     more: [
+      {
+        h2: "How to Apply for an Indonesia Visa from Pakistan",
+        ordered: [
+          "Send your passport bio-page, CNIC and travel dates on WhatsApp, or visit our visa drop box in Blue Area, Islamabad.",
+          "We confirm whether the e-Visa or the sticker visa suits your plan and send a document checklist.",
+          "We check your three-month bank statement, photograph, return ticket and hotel booking before anything is filed.",
+          "e-Visa: we file it on Indonesia's official portal. Sticker visa: you hand the original passport to our authorized drop box.",
+          "You receive the approved e-Visa on WhatsApp and email, or collect your passport with the sticker visa.",
+        ],
+      },
+      {
+        h2: "Indonesia e-Visa or Sticker Visa: Which Should You Choose?",
+        compare: {
+          head: ["", "e-Visa", "Sticker visa"],
+          rows: [
+            ["How you apply", "Online, with scanned documents", "Original passport through our authorized drop box"],
+            ["Processing", "7–8 working days", "8–10 days"],
+            ["Price", "Same price, embassy fee included", "Same price, embassy fee included"],
+            ["Best for", "Clients outside Islamabad, fully online", "Travellers who prefer a visa in the passport"],
+          ],
+        },
+      },
+      {
+        h2: "Indonesia Visa Agent for Clients Across Pakistan",
+        paragraphs: [
+          "Our authorized drop box is at Office No. 03, Aaly Plaza, Blue Area, Islamabad. Applicants from Rawalpindi, Lahore, Karachi, Peshawar, Faisalabad, Multan, Sialkot and other cities can apply for the e-Visa through us on WhatsApp without visiting the office.",
+          "The Embassy of Indonesia in Islamabad is on Street 5, Diplomatic Enclave, G-5/4. As an authorized agent we receive and check your documents at our own office, so ask us first before you visit the embassy.",
+        ],
+      },
+      {
+        h2: "Common Reasons an Indonesia Visa Is Delayed or Refused",
+        list: [
+          "Bank statement below USD 2,000, or covering less than three months",
+          "A large deposit just before applying with no explanation",
+          "Blurred passport scan, or a photograph with the wrong background",
+          "Name or passport number typed differently from the passport",
+          "Passport with less than six months' validity",
+        ],
+      },
       {
         h2: "Planning Bali From Pakistan",
         list: [
@@ -544,7 +600,7 @@ export const visaCountriesRaw = [
     name: "Egypt",
     route: "embassy",
     // Most-searched phrase for this page.
-    seoTitle: "Egypt Visit Visa from Pakistan 2026-27",
+    seoTitle: "Egypt Visit Visa from Pakistan 2027",
     leadPhrase: "Egypt visit visa from Pakistan",
     updated: "2026-12-28",
     metaDescription: "Documents, bank balance, 6–8 week processing and visa on arrival rules. Apply with a licensed Islamabad agency.",

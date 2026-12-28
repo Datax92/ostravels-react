@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { countryDirectory, guidePath, consultantPath } from "../data/countryDirectory";
-import { formatPrice, PRICES_UPDATED } from "../data/pricing";
+import { formatPrice, PRICE_YEAR } from "../data/pricing";
 import { baseKeywords } from "../data/seoKeywords";
 import SEO from "../components/SEO";
 import { articles } from "../data/articles";
@@ -29,8 +29,8 @@ export default function VisaGuides() {
   return (
     <>
       <SEO
-        title={`Visa Price List & Guides for Pakistani Citizens ${PRICES_UPDATED.split(" ")[1]}`}
-        description={`Visa price list ${PRICES_UPDATED} for Pakistani passport holders — ${countryDirectory.length} countries incl. Malaysia, Thailand, Japan, Bahrain, Kenya, UK, USA & Schengen. Requirements & how to apply.`}
+        title={`Visa Price List & Guides for Pakistani Citizens ${PRICE_YEAR}`}
+        description={`Visa price list ${PRICE_YEAR} for Pakistani passport holders — ${countryDirectory.length} countries incl. Malaysia, Thailand, Japan, Bahrain, Kenya, UK, USA & Schengen. Requirements & how to apply.`}
         keywords={[
           "Visa Price List Pakistan",
           "Visa Fee for Pakistani Citizens",
@@ -56,7 +56,7 @@ export default function VisaGuides() {
 
       <section className="section__container">
         <p className="section__description">
-          Current O.S Travel &amp; Tours prices ({PRICES_UPDATED}) for {countryDirectory.length} destinations, with a
+          Current O.S Travel &amp; Tours prices ({PRICE_YEAR}) for {countryDirectory.length} destinations, with a
           requirements guide and service details for each country. Embassy fees can change — confirm on WhatsApp before paying.
         </p>
 

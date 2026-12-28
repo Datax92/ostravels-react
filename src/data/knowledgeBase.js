@@ -5,7 +5,7 @@
 
 import { visaCountries } from "./visaCountries.js";
 import { fileProcessingCountries } from "./fileProcessingCountries.js";
-import { osPrices, formatPrice, PRICES_UPDATED } from "./pricing.js";
+import { osPrices, formatPrice, PRICES_UPDATED, PRICE_YEAR } from "./pricing.js";
 import { site } from "./site.js";
 import { countryDirectory, guidePath, consultantPath } from "./countryDirectory.js";
 import { umrahSheets, ROOMS, INCLUDES, NOTES, UMRAH_UPDATED, rs, sheetTitle, datesText, CITIES, DURATIONS } from "./umrahPackages.js";
@@ -20,7 +20,7 @@ function priceLine(slug) {
   const p = osPrices[slug];
   if (!p) return "on request (ask on WhatsApp)";
   const rows = p.options || [{ label: p.label, price: p.price }];
-  return `${rows.map((o) => `${o.label} ${formatPrice(o.price, p.currency)}`).join("; ")} (${PRICES_UPDATED})${p.note ? `. ${p.note}` : ""}`;
+  return `${rows.map((o) => `${o.label} ${formatPrice(o.price, p.currency)}`).join("; ")} (${PRICE_YEAR})${p.note ? `. ${p.note}` : ""}`;
 }
 
 const dirByName = Object.fromEntries(countryDirectory.map((e) => [e.data.name, e]));

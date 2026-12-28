@@ -9,7 +9,7 @@ import ServiceSchema from "../components/ServiceSchema";
 import ContentSections from "../components/ContentSections";
 import FileProcessingDetails from "../components/FileProcessingDetails";
 import { fileProcessingKeywords } from "../data/seoKeywords";
-import { countryMetaDescription, PRICES_UPDATED } from "../data/pricing";
+import { countryMetaDescription, PRICES_UPDATED, PRICE_YEAR } from "../data/pricing";
 import { filePageTitle } from "../data/seoText";
 import { countryFaqs as searchFaqs } from "../data/countryFaqs";
 import { directoryEntryForName, guidePath, consultantPath } from "../data/countryDirectory";

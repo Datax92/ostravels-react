@@ -13,7 +13,7 @@
 // ============================================================================
 
 import { site } from "./site.js";
-import { formatPrice, PRICES_UPDATED } from "./pricing.js";
+import { formatPrice, PRICE_YEAR } from "./pricing.js";
 import { dropboxNotices } from "./dropboxNotices.js";
 import { countryDirectory, guidePath, consultantPath } from "./countryDirectory.js";
 import { serviceIncluded } from "./landingContent.js";
@@ -322,7 +322,7 @@ export function consultantContent(entry) {
   const processing = fact(entry, /processing time/i);
   const where = fact(entry, /submission|^application$|application centre/i);
   const price = d.priceEntry;
-  const priceText = price ? `${price.options ? "from " : ""}${formatPrice(price.price, price.currency)}` : "on request";
+  const priceText = price ? `${price.options && !price.singlePrice ? "from " : ""}${formatPrice(price.price, price.currency)}` : "on request";
   const region = regionOf(entry);
   const hub = hubFor(entry);
   const card = ARRIVAL_CARD[entry.key];
@@ -433,7 +433,7 @@ export function consultantContent(entry) {
   const faqs = [
     {
       question: `Is a ${n} visa consultation free?`,
-      answer: `Yes — the first assessment on WhatsApp or at our office costs nothing. You pay the ${n} ${price?.includesVisaFee ? "visa price, visa fee included" : "service charge"} (${priceText}, ${PRICES_UPDATED}) only if you decide to go ahead.`,
+      answer: `Yes — the first assessment on WhatsApp or at our office costs nothing. You pay the ${n} ${price?.includesVisaFee ? "visa price, visa fee included" : "service charge"} (${priceText}, ${PRICE_YEAR}) only if you decide to go ahead.`,
     },
     {
       question: `Which is the best travel agency for a ${n} visa in Pakistan?`,

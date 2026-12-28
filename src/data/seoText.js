@@ -55,8 +55,7 @@ export const processingText = (v) => {
 };
 export const lowerFirst = (v) => v.charAt(0).toLowerCase() + v.slice(1);
 
-// "December 2026" → "2026-27" (the season people search for: "visa requirements 2026-27").
 export const seasonLabel = (updated) => {
   const y = Number(String(updated).match(/\d{4}/)?.[0]);
-  return y ? `${y}-${String((y + 1) % 100).padStart(2, "0")}` : "";
+  return y ? String(y) : "";
 };

@@ -9,6 +9,7 @@
 // ============================================================================
 
 export const PRICES_UPDATED = "December 2026";
+export const PRICE_YEAR = "2027"; // year shown in price headings, titles and FAQs
 export const PRICES_UPDATED_ISO = "2026-12-25"; // used as sitemap lastmod
 
 const SCHENGEN_FILE = {
@@ -51,8 +52,11 @@ export const osPrices = {
     label: "Indonesia Visa",
     options: [
       { label: "Indonesia e-Visa (60-day stay, 7–8 working days)", price: 28000 },
-      { label: "Indonesia Sticker Visa (8–10 days)", price: 30000 },
+      { label: "Indonesia Sticker Visa (8–10 days)", price: 28000 },
     ],
+    singlePrice: true, // both options cost the same, so no "from"
+    includesVisaFee: true,
+    note: "Embassy fee and our service charges included.",
   },
   "hongkong-visa": { price: 20000, currency: "PKR", label: "Hong Kong e-Visa", note: "Processing about 6–7 weeks." },
   "hong-kong-visa": { price: 20000, currency: "PKR", label: "Hong Kong e-Visa File", note: "Processing about 6–7 weeks." },
@@ -274,7 +278,7 @@ export function priceFacts(entry) {
 // current price, then the page's own summary — trimmed to ~160 characters.
 export function countryMetaDescription(country, kind = "visa") {
   const entry = country.priceEntry;
-  const price = entry ? `${entry.options ? "from " : ""}${formatPrice(entry.price, entry.currency)}` : null;
+  const price = entry ? `${entry.options && !entry.singlePrice ? "from " : ""}${formatPrice(entry.price, entry.currency)}` : null;
   const lead = kind === "file"
     ? `${country.name} visa file processing for Pakistani citizens${price ? ` — ${price}` : ""}.`
     : `${country.leadPhrase || `${country.name} visa for Pakistani citizens`}${price ? ` — ${price}` : ""}.`;

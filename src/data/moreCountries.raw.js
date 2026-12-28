@@ -21,7 +21,7 @@ export const moreVisaCountriesRaw = [
     route: "sponsor",
     region: "gulf",
     metaDescription:
-      "Dubai / UAE visit visa for Pakistani citizens 2026 — 30 & 60 day tourist visa, documents, hotel & return ticket rules, processing time. Apply from Islamabad.",
+      "Dubai / UAE visit visa for Pakistani citizens 2027 — 30 & 60 day tourist visa, documents, hotel & return ticket rules, processing time. Apply from Islamabad.",
     officialSite: { label: "UAE Federal Authority for Identity & Citizenship (ICP)", url: "https://icp.gov.ae/en/" },
     facts: [
       { label: "Visa Type", value: "Tourist / Visit Visa — 30 or 60 days (single or multiple entry)" },
@@ -53,7 +53,7 @@ export const moreVisaCountriesRaw = [
     route: "evisa",
     region: "gulf",
     metaDescription:
-      "Qatar visa for Pakistani citizens 2026 — tourist e-visa on the Hayya platform, hotel booking rules, family visit visa, documents & processing time.",
+      "Qatar visa for Pakistani citizens 2027 — tourist e-visa on the Hayya platform, hotel booking rules, family visit visa, documents & processing time.",
     officialSite: { label: "Hayya — Qatar Visa Platform (Official)", url: "https://hayya.qa/" },
     facts: [
       { label: "Visa Type", value: "Tourist e-Visa (Hayya A1) / Family Visit Visa" },
@@ -82,7 +82,7 @@ export const moreVisaCountriesRaw = [
     route: "evisa",
     region: "gulf",
     metaDescription:
-      "Oman visit visa for Pakistani citizens 2026 — Royal Oman Police e-visa, sponsored & unsponsored tourist visa, documents, processing time & stay.",
+      "Oman visit visa for Pakistani citizens 2027 — Royal Oman Police e-visa, sponsored & unsponsored tourist visa, documents, processing time & stay.",
     officialSite: { label: "Royal Oman Police e-Visa (Official)", url: "https://evisa.rop.gov.om/" },
     facts: [
       { label: "Visa Type", value: "Tourist e-Visa (sponsored by a hotel / tour company) or Family Visit Visa" },
@@ -111,7 +111,7 @@ export const moreVisaCountriesRaw = [
     route: "embassy",
     region: "middle-east",
     metaDescription:
-      "Iran visa for Pakistani citizens 2026 — tourist & Ziyarat visa (Mashhad, Qom), e-visa authorisation, stamping at the Iranian embassy or consulate, documents.",
+      "Iran visa for Pakistani citizens 2027 — tourist & Ziyarat visa (Mashhad, Qom), e-visa authorisation, stamping at the Iranian embassy or consulate, documents.",
     officialSite: { label: "Iran Ministry of Foreign Affairs e-Visa (Official)", url: "https://evisatraveller.mfa.ir/en/" },
     facts: [
       { label: "Visa Type", value: "Tourist / Pilgrimage (Ziyarat) Visa" },
@@ -140,7 +140,7 @@ export const moreVisaCountriesRaw = [
     route: "evisa",
     region: "middle-east",
     metaDescription:
-      "Iraq visa for Pakistani citizens 2026 — Ziyarat visa for Karbala & Najaf, Arbaeen travel, Iraq e-visa, registered group organisers, documents & rules.",
+      "Iraq visa for Pakistani citizens 2027 — Ziyarat visa for Karbala & Najaf, Arbaeen travel, Iraq e-visa, registered group organisers, documents & rules.",
     officialSite: { label: "Iraq e-Visa Portal (Official)", url: "https://evisa.iq/" },
     facts: [
       { label: "Visa Type", value: "Pilgrimage (Ziyarat) / Tourist Visa" },
@@ -169,7 +169,7 @@ export const moreVisaCountriesRaw = [
     route: "embassy",
     region: "middle-east",
     metaDescription:
-      "Jordan visa for Pakistani citizens 2026 — prior visa through the Jordanian Embassy Islamabad, Petra & Dead Sea trips, documents, processing time.",
+      "Jordan visa for Pakistani citizens 2027 — prior visa through the Jordanian Embassy Islamabad, Petra & Dead Sea trips, documents, processing time.",
     officialSite: { label: "Jordan Ministry of Interior — e-Visa (Official)", url: "https://eservices.moi.gov.jo/" },
     facts: [
       { label: "Visa Type", value: "Tourist / Visit Visa (prior approval required)" },
@@ -198,7 +198,7 @@ export const moreVisaCountriesRaw = [
     route: "voa",
     region: "asia",
     metaDescription:
-      "Maldives visa for Pakistani citizens 2026 — free 30-day visa on arrival, IMUGA traveller declaration, resort booking & return ticket rules, honeymoon tips.",
+      "Maldives visa for Pakistani citizens 2027 — free 30-day visa on arrival, IMUGA traveller declaration, resort booking & return ticket rules, honeymoon tips.",
     officialSite: { label: "Maldives Immigration (Official)", url: "https://immigration.gov.mv/" },
     facts: [
       { label: "Visa Type", value: "Tourist Visa on Arrival — free of charge" },
@@ -225,7 +225,7 @@ export const moreVisaCountriesRaw = [
     route: "evisa",
     region: "asia",
     metaDescription:
-      "Bhutan visa for Pakistani citizens 2026 — online visa, Sustainable Development Fee (SDF), licensed tour operator, flights via Kathmandu, documents.",
+      "Bhutan visa for Pakistani citizens 2027 — online visa, Sustainable Development Fee (SDF), licensed tour operator, flights via Kathmandu, documents.",
     officialSite: { label: "Department of Immigration Bhutan — Visit Bhutan (Official)", url: "https://visit.doi.gov.bt/" },
     facts: [
       { label: "Visa Type", value: "Tourist Visa (online)" },
@@ -252,7 +252,7 @@ export const moreVisaCountriesRaw = [
     route: "evisa",
     region: "europe",
     metaDescription:
-      "Georgia visa for Pakistani citizens 2026 — Georgia e-visa, visa-free entry with a valid US/UK/Schengen visa, Tbilisi & Batumi trips, documents.",
+      "Georgia visa for Pakistani citizens 2027 — Georgia e-visa, visa-free entry with a valid US/UK/Schengen visa, Tbilisi & Batumi trips, documents.",
     officialSite: { label: "Georgia e-Visa Portal (Official)", url: "https://www.evisa.gov.ge/" },
     facts: [
       { label: "Visa Type", value: "e-Visa (tourism / business visit)" },
@@ -280,7 +280,7 @@ export const moreVisaCountriesRaw = [
     route: "embassy",
     region: "europe",
     metaDescription:
-      "Serbia visa for Pakistani citizens 2026 — embassy visa from Islamabad or visa-free with a valid Schengen, UK or US visa. Documents & processing time.",
+      "Serbia visa for Pakistani citizens 2027 — embassy visa from Islamabad or visa-free with a valid Schengen, UK or US visa. Documents & processing time.",
     officialSite: { label: "Serbia Ministry of Foreign Affairs — Visa Regime (Official)", url: "https://www.mfa.gov.rs/en/citizens/travel-serbia/visa-regime" },
     facts: [
       { label: "Visa Type", value: "Short-stay Visa C (tourism / business)" },
@@ -309,7 +309,7 @@ export const moreVisaCountriesRaw = [
     route: "evisa",
     region: "europe",
     metaDescription:
-      "Albania visa for Pakistani citizens 2026 — visa-free with a used multiple-entry Schengen, UK or US visa, or e-visa via e-Albania. Rules & documents.",
+      "Albania visa for Pakistani citizens 2027 — visa-free with a used multiple-entry Schengen, UK or US visa, or e-visa via e-Albania. Rules & documents.",
     officialSite: { label: "Albania Ministry for Europe & Foreign Affairs (Official)", url: "https://punetejashtme.gov.al/en/" },
     facts: [
       { label: "Visa Type", value: "Short-stay Visa C (e-visa through e-Albania)" },
@@ -336,7 +336,7 @@ export const moreVisaCountriesRaw = [
     route: "embassy",
     region: "europe",
     metaDescription:
-      "Russia visa for Pakistani citizens 2026 — tourist & business visa via the Russian Embassy Islamabad, invitation (voucher), documents & processing time.",
+      "Russia visa for Pakistani citizens 2027 — tourist & business visa via the Russian Embassy Islamabad, invitation (voucher), documents & processing time.",
     officialSite: { label: "Embassy of the Russian Federation in Pakistan", url: "https://pakistan.mid.ru/en/" },
     facts: [
       { label: "Visa Type", value: "Tourist Visa (with invitation / voucher) or Business Visa" },
@@ -365,7 +365,7 @@ export const moreVisaCountriesRaw = [
     route: "voa",
     region: "africa",
     metaDescription:
-      "Rwanda visa for Pakistani citizens 2026 — visa on arrival or e-visa via Irembo, 30-day tourist visa, gorilla trekking trips, yellow fever & documents.",
+      "Rwanda visa for Pakistani citizens 2027 — visa on arrival or e-visa via Irembo, 30-day tourist visa, gorilla trekking trips, yellow fever & documents.",
     officialSite: { label: "Rwanda Directorate General of Immigration (Official)", url: "https://www.migration.gov.rw/" },
     facts: [
       { label: "Visa Type", value: "Tourist Visa — on arrival or online in advance (Irembo)" },
@@ -391,7 +391,7 @@ export const moreVisaCountriesRaw = [
     route: "visafree",
     region: "africa",
     metaDescription:
-      "Seychelles visa for Pakistani citizens 2026 — no visa required, Visitor's Permit on arrival, mandatory online Travel Authorisation, hotel & funds rules.",
+      "Seychelles visa for Pakistani citizens 2027 — no visa required, Visitor's Permit on arrival, mandatory online Travel Authorisation, hotel & funds rules.",
     officialSite: { label: "Seychelles Travel Authorisation (Official)", url: "https://seychelles.govtas.com/" },
     facts: [
       { label: "Visa Type", value: "No visa required — Visitor's Permit issued on arrival" },
@@ -417,7 +417,7 @@ export const moreVisaCountriesRaw = [
     route: "embassy",
     region: "africa",
     metaDescription:
-      "Tunisia visa for Pakistani citizens 2026 — tourist & business visa via the Tunisian Embassy Islamabad, documents, processing time & travel tips.",
+      "Tunisia visa for Pakistani citizens 2027 — tourist & business visa via the Tunisian Embassy Islamabad, documents, processing time & travel tips.",
     officialSite: { label: "Tunisia Ministry of Foreign Affairs (Official)", url: "https://www.diplomatie.gov.tn/en/" },
     facts: [
       { label: "Visa Type", value: "Tourist / Business Visit Visa" },
@@ -445,7 +445,7 @@ export const moreVisaCountriesRaw = [
     route: "embassy",
     region: "americas",
     metaDescription:
-      "Mexico visa for Pakistani citizens 2026 — embassy visa or visa-free entry with a valid US visa or UK/Schengen/Canada residence. Documents & tips.",
+      "Mexico visa for Pakistani citizens 2027 — embassy visa or visa-free entry with a valid US visa or UK/Schengen/Canada residence. Documents & tips.",
     officialSite: { label: "Mexican Government — Consular Information (Official)", url: "https://www.gob.mx/sre" },
     facts: [
       { label: "Visa Type", value: "Visitor Visa (tourism / business, no paid activity)" },
@@ -472,7 +472,7 @@ export const moreVisaCountriesRaw = [
     route: "embassy",
     region: "americas",
     metaDescription:
-      "Brazil visa for Pakistani citizens 2026 — visit visa (VIVIS) via the Brazilian Embassy Islamabad, documents, bank statement, processing time & tips.",
+      "Brazil visa for Pakistani citizens 2027 — visit visa (VIVIS) via the Brazilian Embassy Islamabad, documents, bank statement, processing time & tips.",
     officialSite: { label: "Brazil Consular Portal (Official)", url: "https://www.gov.br/mre/en" },
     facts: [
       { label: "Visa Type", value: "Visit Visa (tourism / business)" },
@@ -529,7 +529,7 @@ function schengen(slug, name, { meta, extraDocs = [], description, noEmbassy = f
 
 export const moreFileCountriesRaw = [
   schengen("austria-visa", "Austria", {
-    meta: "Austria Schengen visa for Pakistani citizens 2026 — Vienna & Salzburg trips, €90 fee, documents, appointment & file processing in Islamabad.",
+    meta: "Austria Schengen visa for Pakistani citizens 2027 — Vienna & Salzburg trips, €90 fee, documents, appointment & file processing in Islamabad.",
     description: [
       "Austria issues Schengen visas through its embassy in Islamabad and appointed visa centre. Vienna's palaces, Salzburg and the lakes of Hallstatt make it a popular summer and winter destination, and a common first entry for Central Europe tours.",
       "Apply to Austria only if it is your main destination (most nights) or, with equal nights, your first entry. O.S Travel & Tours prepares the complete Austrian Schengen file — application, cover letter, itinerary, reservations and insurance — and books your appointment.",
@@ -537,7 +537,7 @@ export const moreFileCountriesRaw = [
     extraDocs: ["Ski / event bookings if travelling for winter sports or a conference"],
   }),
   schengen("finland", "Finland", {
-    meta: "Finland Schengen visa for Pakistani citizens 2026 — Helsinki & Lapland trips, €90 fee, documents, appointment & visa file processing in Islamabad.",
+    meta: "Finland Schengen visa for Pakistani citizens 2027 — Helsinki & Lapland trips, €90 fee, documents, appointment & visa file processing in Islamabad.",
     description: [
       "Finland is a Schengen state; Pakistani visitors need a Type C Schengen visa for tourism, family or business visits to Helsinki, Lapland and the lake district. Finland pays close attention to the purpose of travel and the applicant's ties to Pakistan.",
       "Winter trips to Rovaniemi and the northern lights need realistic budgets — Finland is expensive, and the bank statement should reflect that. O.S Travel & Tours prepares the Finnish file, checks your finances against your itinerary and books the appointment.",
@@ -546,7 +546,7 @@ export const moreFileCountriesRaw = [
   }),
   schengen("iceland-visa", "Iceland", {
     noEmbassy: true,
-    meta: "Iceland visa for Pakistani citizens 2026 — Schengen visa via the representing embassy, northern lights trips, documents & file processing.",
+    meta: "Iceland visa for Pakistani citizens 2027 — Schengen visa via the representing embassy, northern lights trips, documents & file processing.",
     description: [
       "Iceland is part of Schengen but has no embassy in Pakistan, so Pakistani applicants lodge their Iceland Schengen visa with the Schengen country that represents Iceland for visas, through its visa centre.",
       "Reykjavík, the Golden Circle and the northern lights draw honeymooners and photographers. Because Iceland is costly and remote, a clear itinerary, car or tour bookings and strong funds matter. O.S Travel & Tours confirms the current representation and prepares the complete file.",
@@ -555,7 +555,7 @@ export const moreFileCountriesRaw = [
   }),
   schengen("estonia-visa", "Estonia", {
     noEmbassy: true,
-    meta: "Estonia Schengen visa for Pakistani citizens 2026 — Tallinn trips & business visits, representing embassy, €90 fee, documents & file processing.",
+    meta: "Estonia Schengen visa for Pakistani citizens 2027 — Tallinn trips & business visits, representing embassy, €90 fee, documents & file processing.",
     description: [
       "Estonia is a Schengen member without an embassy in Pakistan; visas for Pakistani residents are handled by the Schengen state that represents Estonia. Tallinn is a hub for tech-sector business visits and a charming medieval city break.",
       "O.S Travel & Tours confirms where your Estonian application must be lodged, prepares the business or tourist file and books your appointment.",
@@ -564,7 +564,7 @@ export const moreFileCountriesRaw = [
   }),
   schengen("latvia-visa", "Latvia", {
     noEmbassy: true,
-    meta: "Latvia Schengen visa for Pakistani citizens 2026 — Riga trips, representing embassy, €90 fee, documents & visa file processing in Islamabad.",
+    meta: "Latvia Schengen visa for Pakistani citizens 2027 — Riga trips, representing embassy, €90 fee, documents & visa file processing in Islamabad.",
     description: [
       "Latvia has no embassy in Pakistan; its Schengen visas are lodged with the representing Schengen state. Riga's Art Nouveau old town and Baltic coast make it a good-value European break, often combined with Estonia and Lithuania.",
       "If Latvia is the main stop on a Baltic tour, apply to Latvia. O.S Travel & Tours checks the representation, plans a consistent Baltic itinerary and prepares the full file.",
@@ -572,7 +572,7 @@ export const moreFileCountriesRaw = [
   }),
   schengen("lithuania-visa", "Lithuania", {
     noEmbassy: true,
-    meta: "Lithuania Schengen visa for Pakistani citizens 2026 — Vilnius trips, representing embassy, €90 fee, documents & visa file processing.",
+    meta: "Lithuania Schengen visa for Pakistani citizens 2027 — Vilnius trips, representing embassy, €90 fee, documents & visa file processing.",
     description: [
       "Lithuania is a Schengen state that is represented for visas in Pakistan by another Schengen country. Vilnius and Kaunas attract business visitors and tourists exploring the Baltics.",
       "O.S Travel & Tours confirms where the Lithuanian application is lodged and prepares the file — cover letter, itinerary, reservations and insurance.",
@@ -580,7 +580,7 @@ export const moreFileCountriesRaw = [
   }),
   schengen("slovakia-visa", "Slovakia", {
     noEmbassy: true,
-    meta: "Slovakia Schengen visa for Pakistani citizens 2026 — Bratislava & High Tatras, representing embassy, €90 fee, documents & file processing.",
+    meta: "Slovakia Schengen visa for Pakistani citizens 2027 — Bratislava & High Tatras, representing embassy, €90 fee, documents & file processing.",
     description: [
       "Slovakia's Schengen visas for Pakistani residents are lodged through the representing Schengen state. Bratislava sits an hour from Vienna, and the High Tatras offer hiking and skiing.",
       "Because Bratislava is so close to Vienna and Budapest, make sure Slovakia is genuinely your main destination before applying here. O.S Travel & Tours plans a consistent itinerary and prepares the file.",
@@ -588,7 +588,7 @@ export const moreFileCountriesRaw = [
   }),
   schengen("slovenia-visa", "Slovenia", {
     noEmbassy: true,
-    meta: "Slovenia Schengen visa for Pakistani citizens 2026 — Lake Bled & Ljubljana, representing embassy, €90 fee, documents & file processing.",
+    meta: "Slovenia Schengen visa for Pakistani citizens 2027 — Lake Bled & Ljubljana, representing embassy, €90 fee, documents & file processing.",
     description: [
       "Slovenia is a Schengen member represented for visas in Pakistan by another Schengen state. Lake Bled, Ljubljana and the Postojna caves make it a favourite for honeymoons and road trips with Croatia and Italy.",
       "O.S Travel & Tours confirms the current lodging arrangement and prepares the Slovenian file with a realistic road-trip itinerary and reservations.",
@@ -596,7 +596,7 @@ export const moreFileCountriesRaw = [
   }),
   schengen("luxembourg-visa", "Luxembourg", {
     noEmbassy: true,
-    meta: "Luxembourg Schengen visa for Pakistani citizens 2026 — business & tourist visits, representing embassy, €90 fee, documents & file processing.",
+    meta: "Luxembourg Schengen visa for Pakistani citizens 2027 — business & tourist visits, representing embassy, €90 fee, documents & file processing.",
     description: [
       "Luxembourg has no embassy in Pakistan; its Schengen visas are handled by the representing Schengen state. Most Pakistani visitors travel for banking, finance or EU-institution business, or add Luxembourg to a Benelux tour.",
       "For business trips we prepare the invitation-based file; for tourism we make sure Luxembourg really is the main destination. O.S Travel & Tours books your appointment and handles the paperwork.",
@@ -605,28 +605,28 @@ export const moreFileCountriesRaw = [
   }),
   schengen("malta-visa", "Malta", {
     noEmbassy: true,
-    meta: "Malta Schengen visa for Pakistani citizens 2026 — Valletta & Gozo, representing embassy / visa centre, €90 fee, documents & file processing.",
+    meta: "Malta Schengen visa for Pakistani citizens 2027 — Valletta & Gozo, representing embassy / visa centre, €90 fee, documents & file processing.",
     description: [
       "Malta is a Schengen and EU member. Pakistani residents lodge Malta Schengen visas through the arrangement Malta has in place for Pakistan, via its appointed visa centre or representing state.",
       "Valletta, Mdina and Gozo make Malta a compact island holiday. O.S Travel & Tours confirms the current submission channel and prepares the file — we process visit visas only, not Malta work permits.",
     ],
   }),
   schengen("croatia-visa", "Croatia", {
-    meta: "Croatia Schengen visa for Pakistani citizens 2026 — Dubrovnik & Split, €90 fee, documents, appointment & visa file processing in Islamabad.",
+    meta: "Croatia Schengen visa for Pakistani citizens 2027 — Dubrovnik & Split, €90 fee, documents, appointment & visa file processing in Islamabad.",
     description: [
       "Croatia joined the Schengen area in January 2023, so Pakistani visitors now apply for a standard Schengen visa. Dubrovnik, Split, Plitvice Lakes and the Adriatic islands are among Europe's most visited summer destinations.",
       "Summer is peak season — book appointments early and include ferry or transfer plans for island itineraries. O.S Travel & Tours prepares the Croatian file and books your appointment. (We do not process Croatian work permits.)",
     ],
   }),
   schengen("bulgaria-visa", "Bulgaria", {
-    meta: "Bulgaria Schengen visa for Pakistani citizens 2026 — full Schengen member since 2025, €90 fee, documents & visa file processing in Islamabad.",
+    meta: "Bulgaria Schengen visa for Pakistani citizens 2027 — full Schengen member since 2025, €90 fee, documents & visa file processing in Islamabad.",
     description: [
       "Bulgaria became a full Schengen member in January 2025, so the Schengen visa now applies to Bulgaria and a Bulgarian Schengen visa is valid across the area. Sofia, Plovdiv and the Black Sea coast are good-value destinations.",
       "Bulgaria's embassy in Islamabad handles visa applications. O.S Travel & Tours prepares the full file, books the appointment and advises on the itinerary.",
     ],
   }),
   schengen("romania-visa", "Romania", {
-    meta: "Romania Schengen visa for Pakistani citizens 2026 — full Schengen member since 2025, Bucharest & Transylvania, documents & file processing.",
+    meta: "Romania Schengen visa for Pakistani citizens 2027 — full Schengen member since 2025, Bucharest & Transylvania, documents & file processing.",
     description: [
       "Romania joined the Schengen area in full in January 2025. Pakistani travellers now apply for a Schengen visa for Bucharest, Transylvania and the Carpathians, and the visa is valid across the Schengen area.",
       "The Romanian Embassy in Islamabad accepts visa applications. O.S Travel & Tours prepares tourist and business-visit files — we do not arrange Romanian work permits or job offers.",
@@ -634,7 +634,7 @@ export const moreFileCountriesRaw = [
   }),
   schengen("liechtenstein-visa", "Liechtenstein", {
     noEmbassy: true,
-    meta: "Liechtenstein visa for Pakistani citizens 2026 — Schengen visa handled by Switzerland, documents, Vaduz trips & visa file processing.",
+    meta: "Liechtenstein visa for Pakistani citizens 2027 — Schengen visa handled by Switzerland, documents, Vaduz trips & visa file processing.",
     description: [
       "Liechtenstein is a Schengen member without an embassy in Pakistan; its visa applications are handled through Switzerland's representation. Most visitors see Vaduz as part of a Swiss or Austrian itinerary.",
       "If Liechtenstein is only a day trip, apply to Switzerland or Austria instead. O.S Travel & Tours advises on the correct country and prepares the file.",
@@ -644,7 +644,7 @@ export const moreFileCountriesRaw = [
     slug: "ireland-visa",
     name: "Ireland",
     metaDescription:
-      "Ireland visit visa for Pakistani citizens 2026 — short-stay 'C' visa, AVATS online form, documents, bank statement, processing & file preparation.",
+      "Ireland visit visa for Pakistani citizens 2027 — short-stay 'C' visa, AVATS online form, documents, bank statement, processing & file preparation.",
     officialSite: { label: "Irish Immigration Service — Visit Visas (Official)", url: "https://www.irishimmigration.ie/coming-to-visit-ireland/" },
     facts: [
       { label: "Visa Type", value: "Short Stay 'C' Visa (tourist / family / business visit)" },
@@ -673,7 +673,7 @@ export const moreFileCountriesRaw = [
     slug: "cyprus-visa",
     name: "Cyprus",
     metaDescription:
-      "Cyprus visa for Pakistani citizens 2026 — national visa, entry with a valid Schengen visa, documents, Limassol & Larnaca trips, file processing.",
+      "Cyprus visa for Pakistani citizens 2027 — national visa, entry with a valid Schengen visa, documents, Limassol & Larnaca trips, file processing.",
     officialSite: { label: "Cyprus Ministry of Foreign Affairs — Visas (Official)", url: "https://mfa.gov.cy/" },
     facts: [
       { label: "Visa Type", value: "Cyprus national short-stay visa (EU member, not yet in Schengen)" },

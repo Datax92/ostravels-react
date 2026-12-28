@@ -156,7 +156,7 @@ const dropboxCountries = [
 function withLivePrice(card) {
   const entry = osPrices[card.slug];
   if (!entry) return card;
-  return { ...card, price: entry.price, pricePeriod: `${entry.currency} / ${entry.options ? "From" : "Visa"}` };
+  return { ...card, price: entry.price, pricePeriod: `${entry.currency} / ${entry.options && !entry.singlePrice ? "From" : "Visa"}` };
 }
 
 // File-processing cards built from the shared country metadata.

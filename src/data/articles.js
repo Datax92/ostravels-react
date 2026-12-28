@@ -10,7 +10,7 @@
 // ============================================================================
 
 import { site } from "./site.js";
-import { formatPrice, PRICES_UPDATED } from "./pricing.js";
+import { formatPrice, PRICE_YEAR } from "./pricing.js";
 import { countryDirectory, guidePath, consultantPath } from "./countryDirectory.js";
 import { routeOf, ROUTE_LABEL, byKeys, byRoute } from "./countryRoutes.js";
 import { pilgrimagePages } from "./pilgrimage.js";
@@ -20,7 +20,7 @@ import { rejectionPages } from "./rejectionGuide.js";
 import { rejectionPagesUrdu } from "./rejectionGuideUrdu.js";
 import { umrahPagesUrdu } from "./umrahUrdu.js";
 
-const YEAR = PRICES_UPDATED.split(" ")[1];
+const YEAR = PRICE_YEAR;
 const WA = site.phones[1];
 const IMG = "https://ostravels.com/img/og-cover.jpg";
 
@@ -30,7 +30,7 @@ const fact = (entry, re) => {
 };
 const priceOf = (e) => {
   const p = e.data.priceEntry;
-  return p ? `${p.options ? "from " : ""}${formatPrice(p.price, p.currency)}` : "price on request";
+  return p ? `${p.options && !p.singlePrice ? "from " : ""}${formatPrice(p.price, p.currency)}` : "price on request";
 };
 const short = (s, n = 60) => (s && s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s);
 

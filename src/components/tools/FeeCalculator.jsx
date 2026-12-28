@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { toolCountries } from "../../data/toolCountries.generated";
-import { formatPrice, PRICES_UPDATED } from "../../data/pricing";
+import { formatPrice, PRICE_YEAR } from "../../data/pricing";
 import { site } from "../../data/site";
 import CountrySelect from "./CountrySelect";
 
@@ -49,7 +49,7 @@ export default function FeeCalculator() {
             <li><span>Per traveller</span><strong>{formatPrice(chosen.price, p.currency)}</strong></li>
             <li><span>Visa type</span><strong>{c.routeLabel}</strong></li>
             {c.processing && <li><span>Processing time</span><strong>{c.processing}</strong></li>}
-            <li><span>Price list</span><strong>{PRICES_UPDATED}</strong></li>
+            <li><span>Price list</span><strong>{PRICE_YEAR}</strong></li>
           </ul>
           {p.note && <p className="tool__note">{p.note}</p>}
           <div className="tool__actions">

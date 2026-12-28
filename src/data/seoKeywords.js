@@ -69,7 +69,7 @@ export function visaCountryKeywords(countryName) {
     `Best ${countryName} Visa Agent Islamabad`,
     `${countryName} eVisa Pakistan`,
     `${countryName} Visa for Pakistani`,
-    `${countryName} Visa Price in Pakistan 2026`,
+    `${countryName} Visa Price in Pakistan 2027`,
     `Best Travel Agency for ${countryName} Visa`,
     ...baseKeywords,
   ];
@@ -108,7 +108,7 @@ export const hotelKeywords = [
 export const bottomKeywordLine = [
   "Cheap Flights Islamabad",
   "Visa Consultant Blue Area",
-  "Umrah Packages 2026",
+  "Umrah Packages 2027",
   "Best Travel Agency Pakistan",
   "Travel Insurance Online",
   "Hajj Services",

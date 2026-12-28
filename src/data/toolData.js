@@ -45,7 +45,7 @@ export const toolCountries = countryDirectory
       routeLabel: ROUTE_LABEL[route],
       region: REGION_BY_KEY[e.key] || "Europe",
       priceEntry: d.priceEntry || null,
-      priceText: d.priceEntry ? `${d.priceEntry.options ? "from " : ""}${formatPrice(d.priceEntry.price, d.priceEntry.currency)}` : "On request",
+      priceText: d.priceEntry ? `${d.priceEntry.options && !d.priceEntry.singlePrice ? "from " : ""}${formatPrice(d.priceEntry.price, d.priceEntry.currency)}` : "On request",
       processing,
       processingDays: processingDays(processing),
       requirements: d.requirements || [],

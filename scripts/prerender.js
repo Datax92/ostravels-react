@@ -12,7 +12,7 @@ import { site } from "../src/data/site.js";
 import { countryDirectory, guidePath, consultantPath } from "../src/data/countryDirectory.js";
 import { consultantContent } from "../src/data/consultantContent.js";
 import { guideContent, contentToHtml, sectionsToHtml } from "../src/data/landingContent.js";
-import { countryMetaDescription, formatPrice, PRICES_UPDATED, PRICES_UPDATED_ISO } from "../src/data/pricing.js";
+import { countryMetaDescription, formatPrice, PRICES_UPDATED, PRICE_YEAR, PRICES_UPDATED_ISO } from "../src/data/pricing.js";
 import { countryMeta, defaultMeta } from "../src/data/fileProcessingMeta.js";
 import { brandTitle, clampDescription, visaPageTitle, filePageTitle, visaFeeHeading } from "../src/data/seoText.js";
 import { countryDetails, schengenFacts, schengenSteps, schengenRefusalReasons } from "../src/data/fileProcessingDetails.js";
@@ -34,13 +34,13 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const link = (href, label) => `<a href="${href}">${esc(label)}</a>`;
 const ul = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
 const table = (rows) => `<table>${rows.map(([l, v]) => `<tr><th>${esc(l)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`;
-const priceOf = (c) => (c.priceEntry ? `${c.priceEntry.options ? "From " : ""}${formatPrice(c.priceEntry.price, c.priceEntry.currency)}` : "On request");
+const priceOf = (c) => (c.priceEntry ? `${c.priceEntry.options && !c.priceEntry.singlePrice ? "From " : ""}${formatPrice(c.priceEntry.price, c.priceEntry.currency)}` : "On request");
 
 // Internal-link block added to every prerendered page (crawl paths + context).
 const SITE_LINKS = `<nav aria-label="Site sections"><h2>Explore O.S Travel &amp; Tours</h2>${ul([
   link("/visa/", "Visa Services"),
   link("/schengen-visa-file-processing/", "Visa File Processing (Schengen, UK, USA, Canada)"),
-  link("/visa-guides/", `Visa Price List ${PRICES_UPDATED}`),
+  link("/visa-guides/", `Visa Price List ${PRICE_YEAR}`),
   link("/visa-consultant-in-islamabad/", "Visa Consultants in Islamabad by Country"),
   link("/tools/", "Free Travel Tools (Visa Fee Calculator, Schengen 90/180)"),
   link("/travel-assistant/", "Your Own Travel Assistant — ask about visas, Umrah & tickets"),
@@ -86,7 +86,7 @@ function countryHtml(country, kind = "visa") {
   const p = country.priceEntry;
   if (p) {
     const rows = p.options ? p.options.map((o) => [o.label, formatPrice(o.price, p.currency)]) : [[p.label, formatPrice(p.price, p.currency)]];
-    h += `<h2>${esc(kind === "file" ? `${country.name} Visa File Processing Fee (${PRICES_UPDATED})` : visaFeeHeading(country.name, PRICES_UPDATED))}</h2><table>${rows.map(([l, v]) => `<tr><th>${esc(l)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`;
+    h += `<h2>${esc(kind === "file" ? `${country.name} Visa File Processing Fee (${PRICE_YEAR})` : visaFeeHeading(country.name, PRICE_YEAR))}</h2><table>${rows.map(([l, v]) => `<tr><th>${esc(l)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`;
     if (p.note) h += `<p>${esc(p.note)}</p>`;
   }
   h += `<h2>Overview</h2>${country.description.map((d) => `<p>${esc(d)}</p>`).join("")}`;
@@ -95,12 +95,13 @@ function countryHtml(country, kind = "visa") {
   if (kind === "file") h += fileDetailsHtml(country);
   h += `<h2>${esc(country.name)} Visa — Frequently Asked Questions</h2>`;
   for (const f of countryFaqs(country, { isFile: kind === "file", route: routeFor(country) })) h += `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`;
-  h += `<h2>Why Apply Through O.S Travel &amp; Tours</h2><p>Our visa desk in Blue Area, Islamabad reviews every ${esc(country.name)} file before submission, prepares the cover letter, itinerary and reservations, and keeps you updated on WhatsApp. We are licensed by the Department of Tourist Services, Government of Pakistan.</p>`;
+  h += `<h2>Why Apply Through O.S Travel &amp; Tours</h2>${country.whyUs ? country.whyUs.map((x) => `<p>${esc(x)}</p>`).join("") : `<p>Our visa desk in Blue Area, Islamabad reviews every ${esc(country.name)} file before submission, prepares the cover letter, itinerary and reservations, and keeps you updated on WhatsApp. We are licensed by the Department of Tourist Services, Government of Pakistan.</p>`}`;
+  if (country.letter) h += `<h2>${esc(country.letter.h2)}</h2><p>${esc(country.letter.text)}</p><figure><a href="${country.letter.image}"><img src="${country.letter.thumb}" alt="${esc(country.letter.alt)}" width="${country.letter.width}" height="${country.letter.height}" loading="lazy" /></a><figcaption>${esc(country.letter.caption)}</figcaption></figure>`;
   if (country.officialSite) h += `<p>Official source: <a href="${esc(country.officialSite.url)}" rel="noopener nofollow">${esc(country.officialSite.label)}</a></p>`;
   const dir = directoryEntryForName(country.name);
   const related = [];
   if (dir) related.push(link(guidePath(dir.key), `${dir.name} visa requirements for Pakistani citizens`), link(consultantPath(dir.key), `${dir.name} visa consultant in Islamabad`), ...postsForCountry(dir.key).map((p) => link(p.path, p.label)));
-  related.push(link("/visa-guides/", `Visa price list ${PRICES_UPDATED}`), link("/contact/", "Book a consultation"));
+  related.push(link("/visa-guides/", `Visa price list ${PRICE_YEAR}`), link("/contact/", "Book a consultation"));
   if (kind === "file") related.push(link("/blog/schengen-visa-guide-pakistan/", "Complete Schengen visa guide for Pakistanis"), link("/blog/visa-file-processing-explained/", "How visa file processing works"));
   h += `<h2>Related Pages</h2>${ul(related)}`;
   return h;
@@ -135,7 +136,7 @@ function blogHtml(post) {
   }
   const apply = serviceLinksForPost(post);
   if (apply.length) h += `<h2>Apply With O.S Travel &amp; Tours</h2>${ul(apply.map((l) => link(l.path, l.label)))}`;
-  h += `<p>${link("/visa-guides/", `Visa price list ${PRICES_UPDATED}`)} · ${link("/blog/", "More travel guides")}</p>`;
+  h += `<p>${link("/visa-guides/", `Visa price list ${PRICE_YEAR}`)} · ${link("/blog/", "More travel guides")}</p>`;
   return h;
 }
 
@@ -197,7 +198,7 @@ const routes = [
   {
     path: "/visa/",
     title: "Best Visa Services Islamabad — All Countries | O.S Travel & Tours",
-    description: "Best visa services for Pakistanis — Malaysia, Thailand, Japan, Bahrain, Kenya, Saudi Arabia, China & 30+ more. Visa price list 2026 & document prep in Islamabad.",
+    description: "Best visa services for Pakistanis — Malaysia, Thailand, Japan, Bahrain, Kenya, Saudi Arabia, China & 30+ more. Visa price list 2027 & document prep in Islamabad.",
     image: `${SITE_URL}/img/og-cover.jpg`,
     priority: "0.95",
     changefreq: "weekly",
@@ -324,9 +325,9 @@ const servicesHtml = `<h2>Our Travel Services</h2>${ul([
 ])}`;
 
 const coreContent = {
-  "/": `<p>${esc(site.description)}</p>${servicesHtml}<h2>Popular Visa Destinations & Prices (${PRICES_UPDATED})</h2>${visaList}<h2>Visa File Processing</h2>${fileList}<h2>Why Choose O.S Travel &amp; Tours</h2>${ul(["Licensed by the Department of Tourist Services (DTS), Government of Pakistan", `${site.stats[0].value} years of experience and ${site.stats[1].value} happy clients`, "Authorized visa drop box for Malaysia, Thailand, Indonesia and Vietnam", "Office in Blue Area, Islamabad with nationwide WhatsApp support"])}<h2>What Our Clients Say</h2>${testimonials}${contactBlock}`,
+  "/": `<p>${esc(site.description)}</p>${servicesHtml}<h2>Popular Visa Destinations & Prices (${PRICE_YEAR})</h2>${visaList}<h2>Visa File Processing</h2>${fileList}<h2>Why Choose O.S Travel &amp; Tours</h2>${ul(["Licensed by the Department of Tourist Services (DTS), Government of Pakistan", `${site.stats[0].value} years of experience and ${site.stats[1].value} happy clients`, "Authorized visa drop box for Malaysia, Thailand, Indonesia and Vietnam", "Office in Blue Area, Islamabad with nationwide WhatsApp support"])}<h2>What Our Clients Say</h2>${testimonials}${contactBlock}`,
   "/about/": `<h2>Our Mission</h2><p>${esc(site.about.mission)}</p><h2>Our Vision</h2><p>${esc(site.about.vision)}</p><h2>Visa Services</h2><p>${esc(site.about.visaServices)}</p><h2>Serving All of Pakistan</h2><p>${esc(site.about.reach)}</p>${servicesHtml}${contactBlock}`,
-  "/visa/": `<p>Complete visa assistance — document preparation, application filing and embassy / drop-box submission — for Pakistani passport holders. Current prices (${PRICES_UPDATED}):</p><h2>Visa Services by Country</h2>${visaList}<h2>Visa File Processing</h2>${fileList}${contactBlock}`,
+  "/visa/": `<p>Complete visa assistance — document preparation, application filing and embassy / drop-box submission — for Pakistani passport holders. Current prices (${PRICE_YEAR}):</p><h2>Visa Services by Country</h2>${visaList}<h2>Visa File Processing</h2>${fileList}${contactBlock}`,
   "/schengen-visa-file-processing/": `<p>Complete visa file preparation for Schengen countries and the UK, USA, Canada, Australia and New Zealand: application forms, cover letter, itinerary, flight and hotel reservations, insurance and appointment booking.</p><h2>Countries We Process</h2>${fileList}<h2>Schengen Visa Key Rules</h2>${table(schengenFacts.map((f) => [f.label, f.value]))}<h2>How It Works</h2><ol>${schengenSteps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${contactBlock}`,
   "/air-ticketing/": `<p>Book domestic and international flights from Islamabad, Lahore, Karachi, Peshawar, Sialkot and Multan. Send your route, dates and passengers through our booking form and receive live fares on WhatsApp.</p><h2>Airlines We Book</h2>${ul(["PIA", "Emirates", "Qatar Airways", "Etihad Airways", "Turkish Airlines", "Saudia", "flydubai", "Airblue", "Serene Air", "Fly Jinnah"])}<h2>Popular Routes</h2>${ul(["Islamabad to Dubai", "Islamabad to Jeddah (Umrah)", "Islamabad to London", "Lahore to Doha", "Karachi to Riyadh", "Islamabad to Kuala Lumpur"])}<h2>Why Book With Us</h2>${ul(["Fare comparison across all major airlines", "Umrah and group fares", "Date changes, re-issues and refunds handled for you", "Partner flight search on BookMyFlight.pk"])}${contactBlock}${sectionsToHtml(ticketingGuide)}`,
   "/travel-insurance/": `<p>Travel insurance for Pakistani travellers — Schengen-compliant policies with at least €30,000 medical cover accepted by European embassies, plus worldwide plans for Umrah, family and student trips.</p><h2>What Travel Insurance Covers</h2>${ul(["Emergency medical treatment and hospitalisation", "Medical evacuation and repatriation", "Trip cancellation and interruption", "Lost baggage and passport", "Personal liability"])}<h2>Who Needs It</h2><p>Travel insurance is mandatory for Schengen visa applications and strongly recommended for every international trip.</p>${contactBlock}${sectionsToHtml(insuranceGuide)}`,
@@ -345,8 +346,8 @@ for (const r of routes) {
 // Visa guides hub + price list
 routes.push({
   path: "/visa-guides/",
-  title: `Visa Price List ${PRICES_UPDATED} for Pakistani Citizens | O.S Travel & Tours`,
-  description: `Visa price list ${PRICES_UPDATED} for Pakistani passport holders — ${countryDirectory.length} countries incl. Malaysia, Thailand, Japan, Bahrain, Kenya, UK, USA & Schengen.`,
+  title: `Visa Price List ${PRICE_YEAR} for Pakistani Citizens | O.S Travel & Tours`,
+  description: `Visa price list ${PRICE_YEAR} for Pakistani passport holders — ${countryDirectory.length} countries incl. Malaysia, Thailand, Japan, Bahrain, Kenya, UK, USA & Schengen.`,
   image: `${SITE_URL}/img/og-cover.jpg`,
   priority: "0.90",
   changefreq: "weekly",
@@ -356,7 +357,7 @@ routes.push({
     countryDirectory
       .map((c) => {
         const p = c.data.priceEntry;
-        const price = p ? `${p.options ? "From " : ""}${formatPrice(p.price, p.currency)}` : "On request";
+        const price = p ? `${p.options && !p.singlePrice ? "From " : ""}${formatPrice(p.price, p.currency)}` : "On request";
         return `<tr><td><a href="${c.servicePath}">${esc(c.name)} Visa</a></td><td>${esc(price)}</td><td><a href="${guidePath(c.key)}">${esc(c.name)} visa for Pakistani</a> · <a href="${consultantPath(c.key)}">${esc(c.name)} visa consultant</a></td></tr>`;
       })
       .join("") +

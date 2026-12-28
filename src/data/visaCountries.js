@@ -88,7 +88,7 @@ function extractOverview(metaDescription) {
 export const visaCountryCards = allVisaRaw.map((c) => {
   const entry = osPrices[c.slug];
   const { price, pricePeriod } = entry
-    ? { price: entry.price, pricePeriod: `${entry.currency} / ${entry.options ? "From" : "Visa"}` }
+    ? { price: entry.price, pricePeriod: `${entry.currency} / ${entry.options && !entry.singlePrice ? "From" : "Visa"}` }
     : extractPrice(c.facts);
   return {
     slug: c.slug,
