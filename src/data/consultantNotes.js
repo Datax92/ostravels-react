@@ -23,7 +23,7 @@ export const consultantNotes = {
   bhutan: { airport: "Paro International Airport", currency: "Bhutanese Ngultrum (BTN)", tip: "Bhutan charges a daily Sustainable Development Fee on top of the visa — budget for it when planning the length of stay." },
   // ── Central Asia & Caucasus ──
   kazakhstan: { airport: "Almaty or Astana", currency: "Kazakhstani Tenge (KZT)", tip: "Kazakhstan visit visas usually need an invitation arranged by a Kazakh host or tour company — sort it out before booking flights." },
-  azerbaijan: { airport: "Heydar Aliyev International Airport, Baku", currency: "Azerbaijani Manat (AZN)", tip: "Apply for the ASAN e-Visa only on the official government portal; approvals typically arrive within a few working days." },
+  azerbaijan: { airport: "Heydar Aliyev International Airport, Baku", currency: "Azerbaijani Manat (AZN)", tip: "Apply for the ASAN e-Visa only on the official government portal; approvals typically arrive within 3 working days." },
   tajikistan: { airport: "Dushanbe International Airport", currency: "Tajikistani Somoni (TJS)", tip: "Travelling the Pamir Highway? Add the GBAO permit when applying for the Tajikistan e-Visa." },
   kyrgyzstan: { airport: "Manas International Airport, Bishkek", currency: "Kyrgyzstani Som (KGS)", tip: "Apply for the Kyrgyzstan e-Visa on the official government portal and carry the printed approval." },
   uzbekistan: { airport: "Tashkent International Airport", currency: "Uzbekistani Som (UZS)", tip: "Most visitors combine Tashkent, Samarkand and Bukhara — list a hotel for every city, because the visa is issued for the dates and plan you give." },

@@ -345,7 +345,7 @@ function hubs() {
         },
       ],
       faqs: [
-        { question: "Which Central Asian country is easiest for Pakistanis?", answer: "Azerbaijan. Its e-visa needs few documents and usually takes three to five working days. Georgia also offers an e-visa, and is visa-free if you hold a valid US, UK or Schengen visa." },
+        { question: "Which Central Asian country is easiest for Pakistanis?", answer: "Azerbaijan. Its e-visa needs few documents and usually takes 3 working days. Georgia also offers an e-visa, and is visa-free if you hold a valid US, UK or Schengen visa." },
         { question: "Does Kazakhstan give Pakistanis an e-visa?", answer: "No. A Kazakhstan visa for Pakistanis needs an invitation (visa support) and is issued by the Embassy of Kazakhstan in Islamabad." },
       ],
     },

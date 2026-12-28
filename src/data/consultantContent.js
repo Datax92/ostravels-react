@@ -201,6 +201,7 @@ function purposes(entry, kind) {
     { label: "Visiting family or friends", value: `Visit visa supported by an invitation letter and your host's ID / residence proof in ${n}.` },
     { label: "Business meetings / exhibitions", value: `Business visit visa with an invitation from the ${n} company or event organiser and a cover letter from your employer or chamber.` },
   ];
+  if (entry.data.minimalDocs) rows[0].value = `${n} tourist e-visa${stay ? ` — stay: ${lowerFirst(stay)}` : ""}. Only your passport, a picture and your CNIC are needed.`;
   if (kind === "arrival") rows[0].value = `No visa in advance — show the return ticket, hotel booking and funds on arrival${stay ? ` (stay ${lowerFirst(stay)})` : ""}.`;
   return rows;
 }
@@ -208,6 +209,7 @@ function purposes(entry, kind) {
 function profiles(entry, kind) {
   const n = entry.name;
   const light = kind === "online" || kind === "arrival";
+  if (entry.data.minimalDocs) return [{ label: "All applicants", value: "Passport, picture and CNIC. No bank statement, job letter or bookings are needed for the e-visa." }];
   return [
     { label: "Salaried employee", value: light ? "Passport, CNIC and a short bank statement are usually enough; we check the statement covers the trip." : `Employment letter, leave approval, 3–6 salary slips and a statement where the salary credits are visible — the core of a ${n} file.` },
     { label: "Business owner", value: light ? "Business card or NTN is helpful but rarely required; funds and booking proof matter more." : "NTN, tax returns, business bank statement and registration documents — consistency between them is what we check." },
@@ -219,7 +221,7 @@ function profiles(entry, kind) {
 function refusals(entry, kind) {
   const n = entry.name;
   const base = baseRefusals(entry, kind);
-  if (kind === "arrival") return base;
+  if (kind === "arrival" || entry.data.minimalDocs) return base;
   // Our visa desk's experience first, then the technical mistakes.
   if (isStrictVisa(entry)) return [...strictRefusals(n), ...base.slice(2)];
   if (isAsianVisa(entry)) return [...asianRefusals(n), ...base.slice(0, 2)];

@@ -256,7 +256,7 @@ export function pilgrimagePages() {
             rows: [
               ["Dubai", "3–4", "UAE visit visa through a sponsor", "Approvals have been uncertain in 2026; get it before you buy the ticket"],
               ["Istanbul", "4–5", "Türkiye sticker visa, or e-visa with a valid US, UK, Irish or Schengen visa", "Start four weeks earlier than for Umrah alone"],
-              ["Baku", "3–4", "ASAN e-visa, about 3–5 working days", "The easiest visa of the four, but flights need a connection"],
+              ["Baku", "3–4", "ASAN e-visa, 3 working days", "The easiest visa of the four, but flights need a connection"],
               ["Doha", "2–3", "Qatar entry through the Hayya platform", "Confirm current rules with the airline"],
             ],
           },
@@ -291,7 +291,7 @@ export function pilgrimagePages() {
       ],
       faqs: [
         { question: "Can I visit Dubai after Umrah on the same ticket?", answer: "Yes, on a multi-city or stopover fare, if you hold a UAE visa. An Umrah visa does not let you leave the airport in Dubai." },
-        { question: "Which Umrah plus trip is easiest from Pakistan?", answer: "Baku has the simplest visa, because it is issued online in a few working days. Türkiye is easy only for people who already hold a US, UK, Irish or Schengen visa." },
+        { question: "Which Umrah plus trip is easiest from Pakistan?", answer: "Baku has the simplest visa, because it is issued online in 3 working days. Türkiye is easy only for people who already hold a US, UK, Irish or Schengen visa." },
         { question: "Does Umrah plus cost much more?", answer: "The flight difference can be small. The real cost is the extra visa, hotel nights and daily spending. We price both versions so you can compare." },
       ],
       related: [

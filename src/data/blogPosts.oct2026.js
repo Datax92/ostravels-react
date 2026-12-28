@@ -62,7 +62,7 @@ export const october2026Posts = [
       {
         type: "list",
         items: [
-          `Azerbaijan e-Visa — ${p("azerbaijan-visa", 0)} | urgent (about 4 hours) — ${p("azerbaijan-visa", 1)}`,
+          `Azerbaijan e-Visa — ${p("azerbaijan-visa", 0)} | urgent (3 working hours) — ${p("azerbaijan-visa", 1)}`,
           `Kazakhstan visa — ${p("kazakhstan")}`,
           `Tajikistan sticker visa — 30 days single ${p("tajikistan-visa", 0)} | 30 days multiple ${p("tajikistan-visa", 1)} | 3 months single ${p("tajikistan-visa", 2)} | 3 months multiple ${p("tajikistan-visa", 3)}`,
           `Uzbekistan sticker visa (30 days) — ${p("uzbekistan-visa")}`,

@@ -107,12 +107,12 @@ export const osPrices = {
 
   // ── Central Asia & Caucasus ─────────────────────────────────────────────
   "azerbaijan-visa": {
-    price: 14000,
+    price: 13000,
     currency: "PKR",
     label: "Azerbaijan e-Visa",
     options: [
-      { label: "Azerbaijan e-Visa (3 working days)", price: 14000 },
-      { label: "Azerbaijan Urgent e-Visa (about 4 hours)", price: 30000 },
+      { label: "Azerbaijan e-Visa (3 working days)", price: 13000 },
+      { label: "Azerbaijan Urgent e-Visa (3 working hours)", price: 26000 },
     ],
   },
   kazakhstan: { price: 25000, currency: "PKR", label: "Kazakhstan Visa" },

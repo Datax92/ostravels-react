@@ -90,11 +90,11 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
           },
           {
             question: `${n} e visa for Pakistani — who can apply?`,
-            answer: `Pakistani passport holders travelling for tourism, a family visit or a short business trip, with a passport valid for at least 6 months, funds, a return ticket and accommodation. Any extra condition for ${n} is explained in the overview on this page.${processing ? ` Processing: ${processing}.` : ""}`,
+            answer: `Pakistani passport holders travelling for tourism, a family visit or a short business trip, with ${country.minimalDocs ? "a valid passport, a picture and a CNIC" : "a passport valid for at least 6 months, funds, a return ticket and accommodation"}. Any extra condition for ${n} is explained in the overview on this page.${processing ? ` Processing: ${processing}.` : ""}`,
           },
           {
             question: `${n} e visa apply online for Pakistani`,
-            answer: `Send scanned copies of your passport, photo, CNIC, bank statement and bookings to O.S Travel & Tours on WhatsApp or email. We check them, fill the official ${n} e-visa application and send you the approved e-visa to print. You don't need to visit our office.`,
+            answer: `Send scanned copies of your ${country.minimalDocs ? "passport, picture and CNIC" : "passport, photo, CNIC, bank statement and bookings"} to O.S Travel & Tours on WhatsApp or email. We check them, fill the official ${n} e-visa application and send you the approved e-visa to print. You don't need to visit our office.`,
           },
         ]
       : [
@@ -119,7 +119,7 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
       question: `${n} visit visa requirements from Pakistan`,
       answer: `Main requirements: ${(country.requirements || [])
         .slice(0, 8)
-        .join("; ")}. Exact documents depend on whether you are employed, self-employed, a student or visiting family.`,
+        .join("; ")}.${country.minimalDocs ? " No other documents are needed." : " Exact documents depend on whether you are employed, self-employed, a student or visiting family."}`,
     },
     !noAdvance && {
       question: online || sponsored ? `${n} visa agent in Islamabad` : `${n} visa appointment Pakistan`,
@@ -129,7 +129,7 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
     },
     !noAdvance && {
       question: `${n} visit visa ratio from Pakistan ${YEAR}`,
-      answer: `${stats ? `In ${STATS_YEAR}, ${n} received ${stats.applications.toLocaleString("en-US")} Schengen visa applications in Pakistan and refused ${stats.refused}% of them, according to European Commission statistics. ` : isSchengen ? "The European Commission publishes Schengen refusal statistics once a year; there is no official live ratio. " : `The ${n} authorities do not publish a regular approval ratio for Pakistani applicants. `}What decides a visa is your own file: steady income, a bank statement that matches it, strong ties to Pakistan (job, business, family), previous travel and a clear trip plan. We review your profile before you apply and tell you honestly where it is weak.`,
+      answer: `${stats ? `In ${STATS_YEAR}, ${n} received ${stats.applications.toLocaleString("en-US")} Schengen visa applications in Pakistan and refused ${stats.refused}% of them, according to European Commission statistics. ` : isSchengen ? "The European Commission publishes Schengen refusal statistics once a year; there is no official live ratio. " : `The ${n} authorities do not publish a regular approval ratio for Pakistani applicants. `}${country.minimalDocs ? "Clear scans and details that match your passport exactly matter most. We check both before you apply." : "What decides a visa is your own file: steady income, a bank statement that matches it, strong ties to Pakistan (job, business, family), previous travel and a clear trip plan. We review your profile before you apply and tell you honestly where it is weak."}`,
     },
     {
       question: isSchengen ? `${n} free visa for Pakistani apply online` : `Is ${n} visa free for Pakistani passport holders?`,
