@@ -14,7 +14,7 @@ export const officialSources = {
   "vietnam-visa": { label: "Vietnam e-Visa (Official)", url: "https://evisa.gov.vn/" },
   "tajikistan-visa": { label: "Tajikistan e-Visa (Official)", url: "https://www.evisa.tj/" },
   "kyrgyzstan-visa": { label: "Kyrgyzstan e-Visa (Official)", url: "https://www.evisa.e-gov.kg/" },
-  "uzbekistan-visa": { label: "Embassy of Uzbekistan in Pakistan (Official)", url: "https://pakistan.mfa.uz/en" },
+  "uzbekistan-visa": { label: "Embassy of Uzbekistan in Pakistan (Official)", url: "https://pakistan.mfa.uz/en/page/tourist-visa-fees" },
   "china-visa": { label: "Embassy of China in Pakistan", url: "http://pk.china-embassy.gov.cn/eng/" },
   "philippine-visa": { label: "Philippines e-Visa (Official)", url: "https://evisa.gov.ph/" },
   "sri-lanka-visa": { label: "Sri Lanka ETA (Official)", url: "https://www.eta.gov.lk/" },

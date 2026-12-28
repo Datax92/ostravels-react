@@ -277,7 +277,7 @@ function timeline(entry, kind, processing) {
       "Day 1 — free first assessment on WhatsApp or at our Blue Area office.",
       kind === "online" ? "Day 1–2 — you send scans; we check them and prepare the application." : "Days 2–5 — you collect documents; we audit them, write the cover letter and prepare the file.",
       kind === "online" ? `Day 2–3 — application submitted on the official ${n} portal.` : kind === "schengen" ? `Appointment — biometrics at the ${n} visa application centre.` : `Submission — the file is lodged with the ${n} embassy or visa centre.`,
-      processing ? `Decision — usually ${processingText(processing)} after submission.` : `Decision — depends on the ${n} authorities' workload; we track it for you.`,
+      processing ? (n === "Uzbekistan" ? "Decision — 14 working days in total, including the telex." : `Decision — usually ${processingText(processing)} after submission.`) : `Decision — depends on the ${n} authorities' workload; we track it for you.`,
     ],
     note: lead
       ? `Start at least ${lead} working days (about ${Math.ceil(lead / 5)} weeks) before you fly — longer in peak season.`
@@ -453,6 +453,7 @@ function buildConsultantContent(entry) {
       question: `Can I apply for a ${n} visa myself, without a consultant?`,
       answer: kind === "arrival"
         ? `There is nothing to apply for in advance — but a short consultation helps you carry the right bookings and funds so check-in and immigration go smoothly.`
+        : n === "Uzbekistan" ? "Not fully. A tourist needs a telex (invitation letter) from a tourist company in Uzbekistan, and a tour operator or travel agency has to apply for it. Once the telex reaches the embassy in Islamabad, the visa file can be submitted. We arrange both."
         : `Yes. ${d.officialSite ? `The official channel is ${d.officialSite.label}. ` : ""}A consultant is useful when you want your profile assessed, the file checked for mistakes, or help after a refusal.`,
     },
     kind !== "arrival" && {
