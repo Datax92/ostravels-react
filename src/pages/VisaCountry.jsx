@@ -291,6 +291,16 @@ export default function VisaCountry() {
                   Book In-Person Consultation
                 </Link>
               </div>
+              {country.sampleVisa && (
+                <figure style={{ margin: "1.5rem 0 0" }}>
+                  <h2 className="side__title">{country.sampleVisa.h2}</h2>
+                  <a href={country.sampleVisa.image} target="_blank" rel="noopener noreferrer">
+                    <img src={country.sampleVisa.thumb} alt={country.sampleVisa.alt} width={country.sampleVisa.width} height={country.sampleVisa.height} loading="lazy" decoding="async"
+                      style={{ width: "100%", height: "auto", display: "block", border: "1px solid #e2e8f0", borderRadius: "12px", boxShadow: "0 6px 18px rgba(15, 23, 42, 0.14)" }} />
+                  </a>
+                  <figcaption style={{ fontSize: "0.85rem", color: "#475569", marginTop: "0.6rem", lineHeight: 1.5 }}>{country.sampleVisa.caption}</figcaption>
+                </figure>
+              )}
             </aside>
           </div>
         </section>

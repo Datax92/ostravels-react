@@ -97,6 +97,7 @@ function countryHtml(country, kind = "visa") {
   for (const f of countryFaqs(country, { isFile: kind === "file", route: routeFor(country) })) h += `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`;
   h += `<h2>Why Apply Through O.S Travel &amp; Tours</h2>${country.whyUs ? country.whyUs.map((x) => `<p>${esc(x)}</p>`).join("") : `<p>Our visa desk in Blue Area, Islamabad reviews every ${esc(country.name)} file before submission, prepares the cover letter, itinerary and reservations, and keeps you updated on WhatsApp. We are licensed by the Department of Tourist Services, Government of Pakistan.</p>`}`;
   if (country.letter) h += `<h2>${esc(country.letter.h2)}</h2><p>${esc(country.letter.text)}</p><figure><a href="${country.letter.image}"><img src="${country.letter.thumb}" alt="${esc(country.letter.alt)}" width="${country.letter.width}" height="${country.letter.height}" loading="lazy" /></a><figcaption>${esc(country.letter.caption)}</figcaption></figure>`;
+  if (country.sampleVisa) h += `<h2>${esc(country.sampleVisa.h2)}</h2><figure><a href="${country.sampleVisa.image}"><img src="${country.sampleVisa.thumb}" alt="${esc(country.sampleVisa.alt)}" width="${country.sampleVisa.width}" height="${country.sampleVisa.height}" loading="lazy" /></a><figcaption>${esc(country.sampleVisa.caption)}</figcaption></figure>`;
   if (country.officialSite) h += `<p>Official source: <a href="${esc(country.officialSite.url)}" rel="noopener nofollow">${esc(country.officialSite.label)}</a></p>`;
   const dir = directoryEntryForName(country.name);
   const related = [];

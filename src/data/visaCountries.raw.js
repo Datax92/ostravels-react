@@ -887,6 +887,15 @@ export const visaCountriesRaw = [
     // Most-searched phrase for this page.
     seoTitle: "Uzbekistan Visa from Pakistan 2027: Price & Time",
     leadPhrase: "Uzbekistan visa from Pakistan",
+    // Personal details are removed from the image itself. Never publish an unredacted visa.
+    sampleVisa: {
+      h2: "Uzbekistan Visa Sample",
+      image: "/img/visas/uzbekistan-tourist-visa-sample-os-travel.webp",
+      thumb: "/img/visas/uzbekistan-tourist-visa-sample-os-travel-640.webp",
+      alt: "Sample Uzbekistan 1-month tourist sticker visa issued in Islamabad, showing the FROM and UNTIL dates, one entry and a 30-day stay",
+      caption: "A 1-month tourist visa: starts 15 January, expires 15 February, one entry, 30 days. Personal details are hidden. Tap to enlarge.",
+      width: 640, height: 443,
+    },
     updated: "2026-12-28",
     metaDescription: "Tourist and business sticker visa in 14 working days. We arrange the telex and embassy file.",
     facts: [
