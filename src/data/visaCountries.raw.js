@@ -952,6 +952,7 @@ export const visaCountriesRaw = [
         paragraphs: [
           "No, a tourist cannot apply for the telex alone. The Embassy of Uzbekistan in Islamabad asks for an invitation letter from a tourist company in Uzbekistan. A tour operator or travel agency applies for it to the Ministry of Foreign Affairs in Tashkent on your behalf.",
           "The telex is the Ministry's approval of that invitation. The Ministry sends it directly to the embassy, and the embassy issues the visa only after it arrives. People also call it an invitation letter, a letter of invitation (LOI) or visa support.",
+          "Need a telex for Uzbekistan? O.S Travel & Tours arranges the telex and processes your visa together, for Rs 37,000 on the 1-month tourist visa. We do not provide the invitation for Uzbekistan on its own. You send your documents once, and we handle both the telex and the embassy file.",
         ],
         compare: {
           head: ["Your trip", "Who invites you"],
