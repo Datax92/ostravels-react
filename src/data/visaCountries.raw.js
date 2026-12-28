@@ -36,7 +36,7 @@ export const visaCountriesRaw = [
       { label: "Application", value: "Online on the official Malaysia eVisa portal, or by sticker visa through our authorized drop box in Islamabad" },
       { label: "Visa Validity", value: "e-Visa: 3 months from issue. Sticker visa: usually up to 6 months" },
       { label: "Duration Of Stay", value: "Up to 30 days per visit" },
-      { label: "Processing Time", value: "Usually 7–15 working days" },
+      { label: "Processing Time", value: "Usually 15 working days" },
       { label: "Arrival Card", value: "MDAC, free, within 3 days before landing" },
       terms,
     ],
