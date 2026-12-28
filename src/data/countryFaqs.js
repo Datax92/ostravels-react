@@ -186,6 +186,10 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
     );
     return out;
   }
+  if (country.slug === "uzbekistan-visa") {
+    const i = faqs.findIndex((f) => f.question === "Can I apply for a Uzbekistan visa online from Pakistan?");
+    if (i >= 0) faqs[i] = { question: "Can Pakistanis get an Uzbekistan e-visa online?", answer: "No. The Uzbekistan e-visa is not available for Pakistani passport holders. You need a sticker visa from the Embassy of Uzbekistan in Islamabad, issued against a telex (invitation) approved in Tashkent. We arrange the telex and the embassy file, and you can start by sending your documents on WhatsApp." };
+  }
   if (country.slug === "egypt-visa") {
     // Pakistanis cannot rely on the e-Visa portal, so the generic answers are replaced.
     const own = {

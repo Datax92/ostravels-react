@@ -886,11 +886,11 @@ export const visaCountriesRaw = [
     route: "embassy",
     metaDescription: "Tashkent and Samarkand tourist visa: telex invitation, embassy submission in Islamabad, documents and timing.",
     facts: [
-      { label: "Visa Type", value: "Single-entry tourist or business visa" },
+      { label: "Visa Type", value: "Sticker visa, single entry, tourist or business" },
       { label: "Submission", value: "Embassy of Uzbekistan, Islamabad, with a telex (invitation) approved in Tashkent" },
       { label: "Duration Of Stay", value: "Up to 30 days, for the dates requested" },
       { label: "Processing Time", value: "About 12–15 working days including the telex" },
-      { label: "e-Visa", value: "Reports conflict for Pakistani passports; we check the official portal for you" },
+      { label: "e-Visa", value: "Not available for Pakistani passports" },
       terms,
     ],
     requirements: [
@@ -906,7 +906,7 @@ export const visaCountriesRaw = [
     description: [
       "Samarkand, Bukhara and the mausoleum of Imam al-Bukhari give Uzbekistan a special pull for Pakistani visitors, and a direct flight to Tashkent takes only about two hours.",
       "The visa route we use is the telex: an inviting company in Uzbekistan gets approval in Tashkent, and the Embassy of Uzbekistan in Islamabad issues the visa against it. We arrange the telex and the embassy file together.",
-      "You may read that Pakistanis can use Uzbekistan's e-visa. Sources disagree and the rules have changed several times, so we check the official portal on the day and tell you if the cheaper route is open for your passport.",
+      "Uzbekistan's e-visa is not available for Pakistani passport holders. The visa is a sticker placed in your passport by the embassy, so be careful with websites that offer Pakistanis an Uzbekistan e-visa.",
     ],
     more: [
       {
