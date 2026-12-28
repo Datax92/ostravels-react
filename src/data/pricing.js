@@ -138,7 +138,7 @@ export const osPrices = {
       { label: "Uzbekistan Business Visa (1 Month)", price: 80000 },
       { label: "Uzbekistan Business Visa (3 Months)", price: 125000 },
     ],
-    note: "The tourist visa price includes the embassy visa fee, the telex (invitation) fee and our service charges. Processing 15–18 working days.",
+    note: "The tourist visa price includes the embassy visa fee, the telex (invitation) fee and our service charges. Processing 14 working days.",
   },
 
   // ── Middle East & North Africa ──────────────────────────────────────────
