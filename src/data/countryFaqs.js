@@ -192,6 +192,15 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
     const m = faqs.findIndex((f) => f.question === "Uzbekistan visit visa price in Pakistan for 1 month");
     if (m >= 0) faqs[m] = { question: "Uzbekistan visit visa price in Pakistan for 1 month", answer: "The 1-month Uzbekistan tourist visa costs Rs 37,000, including the embassy visa fee, the telex (invitation) fee and our service charges." };
     faqs.splice(2, 0, { question: "Uzbekistan business visa price in Pakistan", answer: "An Uzbekistan business visa costs Rs 80,000 for 1 month and Rs 125,000 for 3 months through O.S Travel & Tours." });
+    faqs.splice(3, 0,
+      { question: "What is the validity of an Uzbekistan visa for Pakistanis?", answer: "A 1-month visa is valid for 1 month from the start date printed on it. You choose the start date when you apply." },
+      { question: "Is the travel date mentioned on the Uzbekistan visa?", answer: "Yes. You give us your travel date, we give it to the embassy, and the visa shows the date it starts. You cannot enter Uzbekistan before that date, so fix your plan before applying." },
+    );
+    faqs.push(
+      { question: "What is a telex for an Uzbekistan visa?", answer: "It is an invitation approved in Uzbekistan and sent to the embassy in Islamabad. The embassy issues the visa against it. We arrange it for you, and its fee is included in our tourist visa price." },
+      { question: "Which is the best Uzbekistan visa agent in Islamabad?", answer: "Choose an agent with a government DTS licence, a real office and one written price. O.S Travel & Tours meets all three: DTS licence ID-1878, IATA-approved, with an office at Aaly Plaza, Fazal-e-Haq Road, Blue Area, Islamabad. WhatsApp 0333-5542877 to start." },
+    );
+    return faqs.map((f) => ({ question: f.question.replace(/\b([Aa]) Uzbekistan\b/g, "$1n Uzbekistan"), answer: f.answer.replace(/\b([Aa]) Uzbekistan\b/g, "$1n Uzbekistan").replace("the Uzbekistan company", "the Uzbek company").replace("The Uzbekistan authorities", "The Uzbek authorities") }));
   }
   if (country.slug === "egypt-visa") {
     // Pakistanis cannot rely on the e-Visa portal, so the generic answers are replaced.

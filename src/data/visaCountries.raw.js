@@ -884,10 +884,16 @@ export const visaCountriesRaw = [
     slug: "uzbekistan-visa",
     name: "Uzbekistan",
     route: "embassy",
-    metaDescription: "Tashkent and Samarkand tourist visa: telex invitation, embassy submission in Islamabad, documents and timing.",
+    // Most-searched phrase for this page.
+    seoTitle: "Uzbekistan Visa from Pakistan 2027: Price & Time",
+    leadPhrase: "Uzbekistan visa from Pakistan",
+    updated: "2026-12-28",
+    metaDescription: "Tourist and business sticker visa in 14 working days. We arrange the telex and embassy file.",
     facts: [
       { label: "Visa Type", value: "Sticker visa, tourist or business" },
       { label: "Submission", value: "Embassy of Uzbekistan, Islamabad, with a telex (invitation) approved in Tashkent" },
+      { label: "Visa Validity", value: "1-month visa: 1 month from the start date on the visa" },
+      { label: "Start Date", value: "You give us your travel date, and it is printed on the visa" },
       { label: "Duration Of Stay", value: "Up to 30 days on the tourist visa; 1 or 3 months on the business visa" },
       { label: "Processing Time", value: "14 working days, including the telex" },
       { label: "e-Visa", value: "Not available for Pakistani passports" },
@@ -902,13 +908,50 @@ export const visaCountriesRaw = [
       "Bank statement with account maintenance letter",
       "Employment letter or NTN",
       "Return air ticket and hotel bookings",
+      "Your travel dates, including the exact start date",
     ],
     description: [
-      "Samarkand, Bukhara and the mausoleum of Imam al-Bukhari give Uzbekistan a special pull for Pakistani visitors, and a direct flight to Tashkent takes only about two hours.",
-      "The visa route we use is the telex: an inviting company in Uzbekistan gets approval in Tashkent, and the Embassy of Uzbekistan in Islamabad issues the visa against it. We arrange the telex and the embassy file together.",
-      "Uzbekistan's e-visa is not available for Pakistani passport holders. The visa is a sticker placed in your passport by the embassy, so be careful with websites that offer Pakistanis an Uzbekistan e-visa.",
+      "Yes, Pakistani citizens need a visa for Uzbekistan. It is a sticker visa issued by the Embassy of Uzbekistan in Islamabad. O.S Travel & Tours charges Rs 37,000 for the 1-month tourist visa, including the embassy visa fee, the telex (invitation) and our service charges. Business visas cost Rs 80,000 for 1 month and Rs 125,000 for 3 months. Processing takes 14 working days.",
+      "The visa starts on a fixed date. You give us your travel date, we give it to the embassy, and that start date is printed on the visa. A 1-month visa is valid for 1 month from that date, so decide your dates before you apply.",
+      "Uzbekistan's e-visa is not available for Pakistani passport holders. Be careful with websites that offer Pakistanis an Uzbekistan e-visa.",
+    ],
+    whyUs: [
+      "O.S Travel & Tours is a government-licensed (DTS ID-1878) and IATA-approved travel agency in Blue Area, Islamabad, with 10+ years of experience.",
+      "We arrange the telex from Uzbekistan and prepare the embassy file together, so the dates and names match in both. We can also book your Tashkent flights and hotels.",
     ],
     more: [
+      {
+        h2: "How to Apply for an Uzbekistan Visa from Pakistan",
+        ordered: [
+          "Send your passport copy, documents and travel dates on WhatsApp (0333-5542877). Tell us the exact date you want the visa to start.",
+          "We arrange the telex, which is the invitation approved in Tashkent.",
+          "We prepare your file for the Embassy of Uzbekistan in Islamabad, with your start date on the application.",
+          "The embassy places the sticker visa in your passport. Check your name, passport number and start date before you travel.",
+        ],
+        paragraphs: ["The process takes 14 working days, so apply at least a month before your flight. Clients in Lahore, Karachi, Peshawar, Rawalpindi and other cities can start on WhatsApp too."],
+      },
+      {
+        h2: "Your Travel Date Is Printed on the Visa",
+        paragraphs: [
+          "The embassy needs your travel date when you apply. The visa shows the date it starts, and you cannot enter Uzbekistan before that date.",
+          "The visa period counts from the start date, not from the day you land. If your 1-month visa starts on 1 March and you fly on 10 March, you have already used nine days. Keep your start date as close to your flight as possible, and tell us early if your plan changes.",
+        ],
+      },
+      {
+        h2: "Tourist or Business Visa: Which One Do You Need?",
+        compare: {
+          head: ["", "Tourist, 1 month", "Business, 1 month", "Business, 3 months"],
+          rows: [
+            ["Price", "Rs 37,000", "Rs 80,000", "Rs 125,000"],
+            ["Processing time", "14 working days", "14 working days", "14 working days"],
+            ["Best for", "Holidays, ziyarat and sightseeing", "A short business trip", "Longer or ongoing business work"],
+          ],
+        },
+      },
+      {
+        h2: "Registration After You Arrive",
+        paragraphs: ["Visitors must be registered at the place where they stay, normally within three working days of arrival. Hotels do this for their guests. If you stay in a private home, ask your host to register you, and keep the registration slips until you leave the country."],
+      },
       {
         h2: "Seven Days on the Silk Road",
         list: [
@@ -917,6 +960,7 @@ export const visaCountriesRaw = [
           "Bukhara, 2 nights: the old city and the Naqshbandi shrine",
           "The Afrosiyob high-speed train links all three; seats sell out in spring and autumn",
         ],
+        paragraphs: ["A direct flight from Pakistan to Tashkent takes only about two hours. Schedules change by season, so ask us for current dates and fares."],
       },
     ],
     guide: [

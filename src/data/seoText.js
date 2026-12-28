@@ -60,6 +60,6 @@ export const seasonLabel = (updated) => {
   return y ? String(y) : "";
 };
 
-// Azerbaijan pages: "a Azerbaijan visa" → "an Azerbaijan visa".
-export const fixAzerbaijanGrammar = (entry, content) =>
-  entry.key === "azerbaijan" ? JSON.parse(JSON.stringify(content).replace(/\b([Aa]) Azerbaijan\b/g, "$1n Azerbaijan")) : content;
+// "a Azerbaijan visa" → "an Azerbaijan visa" (same for Uzbekistan).
+export const fixArticles = (entry, content) =>
+  ["azerbaijan", "uzbekistan"].includes(entry.key) ? JSON.parse(JSON.stringify(content).replace(/\b([Aa]) (Azerbaijan|Uzbekistan)\b/g, "$1n $2")) : content;

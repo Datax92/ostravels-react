@@ -21,7 +21,7 @@ import { postsForCountry } from "./blogLinks.js";
 import { isAsianVisa, isStrictVisa, asianRefusals, strictRefusals, REJECTION_PATH } from "./rejectionGuide.js";
 import { routeOf, ROUTE_LABEL } from "./countryRoutes.js";
 import { REGION_BY_KEY, processingDays } from "./toolData.js";
-import { fixAzerbaijanGrammar, fitTitle, processingText, lowerFirst } from "./seoText.js";
+import { fixArticles, fitTitle, processingText, lowerFirst } from "./seoText.js";
 import { consultantNotes, schengenNotes } from "./consultantNotes.js";
 
 const fact = (entry, re) => {
@@ -316,7 +316,7 @@ function notesSection(entry) {
   return null;
 }
 
-export const consultantContent = (entry) => fixAzerbaijanGrammar(entry, buildConsultantContent(entry));
+export const consultantContent = (entry) => fixArticles(entry, buildConsultantContent(entry));
 
 function buildConsultantContent(entry) {
   const n = entry.name;
