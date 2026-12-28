@@ -398,6 +398,7 @@ function buildConsultantContent(entry) {
         price?.includesVisaFee
           ? `Ask for the full ${n} price in writing and what it includes (ours is ${priceText}, visa fee included).`
           : entry.key === "azerbaijan" ? `Ask for one written price and check what it covers (ours is ${priceText}, with the government visa fee included).`
+          : entry.key === "uzbekistan" ? `Ask for one written price and check what it covers (ours is ${priceText}, with the embassy fee and telex included).`
           : `Ask for the ${n} service charge in writing, separate from the official ${kind === "online" ? "visa" : "embassy"} fee (ours is ${priceText}).`,
         "Walk away from anyone who promises a guaranteed visa — only the embassy decides.",
         "Never accept fake bank statements, invitations or bookings — they lead to refusals and bans.",

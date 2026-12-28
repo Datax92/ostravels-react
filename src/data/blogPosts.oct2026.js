@@ -65,7 +65,7 @@ export const october2026Posts = [
           `Azerbaijan e-Visa — ${p("azerbaijan-visa", 0)} | urgent (3 working hours) — ${p("azerbaijan-visa", 1)}`,
           `Kazakhstan visa — ${p("kazakhstan")}`,
           `Tajikistan sticker visa — 30 days single ${p("tajikistan-visa", 0)} | 30 days multiple ${p("tajikistan-visa", 1)} | 3 months single ${p("tajikistan-visa", 2)} | 3 months multiple ${p("tajikistan-visa", 3)}`,
-          `Uzbekistan sticker visa (30 days) — ${p("uzbekistan-visa")}`,
+          `Uzbekistan tourist visa (1 month, embassy fee and telex included) — ${p("uzbekistan-visa")}`,
           `Turkey visa file processing — ${p("turkey-visa")} (embassy fee separate)`,
           `Egypt sticker visa — ${p("egypt-visa")}`,
           `Morocco visa file — ${p("morocco-visa", 0)} | Morocco e-Visa — ${p("morocco-visa", 1)}`,
@@ -110,7 +110,7 @@ export const october2026Posts = [
     faqs: [
       {
         q: "Do these prices include the embassy fee?",
-        a: "For Asian, Gulf and African visas the listed price is our package price. Tajikistan, Uzbekistan and the Vietnam sticker visa are quoted in US dollars. For UK, USA, Canada, Australia, New Zealand, Turkey and Schengen countries it is our service charge and the government visa fee is paid separately. The Ireland price includes the visa fee.",
+        a: "For Asian, Gulf and African visas the listed price is our package price. Tajikistan and the Vietnam sticker visa are quoted in US dollars. For UK, USA, Canada, Australia, New Zealand, Turkey and Schengen countries it is our service charge and the government visa fee is paid separately. The Ireland price includes the visa fee.",
       },
       {
         q: "How often are visa prices updated?",
