@@ -57,7 +57,17 @@ export const insuranceKeywords = [
 ];
 
 // Per-country keyword builder for "Visa" category pages (Malaysia, Thailand, etc.)
+// Sticker visa only, so no "eVisa" or "apply online" phrases here.
+const uzbekistanKeywords = [
+  "Uzbekistan Telex", "Telex for Uzbekistan Visa", "Uzbekistan Visa Telex Pakistan", "Uzbekistan Telex Price in Pakistan",
+  "Uzbekistan Invitation Letter", "Invitation for Uzbekistan", "Uzbekistan Invitation Letter for Pakistani", "Uzbekistan Visa Invitation Letter Price",
+  "Uzbekistan LOI", "Uzbekistan Visa Support",
+  "Uzbekistan Visa from Pakistan", "Uzbekistan Visa Price in Pakistan 2027", "Uzbekistan Sticker Visa", "Uzbekistan Tourist Visa for Pakistani",
+  "Uzbekistan Business Visa from Pakistan", "Uzbekistan Visa Consultant in Islamabad", "Best Travel Agent for Uzbekistan Visa",
+];
+
 export function visaCountryKeywords(countryName) {
+  if (countryName === "Uzbekistan") return [...uzbekistanKeywords, ...baseKeywords];
   return [
     `Best ${countryName} Visa Services`,
     `${countryName} Visa for Pakistani Citizens`,

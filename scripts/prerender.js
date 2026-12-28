@@ -18,6 +18,7 @@ import { brandTitle, clampDescription, visaPageTitle, filePageTitle, visaFeeHead
 import { countryDetails, schengenFacts, schengenSteps, schengenRefusalReasons } from "../src/data/fileProcessingDetails.js";
 import { directoryEntryForName } from "../src/data/countryDirectory.js";
 import { countryFaqs } from "../src/data/countryFaqs.js";
+import { visaCountryKeywords } from "../src/data/seoKeywords.js";
 import { articles, articleSections } from "../src/data/articles.js";
 import { dropboxNotices } from "../src/data/dropboxNotices.js";
 import { routeOf } from "../src/data/countryRoutes.js";
@@ -388,6 +389,7 @@ for (const country of visaCountries) {
     changefreq: "monthly",
     h1: visaPageTitle(country),
     content: countryHtml(country),
+    keywords: country.slug === "uzbekistan-visa" ? visaCountryKeywords(country.name) : undefined,
     faqs: countryFaqs(country, { route: routeFor(country) }),
     crumbs: [["Visa Services", "/visa/"], [country.name]],
     // Pages with their own `updated` date: real lastmod plus Service/Offer schema.
@@ -580,7 +582,8 @@ export function prerender() {
     html = html.replace(
       /<meta\s+name="description"\s+content=".*?"\s*\/?>/i,
       () => `<meta name="description" content="${route.description.replace(/"/g, '&quot;')}" />`
-    );
+    )
+    .replace(/<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/i, (m) => (route.keywords ? `<meta name="keywords" content="${esc(route.keywords.join(", "))}" />` : m));
 
     // Replace canonical tag (or insert if not present)
     if (html.includes('<link rel="canonical"')) {
