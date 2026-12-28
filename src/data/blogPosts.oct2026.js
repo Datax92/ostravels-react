@@ -65,7 +65,7 @@ export const october2026Posts = [
           `Azerbaijan e-Visa — ${p("azerbaijan-visa", 0)} | urgent (3 working hours) — ${p("azerbaijan-visa", 1)}`,
           `Kazakhstan visa — ${p("kazakhstan")}`,
           `Tajikistan sticker visa — 30 days single ${p("tajikistan-visa", 0)} | 30 days multiple ${p("tajikistan-visa", 1)} | 3 months single ${p("tajikistan-visa", 2)} | 3 months multiple ${p("tajikistan-visa", 3)}`,
-          `Uzbekistan tourist visa (1 month, embassy fee and telex included) — ${p("uzbekistan-visa")}`,
+          `Uzbekistan tourist visa (1 month, embassy fee and telex included) — ${p("uzbekistan-visa", 0)} | business visa 1 month — ${p("uzbekistan-visa", 1)} | business visa 3 months — ${p("uzbekistan-visa", 2)}`,
           `Turkey visa file processing — ${p("turkey-visa")} (embassy fee separate)`,
           `Egypt sticker visa — ${p("egypt-visa")}`,
           `Morocco visa file — ${p("morocco-visa", 0)} | Morocco e-Visa — ${p("morocco-visa", 1)}`,

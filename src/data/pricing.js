@@ -129,7 +129,17 @@ export const osPrices = {
     ],
     note: "Processing about 6 working days. Original passport and a confirmed ticket needed.",
   },
-  "uzbekistan-visa": { price: 37000, currency: "PKR", label: "Uzbekistan Tourist Visa (1 Month)", note: "Price includes the embassy visa fee, the telex (invitation) fee and our service charges. Processing 15–18 working days." },
+  "uzbekistan-visa": {
+    price: 37000,
+    currency: "PKR",
+    label: "Uzbekistan Visa",
+    options: [
+      { label: "Uzbekistan Tourist Visa (1 Month)", price: 37000 },
+      { label: "Uzbekistan Business Visa (1 Month)", price: 80000 },
+      { label: "Uzbekistan Business Visa (3 Months)", price: 125000 },
+    ],
+    note: "The tourist visa price includes the embassy visa fee, the telex (invitation) fee and our service charges. Processing 15–18 working days.",
+  },
 
   // ── Middle East & North Africa ──────────────────────────────────────────
   "turkey-visa": {

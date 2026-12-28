@@ -886,9 +886,9 @@ export const visaCountriesRaw = [
     route: "embassy",
     metaDescription: "Tashkent and Samarkand tourist visa: telex invitation, embassy submission in Islamabad, documents and timing.",
     facts: [
-      { label: "Visa Type", value: "Sticker visa, single entry, tourist or business" },
+      { label: "Visa Type", value: "Sticker visa, tourist or business" },
       { label: "Submission", value: "Embassy of Uzbekistan, Islamabad, with a telex (invitation) approved in Tashkent" },
-      { label: "Duration Of Stay", value: "Up to 30 days, for the dates requested" },
+      { label: "Duration Of Stay", value: "Up to 30 days on the tourist visa; 1 or 3 months on the business visa" },
       { label: "Processing Time", value: "About 12–15 working days including the telex" },
       { label: "e-Visa", value: "Not available for Pakistani passports" },
       terms,

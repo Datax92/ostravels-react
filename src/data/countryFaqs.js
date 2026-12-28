@@ -189,6 +189,9 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
   if (country.slug === "uzbekistan-visa") {
     const i = faqs.findIndex((f) => f.question === "Can I apply for a Uzbekistan visa online from Pakistan?");
     if (i >= 0) faqs[i] = { question: "Can Pakistanis get an Uzbekistan e-visa online?", answer: "No. The Uzbekistan e-visa is not available for Pakistani passport holders. You need a sticker visa from the Embassy of Uzbekistan in Islamabad, issued against a telex (invitation) approved in Tashkent. We arrange the telex and the embassy file, and you can start by sending your documents on WhatsApp." };
+    const m = faqs.findIndex((f) => f.question === "Uzbekistan visit visa price in Pakistan for 1 month");
+    if (m >= 0) faqs[m] = { question: "Uzbekistan visit visa price in Pakistan for 1 month", answer: "The 1-month Uzbekistan tourist visa costs Rs 37,000, including the embassy visa fee, the telex (invitation) fee and our service charges." };
+    faqs.splice(2, 0, { question: "Uzbekistan business visa price in Pakistan", answer: "An Uzbekistan business visa costs Rs 80,000 for 1 month and Rs 125,000 for 3 months through O.S Travel & Tours." });
   }
   if (country.slug === "egypt-visa") {
     // Pakistanis cannot rely on the e-Visa portal, so the generic answers are replaced.
