@@ -30,7 +30,9 @@ export default function VisaCountry() {
   const countryFaqs = [
     {
       question: `What is the processing time for a ${country.name} visa from Pakistan?`,
-      answer: `Processing for a ${country.name} visa typically ranges from 3 to 10 business days for electronic visas, and 7 to 15 business days for sticker submissions through the embassy or authorized drop-box.`
+      answer: slug === "malaysia-visa"
+        ? "Normal processing for a Malaysia visa takes 15 working days. Urgent e-Visa processing takes 2 working days."
+        : `Processing for a ${country.name} visa typically ranges from 3 to 10 business days for electronic visas, and 7 to 15 business days for sticker submissions through the embassy or authorized drop-box.`
     },
     {
       question: `Can I apply for a ${country.name} visa online through O.S Travel & Tours?`,

@@ -46,7 +46,7 @@ const basePosts = [
       { type: "h2", text: "Malaysia Visa Options for Pakistani Citizens" },
       {
         type: "p",
-        text: "Pakistani nationals cannot use the eNTRI facility — it is reserved for a short list of countries. Instead, almost every applicant applies through the Malaysia eVISA system, which is processed entirely online and typically takes between three and five working days. Business travellers, long-stay visitors and applicants with complex profiles may instead be routed to a sticker visa, which is affixed inside the passport at the High Commission.",
+        text: "Pakistani nationals cannot use the eNTRI facility — it is reserved for a short list of countries. Instead, almost every applicant applies through the Malaysia eVISA system, which is processed entirely online and normally takes 15 working days, or 2 working days with urgent processing. Business travellers, long-stay visitors and applicants with complex profiles may instead be routed to a sticker visa, which is affixed inside the passport at the High Commission.",
       },
       { type: "h2", text: "Documents Required" },
       {
@@ -64,7 +64,7 @@ const basePosts = [
       { type: "h2", text: "Fees and Processing Time" },
       {
         type: "p",
-        text: "The Malaysia eVISA fee for Pakistani applicants is modest compared to Schengen or UK visas, and most applicants receive a decision within three to five working days when the file is complete. Incomplete bank statements or mismatched employment documents are the single biggest cause of delay, so a pre-submission document review is worth the extra day it takes.",
+        text: "The Malaysia eVISA fee for Pakistani applicants is modest compared to Schengen or UK visas, and most applicants receive a decision within 15 working days (2 working days with urgent processing) when the file is complete. Incomplete bank statements or mismatched employment documents are the single biggest cause of delay, so a pre-submission document review is worth the extra day it takes.",
       },
       { type: "h2", text: "Why Apply Through O.S Travel & Tours" },
       {
@@ -75,7 +75,7 @@ const basePosts = [
     faqs: [
       {
         q: "How long does a Malaysia visa take from Pakistan?",
-        a: "The Malaysia eVISA is usually processed in three to five working days. A sticker visa through the High Commission can take a little longer, typically five to ten working days.",
+        a: "Normal Malaysia visa processing takes 15 working days, for the eVISA and the sticker visa. Urgent eVISA processing takes 2 working days.",
       },
       {
         q: "What is the minimum bank balance for a Malaysia visa?",

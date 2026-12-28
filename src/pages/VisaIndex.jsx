@@ -19,7 +19,7 @@ export default function VisaIndex() {
     },
     {
       question: "How long does visa processing take for Pakistani passport holders?",
-      answer: "Electronic visas (such as Azerbaijan, Malaysia eVisa, and Singapore eVisa) are typically processed in 2 to 5 working days. Sticker and embassy visas (such as Thailand or China) typically require 7 to 15 business days depending on consular schedules."
+      answer: "Electronic visas (such as Azerbaijan and Singapore eVisa) are typically processed in 2 to 5 working days. The Malaysia eVisa takes 15 working days normally, or 2 working days with urgent processing. Sticker and embassy visas (such as Thailand or China) typically require 7 to 15 business days depending on consular schedules."
     },
     {
       question: "Does O.S Travel & Tours provide confirmed hotel bookings and flight itineraries?",
