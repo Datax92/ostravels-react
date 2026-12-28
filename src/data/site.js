@@ -18,7 +18,7 @@ export const site = {
     { name: "BookMyFlight.pk", url: "https://bookmyflight.pk/", note: "Search and book cheap domestic and international flights online." },
   ],
 
-  dtsNumber: "402",
+  dtsNumber: "ID-1878",
   // Google Business Profile (share link from the owner).
   googleBusiness: "https://share.google/MWebpJOXZDIh0Lb74",
   dtsGovUrl: "http://dts.gov.pk/Detail/NDAyY2I2ZWItYTMzNC00MWMwLThkYjktZjk0ZDliZjUwYTRj",

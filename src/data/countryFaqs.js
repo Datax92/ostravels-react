@@ -166,5 +166,27 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
       { question: "Malaysia visit visa for 6 months — is it possible?", answer: "An e-Visa is valid for 6 months and a sticker visa is usually valid for up to 6 months, but each visit is limited to 30 days. Longer stays need a different visa category." },
     );
   }
+  if (country.slug === "egypt-visa") {
+    // Pakistanis cannot rely on the e-Visa portal, so the generic answers are replaced.
+    const own = {
+      "Can I apply for a Egypt visa online from Pakistan?": { question: "Can Pakistanis get an Egypt e-visa online?", answer: "Ordinary Pakistani passports are not reported as eligible for Egypt's e-Visa portal, so the normal route is a sticker visa through the Embassy of Egypt in Islamabad. You can still start online with us: send your documents on WhatsApp and we prepare the file." },
+      "Egypt visa for Pakistani open or not?": { question: "Egypt visa for Pakistani open or not?", answer: "The normal route is a single-entry tourist visa through the Embassy of Egypt in Islamabad. Embassies can pause or change visas without notice, so ask us on WhatsApp for the current position before you buy non-refundable tickets." },
+    };
+    const out = faqs.map((f) => own[f.question] || { question: f.question, answer: f.answer.replace(/\b([Aa]) Egypt\b/g, "$1n Egypt").replace("the Egypt company", "the Egyptian company").replace("The Egypt authorities", "The Egyptian authorities").replace("allows: Up to", "allows a stay of up to") });
+    out.splice(2, 0,
+      { question: "Can Pakistanis get an Egypt visa on arrival?", answer: "Only in some cases. Egypt's tourism authority says travellers with a valid and already used visa for the US, UK, Schengen Area, Japan, Canada, Australia or New Zealand can get a tourist visa on arrival. Without one of these, apply at the embassy in Islamabad before you travel." },
+      { question: "How much bank balance is required for an Egypt visa from Pakistan?", answer: "Plan for a closing balance of about Rs 1 million, with a bank statement and account maintenance letter. The balance should match your income, and any large recent deposit should be explained." },
+    );
+    out.push(
+      { question: "Can I get an Egypt tourist visa without travel history?", answer: "You can apply without travel history, but the embassy will look more closely at the rest of your file. Add stronger proof of your job, business or family in Pakistan, a steady bank statement and a clear day-by-day plan. The embassy makes the final decision." },
+      { question: "How do families apply for an Egypt family visit visa from Pakistan?", answer: "Each traveller, including children, normally needs their own application, passport and photographs. Add the Family Registration Certificate (FRC), B-form for children, and the bank statement of the person paying for the trip. If you are visiting relatives in Egypt, include their invitation." },
+    );
+    out.push(
+      { question: "Which is the best travel agent or consultant for an Egypt visa in Islamabad?", answer: "Choose an agency with a government DTS licence, a real office, a written price and no \"guaranteed visa\" promises. O.S Travel & Tours meets all four and is IATA-approved: DTS licence ID-1878, an office in Blue Area, Islamabad, and one clear price for the Egypt visa. You can check the licence on the DTS website and read our Google reviews before you decide." },
+      { question: "Do you offer Egypt visa file preparation and processing?", answer: "Yes. Our Egypt visa consultants review your documents and bank statement, prepare the request letter, day-by-day plan, hotel bookings and flight reservation, and guide the file through embassy processing. Clients outside Islamabad can start on WhatsApp." },
+    );
+    out.push({ question: "Why choose O.S Travel & Tours for your Egypt visa?", answer: `O.S Travel & Tours is a trusted, government-licensed (DTS ID-1878) and IATA-approved travel agency in Blue Area, Islamabad, with 10+ years of experience. We have processed multiple Egypt visa cases for Pakistani travellers, including couples, and clients mention our Egypt visa service in their Google reviews. Our team checks your bank statement and documents before submission, prepares your request letter, hotel bookings and day-by-day plan, and keeps you updated until the embassy decides. The price is clear from the start: ${price} for the Egypt sticker visa, with the embassy fee and our service charges included. The final decision always rests with the embassy, but we make sure your file is complete and well prepared.` });
+    return out;
+  }
   return faqs;
 }

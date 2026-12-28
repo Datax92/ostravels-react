@@ -63,7 +63,7 @@ function companySection() {
 - Hours: Monday to Saturday, 9:00 am – 6:00 pm
 - Phone: ${site.phones[0]} · WhatsApp: ${site.phones[1]} (also ${site.phones.slice(2).join(", ")})
 - Email: ${site.email} / ${site.emailAlt}
-- Government licence: Department of Tourist Services (DTS) #${site.dtsNumber}, verify at ${site.dtsGovUrl}
+- Government licence: Department of Tourist Services (DTS) licence ${site.dtsNumber}, verify at ${site.dtsGovUrl}
 - Google Business Profile (reviews, map): ${site.googleBusiness}
 - Facebook: ${site.facebook}
 - Experience: ${site.stats[0].value} years, ${site.stats[1].value} clients

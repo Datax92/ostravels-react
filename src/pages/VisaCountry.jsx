@@ -10,7 +10,7 @@ import { visaCountryKeywords } from "../data/seoKeywords";
 import { dropboxNotices } from "../data/dropboxNotices";
 import { countryMetaDescription, PRICES_UPDATED } from "../data/pricing";
 import { visaPageTitle, visaFeeHeading } from "../data/seoText";
-import { formatPrice, osPrices } from "../data/pricing";
+import { formatPrice } from "../data/pricing";
 import { countryFaqs as searchFaqs } from "../data/countryFaqs";
 import { directoryEntryForName, guidePath, consultantPath } from "../data/countryDirectory";
 import { routeOf } from "../data/countryRoutes";
@@ -47,12 +47,8 @@ export default function VisaCountry() {
       answer: `Your Pakistani passport must have a minimum validity of 6 months remaining from the date of entry into ${country.name}, with at least 2 blank visa pages.`
     },
     {
-      question: slug === "egypt-visa"
-        ? "Why choose O.S Travel & Tours for your Egypt visa?"
-        : `Why choose O.S Travel & Tours for ${country.name} visa assistance in Islamabad?`,
-      answer: slug === "egypt-visa"
-        ? `O.S Travel & Tours is a trusted, government-licensed travel agency (DTS #402) in Blue Area, Islamabad, with 10+ years of experience. We have processed multiple Egypt visa cases for Pakistani travellers, including couples, and clients mention our Egypt visa service in their Google reviews. Our team checks your bank statement and documents before submission, prepares your request letter, hotel bookings and day-by-day plan, and keeps you updated until the embassy decides. The price is clear from the start: ${formatPrice(osPrices["egypt-visa"].price, "PKR")} for the Egypt sticker visa. The final decision always rests with the embassy, but we make sure your file is complete and well prepared.`
-        : `With 10+ years of travel industry experience, physical offices in Blue Area Islamabad, and high visa approval track records, our team provides pre-submission file audits to avoid common consular refusals.`
+      question: `Why choose O.S Travel & Tours for ${country.name} visa assistance in Islamabad?`,
+      answer: `With 10+ years of travel industry experience, physical offices in Blue Area Islamabad, and high visa approval track records, our team provides pre-submission file audits to avoid common consular refusals.`
     }
   ];
 
@@ -76,6 +72,7 @@ export default function VisaCountry() {
         name={`${country.name} Visa Services for Pakistani Citizens`}
         description={metaDescription}
         url={`https://ostravels.com/visa/${country.slug}/`}
+        price={country.updated ? country.priceEntry : null}
       />
 
       {country.image && (
@@ -242,7 +239,7 @@ export default function VisaCountry() {
               </div>
 
               {/* FAQ Section with schema */}
-              <FAQAccordion items={[...searchFaqs(country, { route: dir ? routeOf(dir) : null }), ...countryFaqs.slice(3)]} id={`visa-${country.slug}`} />
+              <FAQAccordion items={[...searchFaqs(country, { route: dir ? routeOf(dir) : null }), ...countryFaqs.slice(3).filter((f) => slug !== "egypt-visa" || !f.question.startsWith("Why choose"))]} id={`visa-${country.slug}`} />
             </div>
 
             <aside className="detail__side">

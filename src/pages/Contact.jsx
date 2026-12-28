@@ -145,7 +145,7 @@ export default function Contact() {
               <div>
                 <h4>Government Accreditation</h4>
                 <p style={{ fontSize: "0.9rem", color: "#334155" }}>
-                  Registered with Government of Pakistan Department of Tourist Services (DTS #402).
+                  Registered with Government of Pakistan Department of Tourist Services (DTS Licence ID-1878).
                 </p>
                 <a
                   href="http://dts.gov.pk/Detail/NDAyY2I2ZWItYTMzNC00MWMwLThkYjktZjk0ZDliZjUwYTRj"

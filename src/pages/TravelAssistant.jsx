@@ -73,7 +73,7 @@ export default function TravelAssistant() {
               <span className="ta__avatar" aria-hidden="true"><i className="ri-sparkling-2-fill"></i></span>
               <div>
                 <h1 className="ta__name">{P.name}</h1>
-                <p className="ta__sub">O.S Travel &amp; Tours · DTS #{site.dtsNumber} · Blue Area, Islamabad</p>
+                <p className="ta__sub">O.S Travel &amp; Tours · DTS {site.dtsNumber} · Blue Area, Islamabad</p>
               </div>
             </div>
             <div className="ta__bar-actions">

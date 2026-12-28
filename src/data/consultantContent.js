@@ -390,7 +390,7 @@ export function consultantContent(entry) {
     {
       h2: `How to Choose a Genuine ${n} Visa Consultant`,
       list: [
-        `Check the agency's DTS licence on the government website before handing over your passport (ours is DTS #${site.dtsNumber}).`,
+        `Check the agency's DTS licence on the government website before handing over your passport (ours is DTS licence ${site.dtsNumber}).`,
         price?.includesVisaFee
           ? `Ask for the full ${n} price in writing and what it includes (ours is ${priceText}, visa fee included).`
           : `Ask for the ${n} service charge in writing, separate from the official ${kind === "online" ? "visa" : "embassy"} fee (ours is ${priceText}).`,
@@ -433,7 +433,7 @@ export function consultantContent(entry) {
   const faqs = [
     {
       question: `Is a ${n} visa consultation free?`,
-      answer: `Yes — the first assessment on WhatsApp or at our office costs nothing. You pay the ${n} service charge (${priceText}, ${PRICES_UPDATED}) only if you decide to go ahead.`,
+      answer: `Yes — the first assessment on WhatsApp or at our office costs nothing. You pay the ${n} ${price?.includesVisaFee ? "visa price, visa fee included" : "service charge"} (${priceText}, ${PRICES_UPDATED}) only if you decide to go ahead.`,
     },
     {
       question: `Which is the best travel agency for a ${n} visa in Pakistan?`,

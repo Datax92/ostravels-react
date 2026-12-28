@@ -148,7 +148,7 @@ export default function Footer() {
             <span>•</span>
             <Link to="/about/registrations-and-licenses/">Government DTS Verification</Link>
             <span>•</span>
-            <a href={site.dtsGovUrl} target="_blank" rel="noopener noreferrer">DTS #{site.dtsNumber} — Govt Portal</a>
+            <a href={site.dtsGovUrl} target="_blank" rel="noopener noreferrer">DTS Licence {site.dtsNumber} — Govt Portal</a>
             <span>•</span>
             <a href={site.googleBusiness} target="_blank" rel="noopener noreferrer">Google Reviews &amp; Map</a>
             <span>•</span>

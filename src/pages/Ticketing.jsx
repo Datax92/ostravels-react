@@ -620,7 +620,7 @@ export default function Ticketing() {
 
           <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid #e2e8f0", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem", fontSize: "0.85rem", color: "#64748b" }}>
             <div>
-              🏛️ Licensed Travel Agency registered with <strong>Department of Tourist Services (DTS #402)</strong>, Islamabad.
+              🏛️ Licensed Travel Agency registered with <strong>Department of Tourist Services (DTS Licence ID-1878)</strong>, Islamabad.
             </div>
             <a
               href="https://www.facebook.com/ostravels/"

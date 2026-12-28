@@ -139,7 +139,7 @@ export const osPrices = {
     label: "Turkey Visa File Processing",
     note: "Embassy / visa centre fee is paid separately.",
   },
-  "egypt-visa": { price: 25000, currency: "PKR", label: "Egypt Sticker Visa", note: "Processing about 6–8 weeks. Bank statement closing balance of Rs 1 million needed." },
+  "egypt-visa": { price: 25000, currency: "PKR", label: "Egypt Sticker Visa", includesVisaFee: true, note: "Embassy fee and our service charges included. Processing about 6–8 weeks. Bank statement closing balance of Rs 1 million needed." },
   "morocco-visa": {
     price: 20000,
     currency: "PKR",

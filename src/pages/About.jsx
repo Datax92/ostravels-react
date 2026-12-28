@@ -74,7 +74,7 @@ export default function About() {
                     <div style={{ fontSize: "0.8rem", color: "#16a34a" }}>Active Taxpayer</div>
                   </div>
                   <div style={{ background: "#ffffff", padding: "0.75rem 1rem", borderRadius: "8px", border: "1px solid #cbd5e1" }}>
-                    <div style={{ fontWeight: 700, color: "#1a1a2e", fontSize: "0.9rem" }}>DTS Licensed (#402)</div>
+                    <div style={{ fontWeight: 700, color: "#1a1a2e", fontSize: "0.9rem" }}>DTS Licensed (ID-1878)</div>
                     <a href={site.dtsGovUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: "0.8rem", color: "#1769d6", textDecoration: "underline" }}>
                       Verify on dts.gov.pk ↗
                     </a>

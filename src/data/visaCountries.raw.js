@@ -543,7 +543,11 @@ export const visaCountriesRaw = [
     slug: "egypt-visa",
     name: "Egypt",
     route: "embassy",
-    metaDescription: "embassy tourist visa from Islamabad, documents and 6–8 week timing. When a US, UK or Schengen visa makes it easier.",
+    // Most-searched phrase for this page.
+    seoTitle: "Egypt Visit Visa from Pakistan 2026-27",
+    leadPhrase: "Egypt visit visa from Pakistan",
+    updated: "2026-12-28",
+    metaDescription: "Documents, bank balance, 6–8 week processing and visa on arrival rules. Apply with a licensed Islamabad agency.",
     facts: [
       { label: "Visa Type", value: "Single-entry tourist visa" },
       { label: "Submission", value: "Embassy of Egypt, Islamabad" },
@@ -564,10 +568,55 @@ export const visaCountriesRaw = [
       POLIO,
     ],
     description: [
-      "Pakistani tourists apply for Egypt through the embassy in Islamabad, and it takes longer than most holiday visas. Six to eight weeks is normal, so Egypt suits people who plan early.",
-      "If you already hold a valid US, UK or Schengen visa, you may qualify for an easier route on arrival. The conditions change, so send us a copy of the visa and we will check before you file anything.",
+      "Yes, Pakistani passport holders need a visa for Egypt. Most apply for a single-entry sticker visa through the Embassy of Egypt in Islamabad. It normally takes six to eight weeks and allows a stay of up to 30 days, so Egypt suits people who plan early.",
+      "If you hold a valid and already used US, UK, Schengen, Japan, Canada, Australia or New Zealand visa, you may qualify for a tourist visa on arrival instead. The conditions can change, so send us a copy of that visa and we will check before you file anything.",
     ],
     more: [
+      {
+        h2: "How to Apply for an Egypt Visa from Pakistan",
+        ordered: [
+          "Send your passport bio-page, CNIC and travel dates on WhatsApp. We check whether you need the embassy visa or may qualify on arrival.",
+          "We send a document checklist for your profile and review your bank statement before anything is filed.",
+          "We prepare the visa request letter, day-by-day plan, hotel bookings and flight reservation so that every date matches.",
+          "The file goes to the Embassy of Egypt in Islamabad. The embassy may ask for extra documents.",
+          "Processing takes about six to eight weeks. We keep you updated on WhatsApp until the embassy decides.",
+        ],
+        paragraphs: ["Start at least two months before you travel, and do not buy non-refundable tickets until the visa is approved."],
+      },
+      {
+        h2: "Embassy Visa, Visa on Arrival or e-Visa: Which One Applies to Pakistanis?",
+        compare: {
+          head: ["", "Who can use it", "What to know"],
+          rows: [
+            ["Embassy sticker visa", "All Pakistani passport holders", "The normal route. Apply in Islamabad, 6–8 weeks"],
+            ["Visa on arrival", "Holders of a valid and used US, UK, Schengen, Japan, Canada, Australia or New Zealand visa", "An unused visa does not count. Carry your return ticket and hotel booking"],
+            ["e-Visa (online portal)", "Selected nationalities only", "Ordinary Pakistani passports are not reported as eligible, so do not plan on it"],
+          ],
+        },
+      },
+      {
+        h2: "Extra Documents by Applicant Type",
+        table: [
+          { label: "Employed", value: "Employment letter or NOC with approved leave" },
+          { label: "Business owner", value: "NTN, business registration or chamber certificate, and a request letter on company letterhead" },
+          { label: "Student", value: "Letter from the school or university, and the sponsor's bank statement" },
+          { label: "Family", value: "Family Registration Certificate (FRC), and B-form for children" },
+          { label: "Business visit", value: "Invitation letter from the company in Egypt" },
+        ],
+      },
+      {
+        h2: "Common Reasons an Egypt Visa File Is Delayed or Refused",
+        list: [
+          "Closing balance too low, or a large deposit just before applying with no explanation",
+          "Hotel, flight and request letter dates that do not match",
+          "Weak proof of job, business or family ties in Pakistan",
+          "Missing signatures, unclear scans or a passport close to expiry",
+        ],
+      },
+      {
+        h2: "Embassy of Egypt in Islamabad",
+        paragraphs: ["The embassy is at Plot 38–51, UN Boulevard, Diplomatic Enclave, Ramna 5/4, Islamabad. Confirm visa section timings before you visit. Applicants from Rawalpindi, Lahore, Karachi, Peshawar and other cities can prepare the file with us on WhatsApp."],
+      },
       {
         h2: "A First Trip to Egypt",
         list: [

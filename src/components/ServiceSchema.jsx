@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-export default function ServiceSchema({ name, description, url, id }) {
+export default function ServiceSchema({ name, description, url, id, price }) {
   useEffect(() => {
     if (!name) return;
 
@@ -25,7 +25,8 @@ export default function ServiceSchema({ name, description, url, id }) {
         "@type": "Country",
         "name": "Pakistan"
       },
-      "url": url || "https://ostravels.com"
+      "url": url || "https://ostravels.com",
+      ...(price ? { "offers": { "@type": "Offer", "price": price.price, "priceCurrency": price.currency, "url": url } } : {})
     };
 
     let script = document.head.querySelector(`script[data-seo-id="service-${id}"]`);
@@ -41,7 +42,7 @@ export default function ServiceSchema({ name, description, url, id }) {
       const s = document.head.querySelector(`script[data-seo-id="service-${id}"]`);
       if (s) s.remove();
     };
-  }, [name, description, url, id]);
+  }, [name, description, url, id, price]);
 
   return null;
 }

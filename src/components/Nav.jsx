@@ -47,7 +47,7 @@ const COMPANY = [
   { to: "/about/", icon: "ri-building-line", label: "About Us", note: "10+ years in Islamabad" },
   { to: "/branches/islamabad-blue-area/", icon: "ri-map-pin-line", label: "Our Office", note: "Blue Area, Islamabad" },
   { to: "/reviews/", icon: "ri-star-line", label: "Client Reviews", note: "What travellers say" },
-  { to: "/about/registrations-and-licenses/", icon: "ri-government-line", label: "Licenses & DTS", note: "DTS #402 — verify our registration" },
+  { to: "/about/registrations-and-licenses/", icon: "ri-government-line", label: "Licenses & DTS", note: "DTS ID-1878 — verify our registration" },
   { to: "/contact/", icon: "ri-customer-service-2-line", label: "Contact Us", note: "Call, WhatsApp or visit" },
 ];
 

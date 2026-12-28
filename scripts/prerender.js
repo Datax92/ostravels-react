@@ -335,7 +335,7 @@ const coreContent = {
   "/blog/": `<p>Visa guides, embassy updates, travel tips and price lists for Pakistani travellers.</p><h2>Latest Articles</h2>${blogList}`,
   "/branches/": `<h2>Islamabad Head Office — Blue Area</h2><p>${esc(site.address)}</p>${link("/branches/islamabad-blue-area/", "Office details & directions")}<h2>Clients in Other Cities</h2>${ul(articles.filter((a) => a.kind === "city").map((a) => link(a.path, a.h1)))}${servicesHtml}${contactBlock}`,
   "/branches/islamabad-blue-area/": `<h2>Address</h2><p>${esc(site.address)}</p><h2>Services at This Office</h2>${ul(["Walk-in visa consultation & document review", "Authorized visa drop box submissions", "Air ticketing & Umrah bookings", "Travel insurance"])}${contactBlock}`,
-  "/about/registrations-and-licenses/": `<h2>Department of Tourist Services (DTS)</h2><p>O.S Travel &amp; Tours is registered with the Department of Tourist Services, Government of Pakistan, under DTS #${site.dtsNumber} (Islamabad directory listing). <a href="${site.dtsGovUrl}" rel="noopener">Verify our DTS record</a>.</p><h2>Why Licensing Matters</h2><p>Licensed agencies are accountable to the government regulator — always check an agency's registration before handing over passports or payments.</p>${contactBlock}`,
+  "/about/registrations-and-licenses/": `<h2>Department of Tourist Services (DTS)</h2><p>O.S Travel &amp; Tours is registered with the Department of Tourist Services, Government of Pakistan, under DTS licence ${site.dtsNumber} (ISB TA/TO). <a href="${site.dtsGovUrl}" rel="noopener">Verify our DTS record</a>.</p><h2>Why Licensing Matters</h2><p>Licensed agencies are accountable to the government regulator — always check an agency's registration before handing over passports or payments.</p>${contactBlock}`,
 };
 
 for (const r of routes) {
@@ -379,6 +379,21 @@ for (const country of visaCountries) {
     content: countryHtml(country),
     faqs: countryFaqs(country, { route: routeFor(country) }),
     crumbs: [["Visa Services", "/visa/"], [country.name]],
+    // Pages with their own `updated` date: real lastmod plus Service/Offer schema.
+    ...(country.updated && {
+      lastmod: country.updated,
+      schema: [{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: `${country.name} Visa Services for Pakistani Citizens`,
+        serviceType: `${country.name} visit visa assistance`,
+        description: countryMetaDescription(country),
+        url: `${SITE_URL}/visa/${country.slug}/`,
+        provider: ORG_REF,
+        areaServed: { "@type": "Country", name: "Pakistan" },
+        ...(country.priceEntry && { offers: { "@type": "Offer", price: country.priceEntry.price, priceCurrency: country.priceEntry.currency, url: `${SITE_URL}/visa/${country.slug}/` } }),
+      }],
+    }),
   });
 }
 
@@ -706,7 +721,7 @@ function generateLlmsTxt() {
 - Phone: ${site.phones.slice(0, 3).join(", ")}; WhatsApp: +${site.whatsapp}
 - Email: ${site.emailAlt}
 - Hours: Monday to Saturday, 09:00 to 18:00 PKT
-- Prices: every price on the site comes from one price list, updated ${PRICES_UPDATED}; embassy fees are charged separately.
+- Prices: every price on the site comes from one price list, updated ${PRICES_UPDATED}; embassy fees are charged separately unless a page says they are included (the Egypt price includes the embassy fee).
 
 `;
   for (const [title, key] of groups) {

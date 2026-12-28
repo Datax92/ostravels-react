@@ -8,7 +8,7 @@ export default function Credentials() {
       title: "Department of Tourist Services (DTS) Government License",
       category: "Official Government License",
       status: "Active & Government Verified",
-      identifier: "DTS Islamabad Directory Listing #402",
+      identifier: "DTS Licence No. ISB TA/TO ID-1878",
       verifyUrl: site.dtsGovUrl,
       verifyLabel: "Verify on Official dts.gov.pk Portal ↗",
       desc: "O.S Travel & Tours is officially licensed and listed in the Government of Pakistan Department of Tourist Services registry under address: Office No. 03, Aaly Plaza, 44-East, Fazal-e-Haq Road, Blue Area, Islamabad (Tel: 051-2120700).",
@@ -31,7 +31,7 @@ export default function Credentials() {
       icon: "ri-bank-line",
     },
     {
-      title: "IATA Partner & Global GDS Integration",
+      title: "IATA-Approved Travel Agency & Global GDS Integration",
       category: "Aviation Accreditation",
       status: "Direct GDS Ticketing Partner",
       identifier: "Amadeus / Sabre Global Distribution Systems",
