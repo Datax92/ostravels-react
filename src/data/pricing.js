@@ -114,6 +114,7 @@ export const osPrices = {
       { label: "Azerbaijan e-Visa (3 working days)", price: 13000 },
       { label: "Azerbaijan Urgent e-Visa (3 working hours)", price: 26000 },
     ],
+    note: "Price includes both the government visa fee (immigration fee) and our service charges.",
   },
   kazakhstan: { price: 25000, currency: "PKR", label: "Kazakhstan Visa" },
   "tajikistan-visa": {
