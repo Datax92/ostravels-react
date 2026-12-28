@@ -199,7 +199,7 @@ function purposes(entry, kind) {
   const rows = [
     { label: "Holiday / tourism", value: `${n} tourist or visit visa${stay ? ` — stay: ${lowerFirst(stay)}` : ""}. Hotel bookings and a return ticket carry the file.` },
     { label: "Visiting family or friends", value: `Visit visa supported by an invitation letter and your host's ID / residence proof in ${n}.` },
-    { label: "Business meetings / exhibitions", value: `Business visit visa with an invitation from the ${n} company or event organiser and a cover letter from your employer or chamber.` },
+    { label: "Business meetings / exhibitions", value: `Business visit visa with an invitation from the ${n} company or event organiser${n === "Uzbekistan" ? " (or arranged by us)" : ""} and a cover letter from your employer or chamber.` },
   ];
   if (entry.data.minimalDocs) rows[0].value = `${n} tourist e-visa${stay ? ` — stay: ${lowerFirst(stay)}` : ""}. Only your passport is needed.`;
   if (kind === "arrival") rows[0].value = `No visa in advance — show the return ticket, hotel booking and funds on arrival${stay ? ` (stay ${lowerFirst(stay)})` : ""}.`;

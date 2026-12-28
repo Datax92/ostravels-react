@@ -198,13 +198,14 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
     );
     faqs.push(
       { question: "What is a telex for an Uzbekistan visa?", answer: "It is the approval of your invitation letter, sent by the Ministry of Foreign Affairs in Tashkent directly to the embassy in Islamabad. The embassy issues the visa only after it arrives. A telex is not a visa, so you cannot travel on it." },
-      { question: "Can I get an Uzbekistan telex or invitation letter myself?", answer: "Not for a tourist visa. The invitation comes from a tourist company in Uzbekistan, and a tour operator or travel agency applies to the Ministry for you. For a business or family visit, your partner, relative or friend in Uzbekistan starts the invitation there." },
+      { question: "Can I get an Uzbekistan telex or invitation letter myself?", answer: "Not for a tourist visa. The invitation comes from a tourist company in Uzbekistan, and a tour operator or travel agency applies to the Ministry for you. For a business visa, your partner company in Uzbekistan can send it, or we arrange it on your behalf. For a family visit, your relative or friend starts the invitation there." },
+      { question: "Can you arrange a business telex for Uzbekistan?", answer: "Yes. We arrange the business telex for both the 1-month and the 3-month business visa, together with the visa processing. Your own partner company in Uzbekistan can also send the invitation if you have one." },
       { question: "How much does an Uzbekistan telex cost in Pakistan?", answer: "With O.S Travel & Tours the telex fee is already inside the Rs 37,000 tourist visa price, together with the embassy fee and our service charges. If another agent quotes less, ask whether the embassy fee is included." },
       { question: "Do you provide only the telex or invitation for Uzbekistan?", answer: "No, we do not provide the telex alone. We arrange the telex and process the visa together. The 1-month tourist visa costs Rs 37,000 with the telex, embassy fee and our service charges included." },
       { question: "How long does the Uzbekistan telex take?", answer: "Allow 14 working days for the telex and the visa together. Apply at least a month before you fly." },
       { question: "Which is the best Uzbekistan visa agent in Islamabad?", answer: "Choose an agent with a government DTS licence, a real office and one written price. O.S Travel & Tours meets all three: DTS licence ID-1878, IATA-approved, with an office at Aaly Plaza, Fazal-e-Haq Road, Blue Area, Islamabad. WhatsApp 0333-5542877 to start." },
     );
-    return faqs.map((f) => ({ question: f.question.replace(/\b([Aa]) Uzbekistan\b/g, "$1n Uzbekistan"), answer: f.answer.replace(/\b([Aa]) Uzbekistan\b/g, "$1n Uzbekistan").replace("the Uzbekistan company", "the Uzbek company").replace("The Uzbekistan authorities", "The Uzbek authorities") }));
+    return faqs.map((f) => ({ question: f.question.replace(/\b([Aa]) Uzbekistan\b/g, "$1n Uzbekistan"), answer: f.answer.replace(/\b([Aa]) Uzbekistan\b/g, "$1n Uzbekistan").replace("the Uzbekistan company", "the Uzbek company (or we arrange it for you)").replace("The Uzbekistan authorities", "The Uzbek authorities") }));
   }
   if (country.slug === "egypt-visa") {
     // Pakistanis cannot rely on the e-Visa portal, so the generic answers are replaced.
