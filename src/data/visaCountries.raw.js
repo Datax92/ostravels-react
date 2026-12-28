@@ -543,13 +543,13 @@ export const visaCountriesRaw = [
     slug: "egypt-visa",
     name: "Egypt",
     route: "embassy",
-    metaDescription: "embassy tourist visa from Islamabad, documents and 4–6 week timing. When a US, UK or Schengen visa makes it easier.",
+    metaDescription: "embassy tourist visa from Islamabad, documents and 6–8 week timing. When a US, UK or Schengen visa makes it easier.",
     facts: [
       { label: "Visa Type", value: "Single-entry tourist visa" },
       { label: "Submission", value: "Embassy of Egypt, Islamabad" },
       { label: "Visa Validity", value: "Usually 3 months" },
       { label: "Duration Of Stay", value: "Up to 30 days" },
-      { label: "Processing Time", value: "Usually 4–6 weeks" },
+      { label: "Processing Time", value: "Usually 6–8 weeks" },
       terms,
     ],
     requirements: [
@@ -564,7 +564,7 @@ export const visaCountriesRaw = [
       POLIO,
     ],
     description: [
-      "Pakistani tourists apply for Egypt through the embassy in Islamabad, and it takes longer than most holiday visas. Four to six weeks is normal, so Egypt suits people who plan early.",
+      "Pakistani tourists apply for Egypt through the embassy in Islamabad, and it takes longer than most holiday visas. Six to eight weeks is normal, so Egypt suits people who plan early.",
       "If you already hold a valid US, UK or Schengen visa, you may qualify for an easier route on arrival. The conditions change, so send us a copy of the visa and we will check before you file anything.",
     ],
     more: [
