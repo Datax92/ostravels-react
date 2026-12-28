@@ -6034,3 +6034,15 @@ p, li, td, th, h1, h2, h3 {
     padding: 1.4rem;
   }
 }
+
+/* Country page: "Explore other destinations" block at the very end */
+.explore { margin-top: 3rem; padding: 2rem; background: #f3f4f6; border-radius: 16px; }
+.explore h2 { font-size: 1.6rem; margin-bottom: 1.25rem; }
+.explore p { margin: 1.5rem 0 1rem; color: #475569; }
+.explore__agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; }
+.explore__agents a { padding: 1rem 1.25rem; border-radius: 12px; background: #1d4ed8; color: #fff; font-weight: 600; }
+.explore ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }
+.explore li a { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; height: 100%; padding: 0.85rem 1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; color: #0f172a; font-weight: 600; }
+.explore li a:hover { border-color: #1d4ed8; color: #1d4ed8; }
+@media (max-width: 1000px) { .explore ul { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .explore { padding: 1.25rem; } .explore li a { padding: 0.75rem; font-size: 0.95rem; } }

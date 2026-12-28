@@ -303,6 +303,22 @@ export default function VisaCountry() {
               )}
             </aside>
           </div>
+          {country.explore && dir && (
+            <section className="explore">
+              <h2>{country.explore.h2}</h2>
+              <div className="explore__agents">
+                {country.explore.agentLinks.map((label) => (
+                  <Link key={label} to={consultantPath(dir.key)}>{label}</Link>
+                ))}
+              </div>
+              <p>{country.explore.text}</p>
+              <ul>
+                {country.explore.slugs.map((s) => (
+                  <li key={s}><Link to={`/visa/${s}/`}>{visaCountries.find((c) => c.slug === s).name} Visa <i className="ri-arrow-right-line"></i></Link></li>
+                ))}
+              </ul>
+            </section>
+          )}
         </section>
       </div>
     </>

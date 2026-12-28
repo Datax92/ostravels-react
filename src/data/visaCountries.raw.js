@@ -887,6 +887,13 @@ export const visaCountriesRaw = [
     // Most-searched phrase for this page.
     seoTitle: "Uzbekistan Visa from Pakistan 2027: Price & Time",
     leadPhrase: "Uzbekistan visa from Pakistan",
+    // Last block on the page. Slugs must exist in this file; the build stops if one does not.
+    explore: {
+      h2: "Explore Other Visa Destinations from Pakistan",
+      agentLinks: ["Visa Consultant for Uzbekistan Visa in Islamabad", "Best Travel Agent for Uzbekistan Visa in Islamabad"],
+      text: "Planning another trip? See the visa price, documents and processing time for these popular destinations.",
+      slugs: ["tajikistan-visa", "azerbaijan-visa", "malaysia-visa", "thailand-visa", "singapore-visa", "kazakhstan", "kyrgyzstan-visa", "turkey-visa", "indonesia-visa", "vietnam-visa"],
+    },
     // Personal details are removed from the image itself. Never publish an unredacted visa.
     sampleVisa: {
       h2: "Uzbekistan Visa Sample",

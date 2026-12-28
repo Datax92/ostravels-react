@@ -105,6 +105,15 @@ function countryHtml(country, kind = "visa") {
   related.push(link("/visa-guides/", `Visa price list ${PRICE_YEAR}`), link("/contact/", "Book a consultation"));
   if (kind === "file") related.push(link("/blog/schengen-visa-guide-pakistan/", "Complete Schengen visa guide for Pakistanis"), link("/blog/visa-file-processing-explained/", "How visa file processing works"));
   h += `<h2>Related Pages</h2>${ul(related)}`;
+  if (country.explore && dir) {
+    const ex = country.explore;
+    const others = ex.slugs.map((s) => {
+      const c = visaCountries.find((v) => v.slug === s);
+      if (!c) throw new Error(`explore: unknown visa slug ${s}`);
+      return link(`/visa/${s}/`, `${c.name} Visa`);
+    });
+    h += `<h2>${esc(ex.h2)}</h2>${ul(ex.agentLinks.map((l) => link(consultantPath(dir.key), l)))}<p>${esc(ex.text)}</p>${ul(others)}`;
+  }
   return h;
 }
 
