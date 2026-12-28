@@ -30,9 +30,7 @@ export const osPrices = {
     label: "Malaysia e-Visa",
     options: [
       { label: "Malaysia e-Visa (Normal, 15–30 working days)", price: 13000 },
-      { label: "Malaysia e-Visa — Single Lady", price: 23000 },
-      { label: "Malaysia e-Visa — Under 18", price: 25000 },
-      { label: "Malaysia e-Visa (Urgent, 2 working days)", price: 13000 },
+      { label: "Malaysia e-Visa (Urgent, 2 working days)", price: 18000 },
     ],
     note: "Single entry, valid 6 months, stay up to 1 month.",
   },

@@ -42,7 +42,7 @@ export const october2026Posts = [
       {
         type: "list",
         items: [
-          `Malaysia e-Visa — ${p("malaysia-visa", 0)} | single lady — ${p("malaysia-visa", 1)} | under 18 — ${p("malaysia-visa", 2)}`,
+          `Malaysia e-Visa — ${p("malaysia-visa", 0)} | urgent (2 working days) — ${p("malaysia-visa", 1)}`,
           `Thailand e-Visa — ${p("thailand-visa")}`,
           `Singapore e-Visa direct — ${p("singapore-visa", 0)} | via Karachi consulate — ${p("singapore-visa", 1)}`,
           `Indonesia e-Visa — ${p("indonesia-visa", 0)} | Indonesia sticker visa — ${p("indonesia-visa", 1)}`,
