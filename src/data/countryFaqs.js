@@ -194,7 +194,7 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
     faqs.splice(2, 0, { question: "Uzbekistan business visa price in Pakistan", answer: "An Uzbekistan business visa costs Rs 80,000 for 1 month and Rs 125,000 for 3 months through O.S Travel & Tours." });
     faqs.splice(3, 0,
       { question: "What is the validity of an Uzbekistan visa for Pakistanis?", answer: "The 1-month tourist and business visas are valid for 1 month. The 3-month business visa is valid for 3 months. Both count from the start date printed on the visa. You choose the start date when you apply." },
-      { question: "Is the travel date mentioned on the Uzbekistan visa?", answer: "Yes. You give us your travel date, we give it to the embassy, and the visa shows the date it starts. You cannot enter Uzbekistan before that date, so fix your plan before applying." },
+      { question: "Is the travel date mentioned on the Uzbekistan visa?", answer: "Yes. You give us your travel date, we give it to the embassy, and it is printed on the visa as the FROM date. The UNTIL date is the expiry. A 1-month tourist visa that starts on 15 January expires on 15 February, with one entry and a stay of up to 30 days." },
     );
     faqs.push(
       { question: "What is a telex for an Uzbekistan visa?", answer: "It is an invitation approved in Uzbekistan and sent to the embassy in Islamabad. The embassy issues the visa against it. We arrange it for you, and its fee is included in our tourist visa price." },

@@ -890,7 +890,7 @@ export const visaCountriesRaw = [
     updated: "2026-12-28",
     metaDescription: "Tourist and business sticker visa in 14 working days. We arrange the telex and embassy file.",
     facts: [
-      { label: "Visa Type", value: "Sticker visa, tourist or business" },
+      { label: "Visa Type", value: "Sticker visa, tourist (single entry) or business" },
       { label: "Submission", value: "Embassy of Uzbekistan, Islamabad, with a telex (invitation) approved in Tashkent" },
       { label: "Visa Validity", value: "1-month visa (tourist or business): 1 month. 3-month business visa: 3 months. Counted from the start date on the visa" },
       { label: "Start Date", value: "You give us your travel date, and it is printed on the visa" },
@@ -933,7 +933,8 @@ export const visaCountriesRaw = [
       {
         h2: "Your Travel Date Is Printed on the Visa",
         paragraphs: [
-          "The embassy needs your travel date when you apply. The visa shows the date it starts, and you cannot enter Uzbekistan before that date.",
+          "The embassy needs your travel date when you apply. The sticker shows two dates: FROM (the day the visa starts) and UNTIL (the day it expires). You can enter only between them, and you must leave by the UNTIL date.",
+          "Example of a 1-month tourist visa: FROM 15 January, UNTIL 15 February, number of entries 1, duration of stay 30 days. The issue date is printed separately and does not start your visa.",
           "The visa period counts from the start date, not from the day you land. If your 1-month visa starts on 1 March and you fly on 10 March, you have already used nine days. Keep your start date as close to your flight as possible, and tell us early if your plan changes.",
         ],
       },
