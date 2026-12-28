@@ -927,7 +927,7 @@ export const visaCountriesRaw = [
       "Your travel dates, including the exact start date",
     ],
     description: [
-      "Yes, Pakistani citizens need a visa for Uzbekistan. It is a sticker visa issued by the Embassy of Uzbekistan in Islamabad. O.S Travel & Tours charges Rs 37,000 for the 1-month tourist visa, including the embassy visa fee, the telex (invitation letter) and our service charges. Business visas cost Rs 80,000 for 1 month and Rs 125,000 for 3 months, with the telex charges included. Processing takes 14 working days.",
+      "Yes, Pakistani citizens need a visa for Uzbekistan. It is a sticker visa issued by the Embassy of Uzbekistan in Islamabad. O.S Travel & Tours charges Rs 37,000 for the 1-month tourist visa. Business visas cost Rs 80,000 for 1 month and Rs 125,000 for 3 months. All three prices include the embassy visa fee, the telex (invitation letter) and our service charges. Processing takes 14 working days.",
       "The visa starts on a fixed date. You give us your travel date, we give it to the embassy, and that start date is printed on the visa. A 1-month visa is valid for 1 month from that date, and the 3-month business visa for 3 months, so decide your dates before you apply.",
       "Uzbekistan's e-visa is not available for Pakistani passport holders. Be careful with websites that offer Pakistanis an Uzbekistan e-visa.",
     ],
@@ -953,7 +953,7 @@ export const visaCountriesRaw = [
           "No, a tourist cannot apply for the telex alone. The Embassy of Uzbekistan in Islamabad asks for an invitation letter from a tourist company in Uzbekistan. A tour operator or travel agency applies for it to the Ministry of Foreign Affairs in Tashkent on your behalf.",
           "The telex is the Ministry's approval of that invitation. The Ministry sends it directly to the embassy, and the embassy issues the visa only after it arrives. People also call it an invitation letter, a letter of invitation (LOI) or visa support.",
           "Need a telex for Uzbekistan? O.S Travel & Tours arranges the telex and processes your visa together, for Rs 37,000 on the 1-month tourist visa. We do not provide the invitation for Uzbekistan on its own. You send your documents once, and we handle both the telex and the embassy file.",
-          "Need a business visa for 1 month or 3 months? We can arrange the business telex for you too, and its charges are included in our prices: Rs 80,000 for 1 month and Rs 125,000 for 3 months. If you have a partner company in Uzbekistan, it can send the invitation. If you do not, we arrange it on your behalf.",
+          "Need a business visa for 1 month or 3 months? We can arrange the business telex for you too, and our prices include it along with the embassy fee and service charges: Rs 80,000 for 1 month and Rs 125,000 for 3 months. If you have a partner company in Uzbekistan, it can send the invitation. If you do not, we arrange it on your behalf.",
         ],
         compare: {
           head: ["Your trip", "Who invites you"],
@@ -968,7 +968,7 @@ export const visaCountriesRaw = [
         h2: "Check These Points Before You Pay for a Telex",
         list: [
           "A telex is not a visa. You cannot travel on it; you still need the sticker in your passport.",
-          "Ask what the price covers. Some quotes are for the invitation letter only, and the embassy fee comes on top. Our Rs 37,000 tourist price covers both.",
+          "Ask what the price covers. Some quotes are for the invitation letter only, and the embassy fee comes on top. Our tourist and business prices cover both.",
           "Check that your name and passport number match your passport, and that the travel dates are right. A mistake in the telex can delay the visa.",
           "A PDF on WhatsApp is not enough. The approval has to reach the embassy from the Ministry.",
           "Do not buy a non-refundable ticket on the telex alone. The embassy can still refuse a visa.",
