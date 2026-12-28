@@ -163,7 +163,7 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
   }
   if (country.slug === "malaysia-visa") {
     faqs.splice(1, 0,
-      { question: "Malaysia visit visa for 6 months — is it possible?", answer: "A sticker visa is usually valid for up to 6 months and an e-Visa for 3 months, but each visit is limited to 30 days. Longer stays need a different visa category." },
+      { question: "Malaysia visit visa for 6 months — is it possible?", answer: "An e-Visa is valid for 6 months and a sticker visa is usually valid for up to 6 months, but each visit is limited to 30 days. Longer stays need a different visa category." },
     );
   }
   return faqs;

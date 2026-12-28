@@ -34,7 +34,7 @@ export const visaCountriesRaw = [
     facts: [
       { label: "Visa Type", value: "Tourist e-Visa (online) or sticker visa (High Commission)" },
       { label: "Application", value: "Online on the official Malaysia eVisa portal, or by sticker visa through our authorized drop box in Islamabad" },
-      { label: "Visa Validity", value: "e-Visa: 3 months from issue. Sticker visa: usually up to 6 months" },
+      { label: "Visa Validity", value: "6 months from issue (e-Visa). Sticker visa: usually up to 6 months" },
       { label: "Duration Of Stay", value: "Up to 30 days per visit" },
       { label: "Processing Time", value: "Usually 15 working days" },
       { label: "Arrival Card", value: "MDAC, free, within 3 days before landing" },
@@ -54,7 +54,7 @@ export const visaCountriesRaw = [
     ],
     description: [
       "Pakistani passport holders need a visa before flying to Malaysia; there is no visa on arrival. Two routes exist. The e-Visa is applied for online with scanned documents and suits most holidaymakers. The sticker visa is placed in your passport by the High Commission of Malaysia and is submitted through an approved drop box agent.",
-      "Both allow a tourist visit of up to 30 days. The difference is how long you have to use the visa: an e-Visa must be used within three months of issue, while a sticker visa usually gives a longer window. If your travel dates are not fixed yet, ask us which is safer for your plan.",
+      "Both allow a tourist visit of up to 30 days. An e-Visa must be used within six months of issue, and a sticker visa is also usually valid for up to six months. If your travel dates are not fixed yet, ask us which suits your plan.",
       "Malaysia is an easy first trip abroad for Pakistani families. Halal food is everywhere, English is widely spoken, and a direct flight takes about six hours.",
     ],
     more: [
@@ -77,9 +77,9 @@ export const visaCountriesRaw = [
           head: ["", "e-Visa", "Sticker visa"],
           rows: [
             ["How you apply", "Online, scanned documents", "Original passport through our drop box"],
-            ["Use it within", "3 months of issue", "Usually up to 6 months"],
+            ["Use it within", "6 months of issue", "Usually up to 6 months"],
             ["Stay", "Up to 30 days", "Up to 30 days"],
-            ["Best for", "Fixed dates, clients outside Islamabad", "Flexible dates, travellers who prefer a visa in the passport"],
+            ["Best for", "Clients outside Islamabad, fully online", "Travellers who prefer a visa in the passport"],
           ],
         },
       },
