@@ -902,7 +902,6 @@ export const visaCountriesRaw = [
       "Bank statement with account maintenance letter",
       "Employment letter or NTN",
       "Return air ticket and hotel bookings",
-      POLIO,
     ],
     description: [
       "Samarkand, Bukhara and the mausoleum of Imam al-Bukhari give Uzbekistan a special pull for Pakistani visitors, and a direct flight to Tashkent takes only about two hours.",
