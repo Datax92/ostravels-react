@@ -26,7 +26,7 @@ export default function ServiceSchema({ name, description, url, id, price }) {
         "name": "Pakistan"
       },
       "url": url || "https://ostravels.com",
-      ...(price ? { "offers": { "@type": "Offer", "price": price.price, "priceCurrency": price.currency, "url": url } } : {})
+      ...(price ? { "offers": (price.options || [price]).map((o) => ({ "@type": "Offer", "name": o.label, "price": o.price, "priceCurrency": price.currency, "url": url })) } : {})
     };
 
     let script = document.head.querySelector(`script[data-seo-id="service-${id}"]`);

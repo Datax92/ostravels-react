@@ -169,14 +169,19 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
   if (country.slug === "singapore-visa") {
     const own = {
       "Singapore visit visa price in Pakistan for 1 month": "The Singapore tourist visa allows a stay of up to 30 days. It costs Rs 18,000 direct from ICA with the LOI provided by us, or Rs 12,000 through the Karachi Consulate if you provide the LOI. Both prices include the visa fee and our service charges.",
+      "Singapore e visa price in Pakistan": "The Singapore e-visa costs Rs 18,000 direct from ICA, with the LOI included, or Rs 12,000 through the Karachi Consulate with your own LOI. The visa fee and our service charges are included in both.",
+      "Singapore visa for Pakistani open or not?": "Pakistani passport holders apply for a Singapore e-visa through an ICA-approved agent or the Singapore Consulate in Karachi. ICA can change its rules without notice, so ask us on WhatsApp for the current position before you buy tickets.",
+      "Singapore visa agent in Islamabad": "O.S Travel & Tours in Blue Area, Islamabad works in partnership with an ICA-approved travel agent in Singapore. We are DTS-licensed with 10+ years of experience, and we serve Lahore, Karachi, Peshawar and all of Pakistan on WhatsApp: 0333-5542877.",
       "Singapore visa for Pakistani processing time": "Direct from ICA Singapore, the result usually comes in 3 to 5 working days. Through the Karachi Consulate it takes about 2 weeks. Some cases take longer, because the timing is up to ICA.",
     };
     const out = faqs.map((f) => (own[f.question] ? { ...f, answer: own[f.question] } : f));
     out.splice(2, 0,
       { question: "Why is the Karachi Consulate route cheaper for a Singapore visa?", answer: "Because you provide the letter of introduction (LOI) yourself. On the Rs 18,000 direct ICA route, our partner agent in Singapore provides the LOI for your tourist visa." },
       { question: "Can I get a Singapore visa without an invitation letter or LOI?", answer: "You do not need to find one yourself on our direct ICA route. Our partner, an ICA-approved travel agent in Singapore, provides the LOI for tourist visas. On the Karachi Consulate route you must bring your own LOI." },
+      { question: "What is the LOI price for a Singapore visa in Pakistan?", answer: "On our direct ICA route the LOI is already included in the Rs 18,000 price, together with the visa fee and our service charges. There is no separate LOI charge." },
       { question: "How much bank balance is recommended for a Singapore visa from Pakistan?", answer: "We recommend a closing balance of about Rs 1.8 million (18 lakh). It is a recommendation, not a fixed rule. ICA looks at your whole file, including your income, job or business and travel history." },
       { question: "Is the Singapore visa fee refundable if the visa is refused?", answer: "No. The payment is not refundable on either route, whether the visa is refused or delayed. Once the application is submitted, the time and the decision are up to ICA." },
+      { question: "Why was my Singapore visa refused, and can I apply again?", answer: "ICA does not give the reason for a refusal. Common weak points are a sudden bank deposit, no clear proof of work and bookings that cannot be verified. You can apply again, but fix the weak points first. Each new application is a new payment." },
     );
     return out;
   }

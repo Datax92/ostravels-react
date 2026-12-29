@@ -389,7 +389,7 @@ for (const country of visaCountries) {
     changefreq: "monthly",
     h1: visaPageTitle(country),
     content: countryHtml(country),
-    keywords: country.slug === "uzbekistan-visa" ? visaCountryKeywords(country.name) : undefined,
+    keywords: ["uzbekistan-visa", "singapore-visa"].includes(country.slug) ? visaCountryKeywords(country.name) : undefined,
     faqs: countryFaqs(country, { route: routeFor(country) }),
     crumbs: [["Visa Services", "/visa/"], [country.name]],
     // Pages with their own `updated` date: real lastmod plus Service/Offer schema.
@@ -404,7 +404,7 @@ for (const country of visaCountries) {
         url: `${SITE_URL}/visa/${country.slug}/`,
         provider: ORG_REF,
         areaServed: { "@type": "Country", name: "Pakistan" },
-        ...(country.priceEntry && { offers: { "@type": "Offer", price: country.priceEntry.price, priceCurrency: country.priceEntry.currency, url: `${SITE_URL}/visa/${country.slug}/` } }),
+        ...(country.priceEntry && { offers: (country.priceEntry.options || [country.priceEntry]).map((o) => ({ "@type": "Offer", name: o.label, price: o.price, priceCurrency: country.priceEntry.currency, url: `${SITE_URL}/visa/${country.slug}/` })) }),
       }],
     }),
   });

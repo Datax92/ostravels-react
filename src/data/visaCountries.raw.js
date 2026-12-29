@@ -244,13 +244,13 @@ export const visaCountriesRaw = [
         paragraphs: ["Choose the direct route if you have no contact in Singapore or need the visa soon. Choose the Karachi route if a friend, relative or company in Singapore can give you the LOI."],
       },
       {
-        h2: "What Is an LOI for a Singapore Visa?",
+        h2: "What Is an LOI (Invitation Letter) for a Singapore Visa?",
         paragraphs: ["LOI means letter of introduction. Many people call it an invitation letter. It is ICA's Form V39A, and a local contact in Singapore signs it to introduce you. On our direct ICA route, our partner agent provides the LOI for tourist visas."],
       },
       {
         h2: "How to Apply for a Singapore Visa from Pakistan",
         ordered: [
-          "Send your passport, photograph and documents on WhatsApp (0333-5542877).",
+          "Send your passport, photograph and documents on WhatsApp (0333-5542877). You can apply from Lahore, Karachi, Peshawar or any other city.",
           "Choose your route. For the Karachi Consulate, send us your LOI as well.",
           "We check the file, fill Form 14A and submit the application.",
           "ICA decides. We send you the e-visa on WhatsApp or email to print.",

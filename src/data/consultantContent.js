@@ -453,6 +453,7 @@ function buildConsultantContent(entry) {
       question: `Can I apply for a ${n} visa myself, without a consultant?`,
       answer: kind === "arrival"
         ? `There is nothing to apply for in advance — but a short consultation helps you carry the right bookings and funds so check-in and immigration go smoothly.`
+        : n === "Singapore" ? "Not without help from Singapore. You need an LOI (letter of introduction) from a local contact there, or an ICA-approved agent who files for you. Our partner agent does both for tourist visas. If you have your own LOI, we can file through the Karachi Consulate." 
         : n === "Uzbekistan" ? "Not fully. A tourist needs a telex (invitation letter) from a tourist company in Uzbekistan, and a tour operator or travel agency has to apply for it. Once the telex reaches the embassy in Islamabad, the visa file can be submitted. We arrange both."
         : `Yes. ${d.officialSite ? `The official channel is ${d.officialSite.label}. ` : ""}A consultant is useful when you want your profile assessed, the file checked for mistakes, or help after a refusal.`,
     },
@@ -462,7 +463,7 @@ function buildConsultantContent(entry) {
     },
     kind !== "arrival" && {
       question: `My ${n} visa was refused — can a consultant help?`,
-      answer: `Often, yes. We read the refusal reason, check what was missing or inconsistent, and tell you honestly whether reapplying now makes sense or what to fix first.`,
+      answer: n === "Singapore" ? "Often, yes. ICA does not give the reason for a refusal, so we go through your bank statement, job or business papers and travel plan, find the weak points, and tell you honestly whether to apply again now or later." : `Often, yes. We read the refusal reason, check what was missing or inconsistent, and tell you honestly whether reapplying now makes sense or what to fix first.`,
     },
     {
       question: `Do you give ${n} visa consultation on WhatsApp or video call?`,

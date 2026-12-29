@@ -58,6 +58,15 @@ export const insuranceKeywords = [
 
 // Per-country keyword builder for "Visa" category pages (Malaysia, Thailand, etc.)
 // Sticker visa only, so no "eVisa" or "apply online" phrases here.
+const singaporeKeywords = [
+  "Singapore Visa from Pakistan", "Singapore Visa Price in Pakistan 2027", "Singapore Visit Visa from Pakistan", "Singapore Visa for Pakistani",
+  "Singapore Visa Fee for Pakistani", "Singapore e-Visa from Pakistan", "Singapore Tourist Visa from Pakistan",
+  "Singapore LOI", "LOI for Singapore Visa", "Singapore Visa LOI Letter Pakistan", "Singapore Visa Invitation Letter", "Letter of Introduction Singapore Visa", "Form V39A Singapore",
+  "Singapore Visa Without LOI", "ICA Singapore Visa Pakistan", "ICA Approved Visa Agent Singapore", "Form 14A Singapore Visa",
+  "Singapore Consulate Karachi Visa", "Singapore Visa Processing Time Pakistan", "Singapore Visa Bank Statement Requirement Pakistan",
+  "Singapore Visa Agent in Islamabad", "Singapore Visa Consultant in Islamabad", "Best Travel Agent for Singapore Visa",
+];
+
 const uzbekistanKeywords = [
   "Uzbekistan Telex", "Telex for Uzbekistan Visa", "Uzbekistan Visa Telex Pakistan", "Uzbekistan Telex Price in Pakistan",
   "Uzbekistan Invitation Letter", "Invitation for Uzbekistan", "Uzbekistan Invitation Letter for Pakistani", "Uzbekistan Visa Invitation Letter Price",
@@ -67,6 +76,7 @@ const uzbekistanKeywords = [
 ];
 
 export function visaCountryKeywords(countryName) {
+  if (countryName === "Singapore") return [...singaporeKeywords, ...baseKeywords];
   if (countryName === "Uzbekistan") return [...uzbekistanKeywords, ...baseKeywords];
   return [
     `Best ${countryName} Visa Services`,
