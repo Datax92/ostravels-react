@@ -116,7 +116,7 @@ const basePosts = [
       { type: "h2", text: "Standard Tourist e-Visa" },
       {
         type: "p",
-        text: "The standard single-entry tourist e-visa allows a stay of up to 60 days and is the right choice for a one-off holiday or short family visit. Processing takes about 15 working days, so applying well ahead of your travel date is strongly recommended.",
+        text: "The standard single-entry tourist e-visa allows a stay of up to 60 days and is the right choice for a one-off holiday or short family visit. Processing takes about 2 weeks (15 days), so applying well ahead of your travel date is strongly recommended.",
       },
       { type: "h2", text: "Multiple Entry Tourist Visa (METV)" },
       {
@@ -148,7 +148,7 @@ const basePosts = [
       },
       {
         q: "How long does a Thailand e-visa take to process?",
-        a: "About 15 working days after submission. It can take longer in busy months, so apply at least four weeks before you travel.",
+        a: "About 2 weeks (15 days) after submission. It can take longer in busy months, so apply at least four weeks before you travel.",
       },
       {
         q: "Which is better — single entry or multiple entry Thailand visa?",

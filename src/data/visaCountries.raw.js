@@ -522,7 +522,7 @@ export const visaCountriesRaw = [
     seoTitle: "Thailand Visa from Pakistan 2027: Price & e-Visa",
     leadPhrase: "Thailand visa from Pakistan",
     updated: "2026-12-29",
-    metaDescription: "Embassy fee included. Authorized drop box in Islamabad. Documents, 60-day stay, about 15 working days.",
+    metaDescription: "Embassy fee included. Authorized drop box in Islamabad. Documents, 60-day stay, about 2 weeks.",
     // Personal details and numbers are removed from the image itself. Never publish an unredacted visa.
     sampleVisa: {
       h2: "Thailand Visa Sample",
@@ -548,7 +548,7 @@ export const visaCountriesRaw = [
       { label: "Application", value: "Online at thaievisa.go.th, to the Royal Thai Embassy Islamabad or the Consulate-General Karachi" },
       { label: "Visa Validity", value: "3 months from issue, single entry" },
       { label: "Duration Of Stay", value: "Up to 60 days" },
-      { label: "Processing Time", value: "About 15 working days" },
+      { label: "Processing Time", value: "About 2 weeks" },
       { label: "Arrival Card", value: "TDAC, free, within 3 days before arrival" },
       terms,
     ],
@@ -563,7 +563,6 @@ export const visaCountriesRaw = [
       "CNIC copy",
       "Employment letter, or NTN and business registration",
       "Visa request letter with your itinerary",
-      POLIO,
     ],
     description: [
       "Pakistani citizens need a visa for Thailand before they travel. The Thailand tourist visa costs Rs 18,000 with O.S Travel & Tours, and that includes the embassy fee and our service charges. It is a single-entry e-Visa, valid for 3 months, with a stay of up to 60 days.",
@@ -579,7 +578,7 @@ export const visaCountriesRaw = [
           "We check your documents and tell you what is missing.",
           "We arrange your flight and hotel bookings, with dates that match the form.",
           "We fill the application on the official Thai e-Visa website and upload your documents.",
-          "The embassy decides in about 15 working days. We send you the e-Visa by WhatsApp or email.",
+          "The embassy decides in about 2 weeks (15 days). We send you the e-Visa by WhatsApp or email.",
           "Print the e-Visa, and fill the free TDAC arrival card within three days before you land.",
         ],
       },
