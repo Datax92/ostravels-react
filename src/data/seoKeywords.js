@@ -58,6 +58,14 @@ export const insuranceKeywords = [
 
 // Per-country keyword builder for "Visa" category pages (Malaysia, Thailand, etc.)
 // Sticker visa only, so no "eVisa" or "apply online" phrases here.
+const thailandKeywords = [
+  "Thailand Visa from Pakistan", "Thailand Visa Price in Pakistan 2027", "Thailand Visit Visa from Pakistan", "Thailand Visa for Pakistani",
+  "Thailand Visa Fee for Pakistani", "Thailand e-Visa from Pakistan", "Thailand Tourist Visa from Pakistan", "Thai Visa Pakistan", "Bangkok Visa from Pakistan",
+  "Phuket Visa from Pakistan", "Thailand Visa Bank Statement Requirement Pakistan", "Thailand Visa Processing Time Pakistan", "Thailand Visa Requirements for Pakistani",
+  "Thailand Visa Drop Box Islamabad", "Authorized Thailand Visa Agent Islamabad", "Royal Thai Embassy Islamabad Visa", "TDAC Thailand",
+  "Thailand Visa Agent in Islamabad", "Thailand Visa Consultant in Islamabad", "Best Travel Agent for Thailand Visa",
+];
+
 const singaporeKeywords = [
   "Singapore Visa from Pakistan", "Singapore Visa Price in Pakistan 2027", "Singapore Visit Visa from Pakistan", "Singapore Visa for Pakistani",
   "Singapore Visa Fee for Pakistani", "Singapore e-Visa from Pakistan", "Singapore Tourist Visa from Pakistan",
@@ -76,6 +84,7 @@ const uzbekistanKeywords = [
 ];
 
 export function visaCountryKeywords(countryName) {
+  if (countryName === "Thailand") return [...thailandKeywords, ...baseKeywords];
   if (countryName === "Singapore") return [...singaporeKeywords, ...baseKeywords];
   if (countryName === "Uzbekistan") return [...uzbekistanKeywords, ...baseKeywords];
   return [

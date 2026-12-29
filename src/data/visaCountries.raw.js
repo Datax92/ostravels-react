@@ -519,7 +519,23 @@ export const visaCountriesRaw = [
     slug: "thailand-visa",
     name: "Thailand",
     route: "evisa",
-    metaDescription: "e-Visa through an authorized agent in Islamabad. Documents, proof of residence, 60-day stay, 14-working-day timing and TDAC.",
+    seoTitle: "Thailand Visa from Pakistan 2027: Price & e-Visa",
+    leadPhrase: "Thailand visa from Pakistan",
+    updated: "2026-12-29",
+    metaDescription: "Embassy fee included. Authorized drop box in Islamabad. Documents, 60-day stay, about 15 working days.",
+    // Personal details and numbers are removed from the image itself. Never publish an unredacted visa.
+    sampleVisa: {
+      h2: "Thailand Visa Sample",
+      image: "/img/visas/thailand-tourist-e-visa-sample-os-travel.webp",
+      thumb: "/img/visas/thailand-tourist-e-visa-sample-os-travel-640.webp",
+      alt: "Sample Thai e-Visa for a Pakistani citizen: tourist TR, single entry, issued in Islamabad, valid 25 December 2026 to 24 March 2027",
+      caption: "A Thai tourist e-Visa (TR) issued in Islamabad: single entry, valid 3 months. Personal details are hidden. Tap to enlarge.",
+      width: 640, height: 927,
+    },
+    whyUs: [
+      "O.S Travel & Tours is an authorized Thailand visa drop box agent, recognized by the Royal Thai Embassy in Islamabad. We are also government-licensed (DTS ID-1878) and IATA-approved, with 10+ years of experience and an office in Blue Area, Islamabad.",
+      "We check every document before submission, fill the form on the official Thai e-Visa website and use only real, verifiable bookings. One price of Rs 18,000 covers the embassy fee and our service charges.",
+    ],
     // Nearby countries come first on every page; the last five differ from page to page.
     explore: {
       h2: "Explore Other Visa Destinations from Pakistan",
@@ -530,9 +546,9 @@ export const visaCountriesRaw = [
     facts: [
       { label: "Visa Type", value: "Single-entry tourist e-Visa (TR)" },
       { label: "Application", value: "Online at thaievisa.go.th, to the Royal Thai Embassy Islamabad or the Consulate-General Karachi" },
-      { label: "Visa Validity", value: "3 months from issue" },
+      { label: "Visa Validity", value: "3 months from issue, single entry" },
       { label: "Duration Of Stay", value: "Up to 60 days" },
-      { label: "Processing Time", value: "About 14 working days after the fee is received" },
+      { label: "Processing Time", value: "About 15 working days" },
       { label: "Arrival Card", value: "TDAC, free, within 3 days before arrival" },
       terms,
     ],
@@ -550,11 +566,23 @@ export const visaCountriesRaw = [
       POLIO,
     ],
     description: [
+      "Pakistani citizens need a visa for Thailand before they travel. The Thailand tourist visa costs Rs 18,000 with O.S Travel & Tours, and that includes the embassy fee and our service charges. It is a single-entry e-Visa, valid for 3 months, with a stay of up to 60 days.",
       "Since 1 January 2025 Thai visas for people in Pakistan are applied for online. You no longer hand in your passport: documents are uploaded to Thailand's official e-Visa website, the fee is paid, and the approved visa arrives by email.",
       "Two rules catch people out. You must be physically in Pakistan during the whole application and upload proof of it. The embassy also rejects any file with a fake ticket or hotel booking, and says it may blacklist both the applicant and the agent. We use only real, verifiable bookings.",
       "O.S Travel & Tours is an authorized drop box agent for Thailand. The embassy also lets you apply yourself on the official website; clients use us to have the documents checked and to avoid a refusal over a small mismatch.",
     ],
     more: [
+      {
+        h2: "How to Apply for a Thailand Visa from Pakistan",
+        ordered: [
+          "Send your passport, photograph, CNIC and bank statement on WhatsApp (0333-5542877). You can apply from Lahore, Karachi, Peshawar or any other city.",
+          "We check your documents and tell you what is missing.",
+          "We arrange your flight and hotel bookings, with dates that match the form.",
+          "We fill the application on the official Thai e-Visa website and upload your documents.",
+          "The embassy decides in about 15 working days. We send you the e-Visa by WhatsApp or email.",
+          "Print the e-Visa, and fill the free TDAC arrival card within three days before you land.",
+        ],
+      },
       {
         h2: "Thailand Itineraries to Consider",
         list: [
@@ -565,8 +593,13 @@ export const visaCountriesRaw = [
         paragraphs: ["A direct flight from Pakistan to Bangkok takes about five hours. Schedules change by season, so ask us for current options."],
       },
       {
-        h2: "How the Thailand e-Visa Fee Is Paid",
-        paragraphs: ["In the Islamabad jurisdiction, the Thai government fee is paid at the embassy after the online form is complete. It is not refunded after a refusal or a withdrawal. Our price is shown above; ask us on WhatsApp exactly what it covers before you pay."],
+        h2: "Thailand Visa Fee: What Rs 18,000 Covers",
+        list: [
+          "The embassy visa fee",
+          "Our service charges: document check, online form and submission",
+          "Not included: your air ticket and hotel stay",
+        ],
+        paragraphs: ["The embassy fee and our service charges are not refundable if the visa is refused or you cancel after submission. Time and approval are decided by the embassy."],
       },
     ],
     guide: [

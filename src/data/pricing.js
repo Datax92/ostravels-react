@@ -35,7 +35,7 @@ export const osPrices = {
     ],
     note: "Single entry, valid 6 months, stay up to 1 month.",
   },
-  "thailand-visa": { price: 18000, currency: "PKR", label: "Thailand e-Visa", note: "Single entry, valid 3 months, stay up to 1 month. Processing about 15 working days." },
+  "thailand-visa": { price: 18000, currency: "PKR", label: "Thailand e-Visa", includesVisaFee: true, note: "Embassy fee and our service charges included. Single entry, valid 3 months, stay up to 60 days. Processing about 15 working days." },
   "singapore-visa": {
     price: 12000,
     currency: "PKR",

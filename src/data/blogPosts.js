@@ -116,7 +116,7 @@ const basePosts = [
       { type: "h2", text: "Standard Tourist e-Visa" },
       {
         type: "p",
-        text: "The standard single-entry tourist e-visa allows a stay of up to 60 days and is the right choice for a one-off holiday or short family visit. Processing generally takes around two weeks, so applying well ahead of your travel date is strongly recommended.",
+        text: "The standard single-entry tourist e-visa allows a stay of up to 60 days and is the right choice for a one-off holiday or short family visit. Processing takes about 15 working days, so applying well ahead of your travel date is strongly recommended.",
       },
       { type: "h2", text: "Multiple Entry Tourist Visa (METV)" },
       {
@@ -138,7 +138,7 @@ const basePosts = [
       { type: "h2", text: "Drop Box Service" },
       {
         type: "p",
-        text: "Because every field on the Thai e-visa portal must match your supporting documents exactly, a single typo in a name or passport number can trigger a rejection. Our drop box service handles the entire submission for you — document review, form filling and online lodging — so the only thing you need to do is collect your passport once approved.",
+        text: "Because every field on the Thai e-visa portal must match your supporting documents exactly, a single typo in a name or passport number can trigger a rejection. Our drop box service handles the entire submission for you — document review, form filling and online lodging — and the approved e-visa reaches you by email or WhatsApp, ready to print.",
       },
     ],
     faqs: [
@@ -148,7 +148,7 @@ const basePosts = [
       },
       {
         q: "How long does a Thailand e-visa take to process?",
-        a: "Standard processing takes around two weeks, though it can occasionally be faster. Applying early avoids last-minute stress.",
+        a: "About 15 working days after submission. It can take longer in busy months, so apply at least four weeks before you travel.",
       },
       {
         q: "Which is better — single entry or multiple entry Thailand visa?",

@@ -166,6 +166,25 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
       { question: "Malaysia visit visa for 6 months — is it possible?", answer: "An e-Visa is valid for 6 months and a sticker visa is usually valid for up to 6 months, but each visit is limited to 30 days. Longer stays need a different visa category." },
     );
   }
+  if (country.slug === "thailand-visa") {
+    const own = {
+      "Thailand visit visa price in Pakistan for 1 month": "Rs 18,000, with the embassy fee and our service charges included. The same single-entry tourist visa covers one week, one month or any stay up to 60 days.",
+      "Thailand e visa price in Pakistan": "The Thailand tourist e-Visa costs Rs 18,000 through O.S Travel & Tours. The embassy fee and our service charges are both included.",
+      "Thailand visa for Pakistani open or not?": "Thailand issues tourist e-Visas to Pakistani passport holders through the Royal Thai Embassy in Islamabad. Rules can change without notice, so ask us on WhatsApp for the current position before you buy tickets.",
+      "Thailand visa agent in Islamabad": "O.S Travel & Tours in Blue Area, Islamabad is an authorized Thailand visa drop box agent, recognized by the Royal Thai Embassy in Islamabad. We are DTS-licensed with 10+ years of experience and serve all of Pakistan on WhatsApp: 0333-5542877.",
+      "Thailand visa for Pakistani processing time": "About 15 working days after the application is submitted. It can take longer in busy months, so apply at least four weeks before you travel.",
+    };
+    const out = faqs.map((f) => (own[f.question] ? { ...f, answer: own[f.question] } : f));
+    out.splice(2, 0,
+      { question: "How much bank balance is required for a Thailand visa from Pakistan?", answer: "The amount depends on your trip and your profile. The embassy wants a six-month bank statement and an account maintenance letter that match your income. Send us your statement on WhatsApp (0333-5542877) and we will advise you before you apply." },
+      { question: "Can Pakistanis get a Thailand visa on arrival?", answer: "No. Pakistani passport holders must get the visa before they travel, through the official Thai e-Visa system." },
+      { question: "Is the Thailand visa fee refundable if the visa is refused?", answer: "No. The embassy fee and our service charges are not refundable if the visa is refused. The embassy makes the final decision." },
+    );
+    out.push(
+      { question: "Why was my Thailand visa refused, and can I apply again?", answer: "Common reasons are hotel or ticket dates that do not match the form, no proof that you live in Pakistan, a sudden bank deposit, or bookings the embassy cannot verify. You can apply again after fixing the problem, with a new fee." },
+    );
+    return out;
+  }
   if (country.slug === "singapore-visa") {
     const own = {
       "Singapore visit visa price in Pakistan for 1 month": "The Singapore tourist visa allows a stay of up to 30 days. It costs Rs 18,000 direct from ICA with the LOI provided by us, or Rs 12,000 through the Karachi Consulate if you provide the LOI. Both prices include the visa fee and our service charges.",

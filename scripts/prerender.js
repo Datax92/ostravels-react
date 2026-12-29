@@ -389,7 +389,7 @@ for (const country of visaCountries) {
     changefreq: "monthly",
     h1: visaPageTitle(country),
     content: countryHtml(country),
-    keywords: ["uzbekistan-visa", "singapore-visa"].includes(country.slug) ? visaCountryKeywords(country.name) : undefined,
+    keywords: ["uzbekistan-visa", "singapore-visa", "thailand-visa"].includes(country.slug) ? visaCountryKeywords(country.name) : undefined,
     faqs: countryFaqs(country, { route: routeFor(country) }),
     crumbs: [["Visa Services", "/visa/"], [country.name]],
     // Pages with their own `updated` date: real lastmod plus Service/Offer schema.
