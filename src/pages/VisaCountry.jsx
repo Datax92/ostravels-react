@@ -257,7 +257,7 @@ export default function VisaCountry() {
               </div>
 
               {/* FAQ Section with schema */}
-              <FAQAccordion items={[...searchFaqs(country, { route: dir ? routeOf(dir) : null }), ...countryFaqs.slice(3).filter((f) => !["egypt-visa", "indonesia-visa", "thailand-visa"].includes(slug) || !f.question.startsWith("Why choose"))]} id={`visa-${country.slug}`} />
+              <FAQAccordion items={[...searchFaqs(country, { route: dir ? routeOf(dir) : null }), ...countryFaqs.slice(3).filter((f) => !["egypt-visa", "indonesia-visa", "thailand-visa", "malaysia-visa"].includes(slug) || !f.question.startsWith("Why choose"))]} id={`visa-${country.slug}`} />
             </div>
 
             <aside className="detail__side">

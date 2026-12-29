@@ -165,6 +165,9 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
     faqs.splice(1, 0,
       { question: "Malaysia visit visa for 6 months — is it possible?", answer: "An e-Visa is valid for 6 months and a sticker visa is usually valid for up to 6 months, but each visit is limited to 30 days. Longer stays need a different visa category." },
     );
+    faqs.push(
+      { question: "Why choose O.S Travel & Tours for your Malaysia visa?", answer: "We are an authorized Malaysia visa drop box in Islamabad, and the letter from the High Commission of Malaysia is on this page. We handle both the e-Visa and the sticker visa and check every document before submission. We are government-licensed (DTS ID-1878) with 10+ years of experience and an office in Blue Area, Islamabad." },
+    );
   }
   if (country.slug === "thailand-visa") {
     const own = {

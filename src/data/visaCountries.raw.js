@@ -31,6 +31,20 @@ export const visaCountriesRaw = [
     seoTitle: "Malaysia Visit Visa from Pakistan 2027",
     leadPhrase: "Malaysia visit visa from Pakistan",
     metaDescription: "e-Visa or sticker visa via our authorized drop box in Islamabad. 30-day stay, documents and processing time.",
+    whyUs: [
+      "O.S Travel & Tours is an authorized Malaysia visa drop box in Islamabad. You can read the letter from the High Commission of Malaysia on this page.",
+      "We file the e-Visa on the official Malaysia portal or submit your sticker visa through the drop box, and check every document first. We are also government-licensed (DTS ID-1878) and IATA-approved, with 10+ years of experience and an office in Blue Area, Islamabad.",
+    ],
+    // The letter is for 18 January to 31 December 2020. Replace the image when a newer one is available.
+    letter: {
+      h2: "Our Letter from the High Commission of Malaysia",
+      text: "In this letter the High Commission of Malaysia in Islamabad reappoints O.S Travel & Tours as its Authorised Visa Agent.",
+      image: "/img/letters/malaysia-high-commission-visa-agent-letter-os-travel.webp",
+      thumb: "/img/letters/malaysia-high-commission-visa-agent-letter-os-travel-480.webp",
+      alt: "Letter from the High Commission of Malaysia, Islamabad, reappointing O.S Travel & Tours as an Authorised Visa Agent",
+      caption: "Reference number, officer's name and signature blurred for security. Tap to read the full letter.",
+      width: 480, height: 680,
+    },
     // Nearby countries come first on every page; the last five differ from page to page.
     explore: {
       h2: "Explore Other Visa Destinations from Pakistan",
