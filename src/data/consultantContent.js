@@ -342,7 +342,7 @@ function buildConsultantContent(entry) {
 
   const intro = [
     `Looking for a ${n} ${l} in Islamabad? The visa desk at O.S Travel & Tours (OS Travels) in Blue Area (G-6/2) advises Pakistani travellers on ${n} visits — from the first profile check to the day you submit. ${routeLine}`,
-    entry.key === "thailand" && "The Royal Thai Embassy in Islamabad officially appointed O.S Travel & Tours as its Visa Processing Service Company for 12 October 2023 to 11 October 2025. The embassy's letter is on our Thailand visa page.",
+    entry.key === "thailand" && "O.S Travel & Tours is an official, authorized Thailand visa drop box, approved by the Royal Thai Embassy in Islamabad. The embassy's letter is on our Thailand visa page.",
     entry.key === "singapore" && "We work in partnership with an ICA-approved travel agent in Singapore. ICA is Singapore's Immigration & Checkpoints Authority, the office that decides every visa. Our partner provides the LOI (letter of introduction) for your tourist visa and submits your application to ICA.",
     notice
       ? `We are also an authorized ${n} visa drop box agent, so after the consultation your file can be lodged through our office.`
