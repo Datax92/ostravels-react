@@ -982,7 +982,6 @@ export const visaCountriesRaw = [
       "Return air ticket and hotel booking",
       "CNIC copy and bank statement (for our file check and sticker visas)",
       "Approval letter from a Vietnamese host or company (sticker visa only)",
-      POLIO,
     ],
     description: [
       "Vietnam opened its e-visa to every nationality in August 2023, and Pakistanis can now stay up to 90 days on one application. The government fee is USD 25 for a single entry or USD 50 for multiple entries, and it is not refunded if the visa is refused.",
