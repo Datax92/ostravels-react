@@ -489,6 +489,12 @@ export const visaCountriesRaw = [
     leadPhrase: "Azerbaijan visa from Pakistan",
     updated: "2026-12-28",
     metaDescription: "Baku e-visa in 3 working days, urgent in 3 working hours. Only a passport needed. Apply on WhatsApp.",
+    explore: {
+      h2: "Explore Other Visa Destinations from Pakistan",
+      agentLinks: ["Visa Consultant for Azerbaijan Visa in Islamabad", "Best Travel Agent for Azerbaijan Visa in Islamabad"],
+      text: "Planning another trip? See the visa price, documents and processing time for these popular destinations.",
+      slugs: ["uzbekistan-visa", "turkey-visa", "malaysia-visa", "thailand-visa", "singapore-visa", "tajikistan-visa", "kazakhstan", "kyrgyzstan-visa", "indonesia-visa", "vietnam-visa"],
+    },
     facts: [
       { label: "Visa Type", value: "Single-entry tourist e-Visa (ASAN)" },
       { label: "Application", value: "Online on the official ASAN Visa portal (evisa.gov.az)" },
