@@ -48,7 +48,9 @@ export default function VisaCountry() {
     },
     {
       question: `Why choose O.S Travel & Tours for ${country.name} visa assistance in Islamabad?`,
-      answer: `With 10+ years of travel industry experience, physical offices in Blue Area Islamabad, and high visa approval track records, our team provides pre-submission file audits to avoid common consular refusals.`
+      answer: slug === "singapore-visa"
+        ? "We have a partnership with an ICA-approved travel agent in Singapore, who provides the LOI for tourist visas and submits your application to ICA. We are a government-licensed agency with 10+ years of experience and an office in Blue Area, Islamabad, and we check every file before it is submitted."
+        : `With 10+ years of travel industry experience, physical offices in Blue Area Islamabad, and high visa approval track records, our team provides pre-submission file audits to avoid common consular refusals.`
     }
   ];
 

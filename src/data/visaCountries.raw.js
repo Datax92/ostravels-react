@@ -221,12 +221,12 @@ export const visaCountriesRaw = [
       "Letter of introduction (LOI): we provide it for a tourist visa direct from ICA; you provide it for the Karachi Consulate",
     ],
     description: [
-      "Pakistani citizens need a visa for Singapore, and it is electronic: nothing is stuck in your passport. O.S Travel & Tours offers two routes. Direct from ICA Singapore costs Rs 18,000 and we provide the letter of introduction (LOI). Through the Singapore Consulate in Karachi it costs Rs 12,000 and you provide the LOI yourself.",
-      "ICA is Singapore's Immigration & Checkpoints Authority, the office that decides every visa. We work in partnership with a travel agent in Singapore that is registered with ICA. That partner gives the LOI for your tourist visa and submits your application to ICA.",
+      "Pakistani citizens need a visa for Singapore, and it is electronic: nothing is stuck in your passport. O.S Travel & Tours offers two routes. Direct from ICA Singapore costs Rs 18,000 and we provide the letter of introduction (LOI). Through the Singapore Consulate in Karachi it costs Rs 12,000 and you provide the LOI yourself. Both prices include the visa fee and our service charges.",
+      "ICA is Singapore's Immigration & Checkpoints Authority, the office that decides every visa. We work in partnership with an ICA-approved travel agent in Singapore. That partner gives the LOI for your tourist visa and submits your application to ICA.",
       "A direct ICA application usually gets a result in 3 to 5 working days. The Karachi Consulate route takes about 2 weeks. Some cases take longer, because only ICA decides when a visa is issued.",
     ],
     whyUs: [
-      "O.S Travel & Tours works in partnership with an ICA-registered travel agent in Singapore, so you do not need a friend or relative there to give you an LOI for a tourist visa.",
+      "We have a partnership with an ICA-approved travel agent in Singapore. It provides the LOI and submits your application to ICA, so you do not need a friend or relative there to give you an LOI for a tourist visa.",
       "We are a government-licensed (DTS ID-1878) and IATA-approved travel agency in Blue Area, Islamabad, with 10+ years of experience. We check your file before it goes to ICA.",
     ],
     more: [
@@ -238,6 +238,7 @@ export const visaCountriesRaw = [
             ["Price", "Rs 12,000", "Rs 18,000"],
             ["LOI letter", "You provide it", "We provide it"],
             ["Usual time", "About 2 weeks", "3–5 working days"],
+            ["Visa fee and service charges", "Included", "Included"],
           ],
         },
         paragraphs: ["Choose the direct route if you have no contact in Singapore or need the visa soon. Choose the Karachi route if a friend, relative or company in Singapore can give you the LOI."],
