@@ -40,6 +40,7 @@ export const osPrices = {
     price: 12000,
     currency: "PKR",
     label: "Singapore e-Visa",
+    includesVisaFee: true,
     options: [
       { label: "Direct from ICA Singapore (we provide the LOI)", price: 18000 },
       { label: "Karachi Consulate (you provide the LOI)", price: 12000 },

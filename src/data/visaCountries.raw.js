@@ -195,7 +195,7 @@ export const visaCountriesRaw = [
     metaDescription: "Direct from ICA with the LOI letter included, usually 3-5 working days. Documents and steps.",
     explore: {
       h2: "Explore Other Visa Destinations from Pakistan",
-      agentLinks: ["Visa Consultant for Singapore Visa in Islamabad", "Best Travel Agent for Singapore Visa in Islamabad"],
+      agentLinks: ["Visa Consultant for Singapore Visa in Islamabad: ICA-Approved Agent Partnership", "Best Travel Agent for Singapore Visa in Islamabad: ICA-Approved Agent Partnership"],
       text: "Planning another trip? See the visa price, documents and processing time for these popular destinations.",
       slugs: ["malaysia-visa", "thailand-visa", "indonesia-visa", "vietnam-visa", "hongkong-visa", "south-korea-visa", "dubai-uae-visa", "sri-lanka-visa", "qatar-visa", "georgia-visa"],
     },

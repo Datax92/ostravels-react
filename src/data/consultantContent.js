@@ -342,10 +342,11 @@ function buildConsultantContent(entry) {
 
   const intro = [
     `Looking for a ${n} ${l} in Islamabad? The visa desk at O.S Travel & Tours (OS Travels) in Blue Area (G-6/2) advises Pakistani travellers on ${n} visits — from the first profile check to the day you submit. ${routeLine}`,
+    entry.key === "singapore" && "We work in partnership with an ICA-approved travel agent in Singapore. ICA is Singapore's Immigration & Checkpoints Authority, the office that decides every visa. Our partner provides the LOI (letter of introduction) for your tourist visa and submits your application to ICA.",
     notice
       ? `We are also an authorized ${n} visa drop box agent, so after the consultation your file can be lodged through our office.`
       : `We are licensed by the Department of Tourist Services (DTS), Government of Pakistan, and have advised Pakistani travellers for ${site.stats[0].value} years.`,
-  ];
+  ].filter(Boolean);
 
   const sections = [
     { h2: `What Our ${n} Visa Consultant Reviews`, list: scope(entry, kind, where) },
@@ -353,6 +354,15 @@ function buildConsultantContent(entry) {
       h2: `Which ${n} Visa Fits Your Trip?`,
       paragraphs: [`Tell the consultant why you are travelling — the purpose decides the visa category and the supporting documents. We handle visit, tourist, family and business-visit travel only.`],
       table: purposes(entry, kind),
+    },
+    entry.key === "singapore" && {
+      h2: "Our ICA-Approved Agent Partnership in Singapore",
+      list: [
+        "Your tourist visa application goes to ICA through our partner agent in Singapore.",
+        "The LOI is provided by the partner agent, so you do not need a friend or relative in Singapore.",
+        "Rs 18,000 covers the LOI, the visa fee and our service charges.",
+        "The result usually comes in 3–5 working days. ICA makes the final decision, and it can take longer.",
+      ],
     },
     kind !== "schengen" && {
       h2: `Profile Check — What We Look at First`,
@@ -443,7 +453,7 @@ function buildConsultantContent(entry) {
     },
     {
       question: `Which is the best travel agency for a ${n} visa in Pakistan?`,
-      answer: `Choose a DTS-licensed agency with a real office, a written price and no "guaranteed visa" promises. O.S Travel & Tours in Blue Area, Islamabad${notice ? ` is an authorized ${n} visa drop box agent and` : ""} has advised Pakistani travellers for ${site.stats[0].value} years; the ${n} service is ${priceText}.`,
+      answer: `Choose a DTS-licensed agency with a real office, a written price and no "guaranteed visa" promises. O.S Travel & Tours in Blue Area, Islamabad${notice ? ` is an authorized ${n} visa drop box agent and` : n === "Singapore" ? " works in partnership with an ICA-approved travel agent in Singapore and" : ""} has advised Pakistani travellers for ${site.stats[0].value} years; the ${n} service is ${priceText}.`,
     },
     {
       question: `Where can I meet a ${n} visa consultant in Islamabad?`,
@@ -481,8 +491,8 @@ function buildConsultantContent(entry) {
 
   return {
     title: consultantTitle(entry),
-    metaDescription: `${n} ${l} in Islamabad: free profile check, file review & refusal help at our Blue Area office or on WhatsApp. DTS-licensed O.S Travel & Tours.`,
-    h1: TITLE_OVERRIDES[entry.key] || `${n} ${label(entry)} in Islamabad`,
+    metaDescription: n === "Singapore" ? "Singapore visa consultant in Islamabad, in partnership with an ICA-approved agent in Singapore. LOI provided, free profile check. WhatsApp O.S Travel & Tours." : `${n} ${l} in Islamabad: free profile check, file review & refusal help at our Blue Area office or on WhatsApp. DTS-licensed O.S Travel & Tours.`,
+    h1: n === "Singapore" ? "Singapore Visa Consultant in Islamabad, Partnered with an ICA-Approved Agent" : TITLE_OVERRIDES[entry.key] || `${n} ${label(entry)} in Islamabad`,
     intro,
     sections,
     faqs,
