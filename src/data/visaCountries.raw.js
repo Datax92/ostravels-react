@@ -963,7 +963,28 @@ export const visaCountriesRaw = [
     slug: "vietnam-visa",
     name: "Vietnam",
     route: "evisa",
-    metaDescription: "e-visa up to 90 days or sticker visa through an authorized agent. USD 25 fee, documents, entry ports and processing time.",
+    // Most-searched phrase for this page.
+    seoTitle: "Vietnam Visa from Pakistan 2027: Price & e-Visa",
+    leadPhrase: "Vietnam visa from Pakistan",
+    metaDescription: "e-Visa up to 90 days, or a sticker visa. Documents, processing time and visa agent in Islamabad. Apply on WhatsApp.",
+    updated: "2026-12-29",
+    explore: {
+      h2: "Explore Other Visa Destinations from Pakistan",
+      agentLinks: ["Visa Consultant for Vietnam Visa in Islamabad", "Best Travel Agent for Vietnam Visa in Islamabad"],
+      text: "Planning another trip? See the visa price, documents and processing time for these popular destinations.",
+      slugs: ["thailand-visa", "malaysia-visa", "cambodia-visa", "singapore-visa", "indonesia-visa", "philippine-visa", "hongkong-visa", "china-visa", "sri-lanka-visa", "azerbaijan-visa"],
+    },
+    // Personal details and numbers are removed from the images themselves. Never publish an unredacted visa.
+    sampleVisa: [
+      {
+        h2: "Vietnam Visa Sample",
+        image: "/img/visas/vietnam-e-visa-sample-os-travel.webp",
+        thumb: "/img/visas/vietnam-e-visa-sample-os-travel-640.webp",
+        alt: "Sample Vietnam e-Visa for a Pakistani citizen: tourist, single entry, valid 18 December 2026 to 16 January 2027",
+        caption: "Vietnam tourist e-Visa: single entry, valid for the 30 days requested. Personal details are hidden. Tap to enlarge.",
+        width: 640, height: 785,
+      },
+    ],
     facts: [
       { label: "Visa Type", value: "e-Visa, single or multiple entry, or a sticker visa" },
       { label: "Application", value: "Online at evisa.gov.vn, or by sticker visa through our authorized drop box in Islamabad" },
@@ -984,6 +1005,7 @@ export const visaCountriesRaw = [
       "Approval letter from a Vietnamese host or company (sticker visa only)",
     ],
     description: [
+      "Pakistani citizens need a visa for Vietnam, and tourists can get it online. The Vietnam e-Visa costs Rs 15,000 with O.S Travel & Tours and takes 7 to 10 days. It can be single or multiple entry, for a stay of up to 90 days.",
       "Vietnam opened its e-visa to every nationality in August 2023, and Pakistanis can now stay up to 90 days on one application. The government fee is USD 25 for a single entry or USD 50 for multiple entries, and it is not refunded if the visa is refused.",
       "The sticker visa still exists for travellers who need it, for example for a business invitation or an entry point the e-visa does not cover. It requires an approval letter from Vietnam. O.S Travel & Tours is an authorized drop box agent for the Embassy of Vietnam in Islamabad and handles both.",
       "Vietnam is good value once you arrive. The flight, with one stop, is usually the largest cost of the trip.",
@@ -1003,6 +1025,16 @@ export const visaCountriesRaw = [
       "We file the e-Visa on the official Vietnam website or submit your sticker visa through the drop box, and check every document first. We are also government-licensed (DTS ID-1878) and IATA-approved, with 10+ years of experience and an office in Blue Area, Islamabad.",
     ],
     more: [
+      {
+        h2: "How to Apply for a Vietnam Visa from Pakistan",
+        ordered: [
+          "Send your passport scan, photograph and travel dates on WhatsApp (0333-5542877). You can apply from Lahore, Karachi, Peshawar or any other city.",
+          "Tell us the airport where you will land, and whether you need single or multiple entry.",
+          "We check your documents and match every detail with your passport.",
+          "We fill in the application on the official website, evisa.gov.vn, and submit it.",
+          "You receive the approved e-Visa on WhatsApp or email. Check your name, passport number and dates, then print a copy for the airport.",
+        ],
+      },
       {
         h2: "Vietnam e-Visa or Sticker Visa?",
         table: [

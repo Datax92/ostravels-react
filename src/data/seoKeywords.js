@@ -66,6 +66,17 @@ const thailandKeywords = [
   "Thailand Visa Agent in Islamabad", "Thailand Visa Consultant in Islamabad", "Best Travel Agent for Thailand Visa",
 ];
 
+// "Authorized" phrases stay out of this list until the embassy issues the renewed drop box letter.
+const vietnamKeywords = [
+  "Vietnam Visa from Pakistan", "Vietnam Visa Price in Pakistan 2027", "Vietnam Visit Visa from Pakistan", "Vietnam Visa for Pakistani",
+  "Vietnam Visa Fee for Pakistani", "Vietnam e-Visa from Pakistan", "Vietnam e-Visa for Pakistani Citizens", "Vietnam Tourist Visa from Pakistan",
+  "Vietnam Visa Apply Online Pakistan", "Vietnam Visa Requirements for Pakistani", "Vietnam Visa Documents Pakistan", "Vietnam Visa Processing Time Pakistan",
+  "Vietnam 90 Days Visa Pakistan", "Vietnam Multiple Entry Visa Pakistan", "Vietnam Sticker Visa Pakistan", "Vietnam Business Visa from Pakistan",
+  "Hanoi Visa from Pakistan", "Ho Chi Minh City Visa from Pakistan", "Phu Quoc Visa for Pakistani", "Vietnam Embassy Islamabad Visa",
+  "Vietnam Visa Drop Box Islamabad", "Vietnam Visa Agent in Islamabad", "Vietnam Visa Consultant in Islamabad", "Best Visa Agent for Vietnam Visa",
+  "Best Travel Agent for Vietnam Visa", "Vietnam Visa Agent Pakistan", "Vietnam Visa Lahore", "Vietnam Visa Karachi",
+];
+
 const singaporeKeywords = [
   "Singapore Visa from Pakistan", "Singapore Visa Price in Pakistan 2027", "Singapore Visit Visa from Pakistan", "Singapore Visa for Pakistani",
   "Singapore Visa Fee for Pakistani", "Singapore e-Visa from Pakistan", "Singapore Tourist Visa from Pakistan",
@@ -86,6 +97,7 @@ const uzbekistanKeywords = [
 export function visaCountryKeywords(countryName) {
   if (countryName === "Thailand") return [...thailandKeywords, ...baseKeywords];
   if (countryName === "Singapore") return [...singaporeKeywords, ...baseKeywords];
+  if (countryName === "Vietnam") return [...vietnamKeywords, ...baseKeywords.filter((k) => !/authorized/i.test(k))];
   if (countryName === "Uzbekistan") return [...uzbekistanKeywords, ...baseKeywords];
   return [
     `Best ${countryName} Visa Services`,

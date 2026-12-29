@@ -293,6 +293,9 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
   }
   if (country.slug === "vietnam-visa") {
     faqs.push(
+      { question: "Do Pakistani citizens need a visa for Vietnam?", answer: "Yes. Pakistani passport holders need a visa before they travel. Tourists can apply online for an e-Visa, single or multiple entry, for a stay of up to 90 days. A 30-day exemption exists only for Phu Quoc island when you fly in from abroad." },
+      { question: "Can I apply for a Vietnam visa from Lahore, Karachi or another city?", answer: "Yes. The e-Visa is fully online, so clients in Lahore, Karachi, Peshawar, Rawalpindi, Faisalabad, Multan and other cities can send their documents on WhatsApp (0333-5542877)." },
+      { question: "Which is the best travel agent for a Vietnam visa in Islamabad?", answer: "Choose an agent with a government licence, a real office and a written price. O.S Travel & Tours is licensed by the Department of Tourist Services (ID-1878), IATA-approved and based in Blue Area, Islamabad, with 10+ years of experience. A Vietnam e-Visa costs Rs 15,000." },
       { question: "Why choose O.S Travel & Tours for your Vietnam visa?", answer: "We are an authorized Vietnam visa drop box in Islamabad. We handle both the e-Visa and the sticker visa and check every document before submission. We are government-licensed (DTS ID-1878) with 10+ years of experience and an office in Blue Area, Islamabad." },
     );
   }
