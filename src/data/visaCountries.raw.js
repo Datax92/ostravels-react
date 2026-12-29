@@ -189,6 +189,12 @@ export const visaCountriesRaw = [
     name: "Singapore",
     route: "evisa",
     metaDescription: "why you must apply through an authorised agent or local contact, documents, 30-day stay, SG Arrival Card and timing.",
+    explore: {
+      h2: "Explore Other Visa Destinations from Pakistan",
+      agentLinks: ["Visa Consultant for Singapore Visa in Islamabad", "Best Travel Agent for Singapore Visa in Islamabad"],
+      text: "Planning another trip? See the visa price, documents and processing time for these popular destinations.",
+      slugs: ["malaysia-visa", "thailand-visa", "indonesia-visa", "vietnam-visa", "hongkong-visa", "south-korea-visa", "dubai-uae-visa", "sri-lanka-visa", "qatar-visa", "georgia-visa"],
+    },
     facts: [
       { label: "Visa Type", value: "Electronic entry visa (tourist, family or business visit)" },
       { label: "Application", value: "Online to Singapore's ICA through an authorised visa agent or a local contact in Singapore" },
@@ -323,6 +329,12 @@ export const visaCountriesRaw = [
       alt: "Letter of appreciation from the Ambassador of Indonesia to Pakistan to the CEO of O.S Travel & Tours, 21 August 2025",
       caption: "Letter dated 21 August 2025. Signature blurred for security. Tap to enlarge.",
       width: 480, height: 668,
+    },
+    explore: {
+      h2: "Explore Other Visa Destinations from Pakistan",
+      agentLinks: ["Visa Consultant for Indonesia Visa in Islamabad", "Best Travel Agent for Indonesia Visa in Islamabad"],
+      text: "Planning another trip? See the visa price, documents and processing time for these popular destinations.",
+      slugs: ["malaysia-visa", "thailand-visa", "singapore-visa", "vietnam-visa", "philippine-visa", "cambodia-visa", "jordan-visa", "oman-visa", "egypt-visa", "tajikistan-visa"],
     },
     facts: [
       { label: "Visa Type", value: "Single-entry tourist e-Visa (C1) or sticker visa" },
