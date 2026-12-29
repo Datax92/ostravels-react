@@ -62,7 +62,7 @@ const thailandKeywords = [
   "Thailand Visa from Pakistan", "Thailand Visa Price in Pakistan 2027", "Thailand Visit Visa from Pakistan", "Thailand Visa for Pakistani",
   "Thailand Visa Fee for Pakistani", "Thailand e-Visa from Pakistan", "Thailand Tourist Visa from Pakistan", "Thai Visa Pakistan", "Bangkok Visa from Pakistan",
   "Phuket Visa from Pakistan", "Thailand Visa Bank Statement Requirement Pakistan", "Thailand Visa Processing Time Pakistan", "Thailand Visa Requirements for Pakistani",
-  "Thailand Visa Drop Box Islamabad", "Authorized Thailand Visa Agent Islamabad", "Royal Thai Embassy Islamabad Visa", "TDAC Thailand",
+  "Thailand Visa Drop Box Islamabad", "Thailand Visa Fee Submission Islamabad", "Thai Embassy Islamabad Fee Submission", "Thailand e-Visa Fee Payment Pakistan", "Authorized Thailand Visa Agent Islamabad", "Royal Thai Embassy Islamabad Visa", "TDAC Thailand",
   "Thailand Visa Agent in Islamabad", "Thailand Visa Consultant in Islamabad", "Best Travel Agent for Thailand Visa",
 ];
 

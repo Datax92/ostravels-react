@@ -356,6 +356,10 @@ function buildConsultantContent(entry) {
       paragraphs: [`Tell the consultant why you are travelling — the purpose decides the visa category and the supporting documents. We handle visit, tourist, family and business-visit travel only.`],
       table: purposes(entry, kind),
     },
+    entry.key === "thailand" && {
+      h2: "Applied Online Yourself? We Submit Your Embassy Fee",
+      paragraphs: ["The Thai e-Visa fee is paid in person at the embassy in Islamabad. If you live in another city, we can submit your fee and fee slip for you. The total is Rs 16,000: the embassy fee of Rs 13,000 and our service charges of Rs 3,000."],
+    },
     entry.key === "singapore" && {
       h2: "Our ICA-Approved Agent Partnership in Singapore",
       list: [

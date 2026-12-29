@@ -579,7 +579,7 @@ export const visaCountriesRaw = [
       "Pakistani citizens need a visa for Thailand before they travel. The Thailand tourist visa costs Rs 18,000 with O.S Travel & Tours, and that includes the embassy fee and our service charges. It is a single-entry e-Visa, valid for 3 months, with a stay of up to 60 days.",
       "Since 1 January 2025 Thai visas for people in Pakistan are applied for online. You no longer hand in your passport: documents are uploaded to Thailand's official e-Visa website, the fee is paid, and the approved visa arrives by email.",
       "Two rules catch people out. You must be physically in Pakistan during the whole application and upload proof of it. The embassy also rejects any file with a fake ticket or hotel booking, and says it may blacklist both the applicant and the agent. We use only real, verifiable bookings.",
-      "O.S Travel & Tours is an authorized drop box agent for Thailand. The embassy also lets you apply yourself on the official website; clients use us to have the documents checked and to avoid a refusal over a small mismatch.",
+      "O.S Travel & Tours is an authorized drop box agent for Thailand. The embassy also lets you apply yourself on the official website; clients use us to have the documents checked and to avoid a refusal over a small mismatch. If you have already applied yourself, we can submit your embassy fee in Islamabad for you.",
     ],
     more: [
       {
@@ -594,6 +594,34 @@ export const visaCountriesRaw = [
         ],
       },
       {
+        h2: "Thailand Visa Fee: What Rs 18,000 Covers",
+        list: [
+          "The embassy visa fee",
+          "Our service charges: document check, online form and submission",
+        ],
+        paragraphs: ["Your air ticket and hotel stay are separate. The embassy fee and our service charges are not refundable if the visa is refused or you cancel after submission. Time and approval are decided by the embassy."],
+      },
+      {
+        h2: "Applied Online Yourself? We Submit Your Fee at the Thai Embassy",
+        paragraphs: ["Many people fill in the Thai e-Visa form themselves, but the fee has to be paid in person at the Royal Thai Embassy in Islamabad. If you live in Lahore, Peshawar, Faisalabad, Multan or any other city, you do not need to travel for this. We submit your fee and fee slip at the embassy for you."],
+        compare: {
+          head: ["", "Fee submission only", "Full visa service"],
+          rows: [
+            ["Embassy fee", "Rs 13,000", "Included"],
+            ["Our service charges", "Rs 3,000", "Included"],
+            ["Total", "Rs 16,000", "Rs 18,000"],
+            ["Online form", "You fill it in", "We fill it in"],
+            ["Document check", "Not included", "Included"],
+          ],
+        },
+        ordered: [
+          "Apply on the official Thai e-Visa website and choose the Royal Thai Embassy, Islamabad.",
+          "Send us your application details and fee slip on WhatsApp (0333-5542877).",
+          "Pay us Rs 16,000: the embassy fee of Rs 13,000 and our charges of Rs 3,000.",
+          "We submit the fee at the embassy and confirm it to you on WhatsApp.",
+        ],
+      },
+      {
         h2: "Thailand Itineraries to Consider",
         list: [
           "Bangkok and Pattaya, 5–6 nights: the simplest first trip, with a two-hour road transfer",
@@ -601,15 +629,6 @@ export const visaCountriesRaw = [
           "Phuket and Krabi, 7 nights: islands and boat trips, best from November to March",
         ],
         paragraphs: ["A direct flight from Pakistan to Bangkok takes about five hours. Schedules change by season, so ask us for current options."],
-      },
-      {
-        h2: "Thailand Visa Fee: What Rs 18,000 Covers",
-        list: [
-          "The embassy visa fee",
-          "Our service charges: document check, online form and submission",
-          "Not included: your air ticket and hotel stay",
-        ],
-        paragraphs: ["The embassy fee and our service charges are not refundable if the visa is refused or you cancel after submission. Time and approval are decided by the embassy."],
       },
     ],
     guide: [
