@@ -38,6 +38,17 @@ export const visaCountriesRaw = [
       text: "Planning another trip? See the visa price, documents and processing time for these popular destinations.",
       slugs: ["thailand-visa", "singapore-visa", "indonesia-visa", "vietnam-visa", "cambodia-visa", "sri-lanka-visa", "saudi-arabia-visa", "azerbaijan-visa", "bahrain-visa", "turkey-visa"],
     },
+    // Personal details and numbers are removed from the images themselves. Never publish an unredacted visa.
+    sampleVisa: [
+      {
+        h2: "Malaysia Visa Sample",
+        image: "/img/visas/malaysia-e-visa-sample-os-travel.webp",
+        thumb: "/img/visas/malaysia-e-visa-sample-os-travel-640.webp",
+        alt: "Sample Malaysia e-Visa for a Pakistani citizen: single entry, 30 days, issued 4 December 2026, expires 4 June 2027",
+        caption: "Malaysia e-Visa: single entry, 30-day stay, valid 6 months from issue. Personal details are hidden. Tap to enlarge.",
+        width: 640, height: 907,
+      },
+    ],
     facts: [
       { label: "Visa Type", value: "Tourist e-Visa (online) or sticker visa (High Commission)" },
       { label: "Application", value: "Online on the official Malaysia eVisa portal, or by sticker visa through our authorized drop box in Islamabad" },
@@ -390,6 +401,24 @@ export const visaCountriesRaw = [
       text: "Planning another trip? See the visa price, documents and processing time for these popular destinations.",
       slugs: ["malaysia-visa", "thailand-visa", "singapore-visa", "vietnam-visa", "philippine-visa", "cambodia-visa", "jordan-visa", "oman-visa", "egypt-visa", "tajikistan-visa"],
     },
+    // Personal details and numbers are removed from the images themselves. Never publish an unredacted visa.
+    sampleVisa: [
+      {
+        h2: "Indonesia Visa Samples",
+        image: "/img/visas/indonesia-tourist-sticker-visa-sample-os-travel.webp",
+        thumb: "/img/visas/indonesia-tourist-sticker-visa-sample-os-travel-640.webp",
+        alt: "Sample Indonesia C1 tourist sticker visa issued in Islamabad: single entry, 60-day stay, must be used before 17 March 2027",
+        caption: "Indonesia tourist sticker visa (C1) from Islamabad: single entry, 60 days, use within 3 months. Personal details are hidden. Tap to enlarge.",
+        width: 640, height: 474,
+      },
+      {
+        image: "/img/visas/indonesia-e33g-e-visa-sample-os-travel.webp",
+        thumb: "/img/visas/indonesia-e33g-e-visa-sample-os-travel-640.webp",
+        alt: "Sample Indonesia E33G limited stay e-Visa issued to a Pakistani citizen in November 2026",
+        caption: "An Indonesia e-Visa. This one is an E33G limited stay visa for remote workers, not a tourist visa. Personal details are hidden. Tap to enlarge.",
+        width: 640, height: 882,
+      },
+    ],
     facts: [
       { label: "Visa Type", value: "Single-entry tourist e-Visa (C1) or sticker visa" },
       { label: "Application", value: "Online on Indonesia's official e-Visa portal, or by sticker visa through our authorized drop box" },
@@ -575,6 +604,17 @@ export const visaCountriesRaw = [
       text: "Planning another trip? See the visa price, documents and processing time for these popular destinations.",
       slugs: ["uzbekistan-visa", "turkey-visa", "malaysia-visa", "thailand-visa", "singapore-visa", "tajikistan-visa", "kazakhstan", "kyrgyzstan-visa", "indonesia-visa", "vietnam-visa"],
     },
+    // Personal details and numbers are removed from the images themselves. Never publish an unredacted visa.
+    sampleVisa: [
+      {
+        h2: "Azerbaijan Visa Sample",
+        image: "/img/visas/azerbaijan-e-visa-sample-os-travel.webp",
+        thumb: "/img/visas/azerbaijan-e-visa-sample-os-travel-640.webp",
+        alt: "Sample Azerbaijan ASAN e-Visa for a Pakistani citizen: single entry, tourism, 30-day stay, valid 29 December 2026 to 28 March 2027",
+        caption: "Azerbaijan e-Visa (ASAN): single entry, 30-day stay, valid 3 months. Personal details are hidden. Tap to enlarge.",
+        width: 640, height: 907,
+      },
+    ],
     facts: [
       { label: "Visa Type", value: "Single-entry tourist e-Visa (ASAN)" },
       { label: "Application", value: "Online on the official ASAN Visa portal (evisa.gov.az)" },
@@ -666,6 +706,17 @@ export const visaCountriesRaw = [
     name: "Nepal",
     route: "voa",
     metaDescription: "visa on arrival in Kathmandu, one free 30-day visa a year for Pakistanis, online form and embassy option in Islamabad.",
+    // Personal details and numbers are removed from the images themselves. Never publish an unredacted visa.
+    sampleVisa: [
+      {
+        h2: "Nepal Visa Sample",
+        image: "/img/visas/nepal-eta-tourist-visa-sample-os-travel.webp",
+        thumb: "/img/visas/nepal-eta-tourist-visa-sample-os-travel-640.webp",
+        alt: "Sample Nepal eTA for a Pakistani citizen: 30-day free tourist visa issued by the Embassy of Nepal, Islamabad",
+        caption: "Nepal eTA from the Embassy of Nepal, Islamabad: 30-day tourist visa, valid until 21 June 2027. Personal details are hidden. Tap to enlarge.",
+        width: 640, height: 643,
+      },
+    ],
     facts: [
       { label: "Visa Type", value: "Tourist visa on arrival, or in advance from the Embassy of Nepal, Islamabad" },
       { label: "Free Visa", value: "One free 30-day tourist visa per calendar year for Pakistani passports" },
@@ -726,6 +777,24 @@ export const visaCountriesRaw = [
     leadPhrase: "Egypt visit visa from Pakistan",
     updated: "2026-12-28",
     metaDescription: "Documents, bank balance, 6–8 week processing and visa on arrival rules. Apply with a licensed Islamabad agency.",
+    // Personal details and numbers are removed from the images themselves. Never publish an unredacted visa.
+    sampleVisa: [
+      {
+        h2: "Egypt Visa Samples",
+        image: "/img/visas/egypt-tourist-visa-1-month-sample-os-travel.webp",
+        thumb: "/img/visas/egypt-tourist-visa-1-month-sample-os-travel-640.webp",
+        alt: "Sample Egypt sticker visa issued in Islamabad to a Pakistani citizen: single entry, 1-month stay, valid till 28 February 2027",
+        caption: "Egypt sticker visa from Islamabad: single entry, stay 1 month, valid 30 November 2026 to 28 February 2027. Personal details are hidden. Tap to enlarge.",
+        width: 640, height: 445,
+      },
+      {
+        image: "/img/visas/egypt-tourist-visa-2-weeks-sample-os-travel.webp",
+        thumb: "/img/visas/egypt-tourist-visa-2-weeks-sample-os-travel-640.webp",
+        alt: "Sample Egypt sticker visa issued in Islamabad to a Pakistani citizen: single entry, 2-week stay, valid till 9 March 2027",
+        caption: "The embassy decides the stay. This one allows 2 weeks, valid 9 December 2026 to 9 March 2027. Personal details are hidden. Tap to enlarge.",
+        width: 640, height: 462,
+      },
+    ],
     facts: [
       { label: "Visa Type", value: "Single-entry tourist visa" },
       { label: "Submission", value: "Embassy of Egypt, Islamabad" },
