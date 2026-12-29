@@ -989,6 +989,10 @@ export const visaCountriesRaw = [
       "The sticker visa still exists for travellers who need it, for example for a business invitation or an entry point the e-visa does not cover. It requires an approval letter from Vietnam. O.S Travel & Tours is an authorized drop box agent for the Embassy of Vietnam in Islamabad and handles both.",
       "Vietnam is good value once you arrive. The flight, with one stop, is usually the largest cost of the trip.",
     ],
+    whyUs: [
+      "O.S Travel & Tours is an authorized Vietnam visa drop box in Islamabad.",
+      "We file the e-Visa on the official Vietnam website or submit your sticker visa through the drop box, and check every document first. We are also government-licensed (DTS ID-1878) and IATA-approved, with 10+ years of experience and an office in Blue Area, Islamabad.",
+    ],
     more: [
       {
         h2: "Vietnam e-Visa or Sticker Visa?",

@@ -291,5 +291,10 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
     );
     return out;
   }
+  if (country.slug === "vietnam-visa") {
+    faqs.push(
+      { question: "Why choose O.S Travel & Tours for your Vietnam visa?", answer: "We are an authorized Vietnam visa drop box in Islamabad. We handle both the e-Visa and the sticker visa and check every document before submission. We are government-licensed (DTS ID-1878) with 10+ years of experience and an office in Blue Area, Islamabad." },
+    );
+  }
   return faqs;
 }
