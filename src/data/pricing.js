@@ -44,7 +44,7 @@ export const osPrices = {
       { label: "Direct from ICA Singapore (we provide the LOI)", price: 18000 },
       { label: "Karachi Consulate (you provide the LOI)", price: 12000 },
     ],
-    note: "Both prices include the visa fee and our service charges. LOI is the letter of introduction (invitation letter). Visa valid 2 months, stay up to 1 month. Recommended bank statement closing balance: Rs 1.8 million. Payment is not refundable on either route.",
+    note: "Both prices include the visa fee and our service charges. LOI is the letter of introduction (invitation letter). Visa valid 2 months, stay up to 1 month. Payment is not refundable on either route.",
   },
   "indonesia-visa": {
     price: 28000,

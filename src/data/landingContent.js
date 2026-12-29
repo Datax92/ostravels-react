@@ -174,7 +174,7 @@ function buildGuideContent(entry) {
     },
     {
       question: `What bank balance is needed for a ${n} visa?`,
-      answer: n === "Singapore" ? "We recommend a closing balance of about Rs 1.8 million (18 lakh) with a steady statement. It is a recommendation, not a fixed rule. We review your statement before submission." : d.minimalDocs ? `We do not need a bank statement for the ${n} e-visa. Only your passport is required.` : arrival ? `No fixed figure is published for most countries. Carry enough cash and a working card for hotels, food and transport for the whole stay, because immigration may ask.` : `There is no single official figure for most countries; the ${kind === "evisa" ? "visa officer" : "embassy"} wants to see a stable 6-month statement that comfortably covers your trip. We review your statement before submission and advise if it needs strengthening.`,
+      answer: n === "Singapore" ? "ICA does not publish a fixed amount. A steady statement that matches your income and covers your trip matters most. Send us your statement on WhatsApp and we will advise you before you apply." : d.minimalDocs ? `We do not need a bank statement for the ${n} e-visa. Only your passport is required.` : arrival ? `No fixed figure is published for most countries. Carry enough cash and a working card for hotels, food and transport for the whole stay, because immigration may ask.` : `There is no single official figure for most countries; the ${kind === "evisa" ? "visa officer" : "embassy"} wants to see a stable 6-month statement that comfortably covers your trip. We review your statement before submission and advise if it needs strengthening.`,
     },
     {
       question: `Can I apply for a ${n} visa from outside Islamabad?`,
