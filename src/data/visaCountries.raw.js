@@ -36,7 +36,7 @@ export const visaCountriesRaw = [
       h2: "Explore Other Visa Destinations from Pakistan",
       agentLinks: ["Visa Consultant for Malaysia Visa in Islamabad", "Best Travel Agent for Malaysia Visa in Islamabad"],
       text: "Planning another trip? See the visa price, documents and processing time for these popular destinations.",
-      slugs: ["thailand-visa", "singapore-visa", "indonesia-visa", "vietnam-visa", "cambodia-visa", "sri-lanka-visa", "maldives-visa", "azerbaijan-visa", "bahrain-visa", "turkey-visa"],
+      slugs: ["thailand-visa", "singapore-visa", "indonesia-visa", "vietnam-visa", "cambodia-visa", "sri-lanka-visa", "saudi-arabia-visa", "azerbaijan-visa", "bahrain-visa", "turkey-visa"],
     },
     facts: [
       { label: "Visa Type", value: "Tourist e-Visa (online) or sticker visa (High Commission)" },
