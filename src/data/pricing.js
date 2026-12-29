@@ -41,10 +41,10 @@ export const osPrices = {
     currency: "PKR",
     label: "Singapore e-Visa",
     options: [
-      { label: "Singapore e-Visa — Direct", price: 18000 },
-      { label: "Singapore e-Visa — Karachi Consulate", price: 12000 },
+      { label: "Direct from ICA Singapore (we provide the LOI)", price: 18000 },
+      { label: "Karachi Consulate (you provide the LOI)", price: 12000 },
     ],
-    note: "Valid 2 months, stay up to 1 month. Bank statement closing balance of Rs 1.8 million needed.",
+    note: "LOI is the letter of introduction (invitation letter). Visa valid 2 months, stay up to 1 month. Bank statement closing balance of Rs 1.8 million needed. Payment is not refundable on either route.",
   },
   "indonesia-visa": {
     price: 28000,

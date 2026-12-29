@@ -188,7 +188,11 @@ export const visaCountriesRaw = [
     slug: "singapore-visa",
     name: "Singapore",
     route: "evisa",
-    metaDescription: "why you must apply through an authorised agent or local contact, documents, 30-day stay, SG Arrival Card and timing.",
+    // Most-searched phrase for this page.
+    seoTitle: "Singapore Visa from Pakistan 2027: Price & LOI",
+    leadPhrase: "Singapore visa from Pakistan",
+    updated: "2026-12-29",
+    metaDescription: "Direct from ICA with the LOI letter included, usually 3-5 working days. Documents and steps.",
     explore: {
       h2: "Explore Other Visa Destinations from Pakistan",
       agentLinks: ["Visa Consultant for Singapore Visa in Islamabad", "Best Travel Agent for Singapore Visa in Islamabad"],
@@ -197,9 +201,11 @@ export const visaCountriesRaw = [
     },
     facts: [
       { label: "Visa Type", value: "Electronic entry visa (tourist, family or business visit)" },
-      { label: "Application", value: "Online to Singapore's ICA through an authorised visa agent or a local contact in Singapore" },
+      { label: "Application", value: "Direct from ICA Singapore through our partner agent, or through the Singapore Consulate in Karachi" },
+      { label: "LOI (Invitation Letter)", value: "Direct from ICA: we provide it. Karachi Consulate: you provide it" },
+      { label: "Visa Validity", value: "2 months" },
       { label: "Duration Of Stay", value: "Up to 30 days, decided by the officer on arrival" },
-      { label: "Processing Time", value: "Usually 7–15 working days" },
+      { label: "Processing Time", value: "Usually 3–5 working days direct from ICA, or about 2 weeks through the Karachi Consulate" },
       { label: "Arrival Card", value: "SG Arrival Card, free, within 3 days before arrival" },
       terms,
     ],
@@ -212,15 +218,54 @@ export const visaCountriesRaw = [
       "Bank statement with account maintenance letter",
       "Employment letter and last three salary slips, or NTN, tax returns and company letterhead",
       "Return flight booking and hotel booking",
-      "Letter of introduction from a Singapore contact (family or business visits)",
+      "Letter of introduction (LOI): we provide it for a tourist visa direct from ICA; you provide it for the Karachi Consulate",
       POLIO,
     ],
     description: [
-      "Pakistani citizens cannot file a Singapore visa on their own. The Immigration & Checkpoints Authority (ICA) accepts applications only from an authorised visa agent or a local contact in Singapore, so the choice of agent matters more here than for most Asian destinations.",
-      "Nothing is stuck in your passport. An approved visa is electronic: you print it, travel with it, and the officer at Changi decides your length of stay, up to 30 days for most visitors.",
-      "Singapore looks closely at finances and travel history. A steady bank statement, proof of work and a clear plan carry the file, and earlier trips to Malaysia, the Gulf or Europe help. Some of our clients report getting the visa within two or three days, but plan for the longer time shown here.",
+      "Pakistani citizens need a visa for Singapore, and it is electronic: nothing is stuck in your passport. O.S Travel & Tours offers two routes. Direct from ICA Singapore costs Rs 18,000 and we provide the letter of introduction (LOI). Through the Singapore Consulate in Karachi it costs Rs 12,000 and you provide the LOI yourself.",
+      "ICA is Singapore's Immigration & Checkpoints Authority, the office that decides every visa. We work in partnership with a travel agent in Singapore that is registered with ICA. That partner gives the LOI for your tourist visa and submits your application to ICA.",
+      "A direct ICA application usually gets a result in 3 to 5 working days. The Karachi Consulate route takes about 2 weeks. Some cases take longer, because only ICA decides when a visa is issued.",
+    ],
+    whyUs: [
+      "O.S Travel & Tours works in partnership with an ICA-registered travel agent in Singapore, so you do not need a friend or relative there to give you an LOI for a tourist visa.",
+      "We are a government-licensed (DTS ID-1878) and IATA-approved travel agency in Blue Area, Islamabad, with 10+ years of experience. We check your file before it goes to ICA.",
     ],
     more: [
+      {
+        h2: "Direct from ICA or Karachi Consulate: Which Route Is Better?",
+        compare: {
+          head: ["", "Karachi Consulate", "Direct from ICA"],
+          rows: [
+            ["Price", "Rs 12,000", "Rs 18,000"],
+            ["LOI letter", "You provide it", "We provide it"],
+            ["Usual time", "About 2 weeks", "3–5 working days"],
+          ],
+        },
+        paragraphs: ["Choose the direct route if you have no contact in Singapore or need the visa soon. Choose the Karachi route if a friend, relative or company in Singapore can give you the LOI."],
+      },
+      {
+        h2: "What Is an LOI for a Singapore Visa?",
+        paragraphs: ["LOI means letter of introduction. Many people call it an invitation letter. It is ICA's Form V39A, and a local contact in Singapore signs it to introduce you. On our direct ICA route, our partner agent provides the LOI for tourist visas."],
+      },
+      {
+        h2: "How to Apply for a Singapore Visa from Pakistan",
+        ordered: [
+          "Send your passport, photograph and documents on WhatsApp (0333-5542877).",
+          "Choose your route. For the Karachi Consulate, send us your LOI as well.",
+          "We check the file, fill Form 14A and submit the application.",
+          "ICA decides. We send you the e-visa on WhatsApp or email to print.",
+          "File the free SG Arrival Card within three days before you land.",
+        ],
+      },
+      {
+        h2: "Timing, Refusal and Refund: Please Read Before You Pay",
+        list: [
+          "The times on this page are usual times, not a promise. Some cases are delayed.",
+          "After we submit your application, the time and the decision are up to ICA. We cannot speed it up or change the result.",
+          "If the visa is refused or delayed, the payment is not refundable. This applies to both routes.",
+          "Do not buy a non-refundable ticket before the visa is approved.",
+        ],
+      },
       {
         h2: "Singapore Trip Ideas for Pakistani Families",
         list: [
@@ -233,7 +278,7 @@ export const visaCountriesRaw = [
       {
         h2: "Singapore With Malaysia: The Order That Works",
         paragraphs: [
-          "Apply for Singapore first, because an agent must file it and the decision is harder to predict. File the Malaysia e-Visa once your dates are firm. Each country also has its own arrival card. We match the bookings in both applications so the dates never contradict each other.",
+          "Apply for Singapore first, because its decision is harder to predict. File the Malaysia e-Visa once your dates are firm. Each country also has its own arrival card. We match the bookings in both applications so the dates never contradict each other.",
         ],
       },
     ],

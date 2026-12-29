@@ -19,6 +19,9 @@ export const REGION_NAMES = [...Object.keys(REGIONS).slice(0, 4), "Europe", "Ame
 // Worst case in working days: "12-15 Working Days" → 15, "24 Hours" → 1,
 // "2 to 3 weeks" → 15, "45 calendar days" → 33. null if unknown.
 export function processingDays(text) {
+  // "3–5 working days direct from ICA, or about 2 weeks ...": two routes, each with its own unit; use the longest.
+  const routes = (text || "").split(", or ");
+  if (routes.length > 1) return Math.max(...routes.map((r) => processingDays(r) || 0)) || null;
   if (!text) return null;
   const t = text.toLowerCase();
   const nums = (t.match(/\d+/g) || []).map(Number);

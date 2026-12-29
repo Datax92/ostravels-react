@@ -166,6 +166,19 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
       { question: "Malaysia visit visa for 6 months — is it possible?", answer: "An e-Visa is valid for 6 months and a sticker visa is usually valid for up to 6 months, but each visit is limited to 30 days. Longer stays need a different visa category." },
     );
   }
+  if (country.slug === "singapore-visa") {
+    const own = {
+      "Singapore visit visa price in Pakistan for 1 month": "The Singapore tourist visa allows a stay of up to 30 days. It costs Rs 18,000 direct from ICA with the LOI provided by us, or Rs 12,000 through the Karachi Consulate if you provide the LOI.",
+      "Singapore visa for Pakistani processing time": "Direct from ICA Singapore, the result usually comes in 3 to 5 working days. Through the Karachi Consulate it takes about 2 weeks. Some cases take longer, because the timing is up to ICA.",
+    };
+    const out = faqs.map((f) => (own[f.question] ? { ...f, answer: own[f.question] } : f));
+    out.splice(2, 0,
+      { question: "Why is the Karachi Consulate route cheaper for a Singapore visa?", answer: "Because you provide the letter of introduction (LOI) yourself. On the Rs 18,000 direct ICA route, our partner agent in Singapore provides the LOI for your tourist visa." },
+      { question: "Can I get a Singapore visa without an invitation letter or LOI?", answer: "You do not need to find one yourself on our direct ICA route. Our partner, a travel agent registered with ICA Singapore, provides the LOI for tourist visas. On the Karachi Consulate route you must bring your own LOI." },
+      { question: "Is the Singapore visa fee refundable if the visa is refused?", answer: "No. The payment is not refundable on either route, whether the visa is refused or delayed. Once the application is submitted, the time and the decision are up to ICA." },
+    );
+    return out;
+  }
   if (country.slug === "azerbaijan-visa") {
     const own = {
       "Azerbaijan visa agent in Islamabad": { question: "Which is the best Azerbaijan visa agent in Islamabad?", answer: "Choose an agent with a government DTS licence, a real office and one written price. O.S Travel & Tours meets all three: DTS licence ID-1878, IATA-approved, with an office at Aaly Plaza, Fazal-e-Haq Road, Blue Area, Islamabad. WhatsApp 0333-5542877 to start." },

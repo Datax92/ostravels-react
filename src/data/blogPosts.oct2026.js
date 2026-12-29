@@ -44,7 +44,7 @@ export const october2026Posts = [
         items: [
           `Malaysia e-Visa — ${p("malaysia-visa", 0)} | urgent (2 working days) — ${p("malaysia-visa", 1)}`,
           `Thailand e-Visa — ${p("thailand-visa")}`,
-          `Singapore e-Visa direct — ${p("singapore-visa", 0)} | via Karachi consulate — ${p("singapore-visa", 1)}`,
+          `Singapore e-Visa direct from ICA, LOI provided — ${p("singapore-visa", 0)} | via Karachi Consulate, your own LOI — ${p("singapore-visa", 1)}`,
           `Indonesia e-Visa — ${p("indonesia-visa", 0)} | Indonesia sticker visa — ${p("indonesia-visa", 1)}`,
           `Hong Kong e-Visa — ${p("hongkong-visa")}`,
           `China visa — ${p("china-visa")}`,

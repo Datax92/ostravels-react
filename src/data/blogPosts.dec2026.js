@@ -116,7 +116,7 @@ export const december2026Posts = [
         items: [
           `Malaysia — e-visa, ${p("malaysia-visa")} through O.S Travel & Tours.`,
           `Thailand — tourist visa, ${p("thailand-visa")}.`,
-          "Singapore — visa applied through an authorised Singapore visa agent; price on request.",
+          `Singapore — ${p("singapore-visa", 0)} direct from ICA with the LOI provided, or ${p("singapore-visa", 1)} through the Karachi Consulate with your own LOI.`,
           `Optional add-ons: Indonesia (Bali) from ${p("indonesia-visa", 0)}, Vietnam ${p("vietnam-visa")}.`,
         ],
       },
