@@ -182,7 +182,7 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
     );
     out.push(
       { question: "Why was my Thailand visa refused, and can I apply again?", answer: "Common reasons are hotel or ticket dates that do not match the form, no proof that you live in Pakistan, a sudden bank deposit, or bookings the embassy cannot verify. You can apply again after fixing the problem, with a new fee." },
-      { question: "I applied for the Thailand e-Visa myself. Can you submit my fee at the embassy in Islamabad?", answer: "Yes. Send us your application details and fee slip on WhatsApp (0333-5542877). The total is Rs 16,000: the embassy fee of Rs 13,000 and our service charges of Rs 3,000. You do not need to travel to Islamabad." },
+      { question: "I applied for the Thailand e-Visa myself. Can you submit my fee at the embassy in Islamabad?", answer: "Yes. You complete the online application yourself, then send us your fee slip on WhatsApp (0333-5542877). The total is Rs 16,000: the embassy fee of Rs 13,000 and our service charges of Rs 3,000. You do not need to travel to Islamabad." },
       { question: "Why choose O.S Travel & Tours for your Thailand visa?", answer: "We are an official, authorized Thailand visa drop box, approved by the Royal Thai Embassy in Islamabad, and the embassy's letter is on this page. We are also government-licensed (DTS ID-1878) with 10+ years of experience. We check every document before submission, and one price of Rs 18,000 covers the embassy fee and our service charges." },
     );
     return out;
