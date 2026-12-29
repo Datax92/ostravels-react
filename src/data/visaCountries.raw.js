@@ -31,6 +31,13 @@ export const visaCountriesRaw = [
     seoTitle: "Malaysia Visit Visa from Pakistan 2027",
     leadPhrase: "Malaysia visit visa from Pakistan",
     metaDescription: "e-Visa or sticker visa via our authorized drop box in Islamabad. 30-day stay, documents and processing time.",
+    // Nearby countries come first on every page; the last five differ from page to page.
+    explore: {
+      h2: "Explore Other Visa Destinations from Pakistan",
+      agentLinks: ["Visa Consultant for Malaysia Visa in Islamabad", "Best Travel Agent for Malaysia Visa in Islamabad"],
+      text: "Planning another trip? See the visa price, documents and processing time for these popular destinations.",
+      slugs: ["thailand-visa", "singapore-visa", "indonesia-visa", "vietnam-visa", "cambodia-visa", "sri-lanka-visa", "maldives-visa", "azerbaijan-visa", "bahrain-visa", "turkey-visa"],
+    },
     facts: [
       { label: "Visa Type", value: "Tourist e-Visa (online) or sticker visa (High Commission)" },
       { label: "Application", value: "Online on the official Malaysia eVisa portal, or by sticker visa through our authorized drop box in Islamabad" },
@@ -418,6 +425,13 @@ export const visaCountriesRaw = [
     name: "Thailand",
     route: "evisa",
     metaDescription: "e-Visa through an authorized agent in Islamabad. Documents, proof of residence, 60-day stay, 14-working-day timing and TDAC.",
+    // Nearby countries come first on every page; the last five differ from page to page.
+    explore: {
+      h2: "Explore Other Visa Destinations from Pakistan",
+      agentLinks: ["Visa Consultant for Thailand Visa in Islamabad", "Best Travel Agent for Thailand Visa in Islamabad"],
+      text: "Planning another trip? See the visa price, documents and processing time for these popular destinations.",
+      slugs: ["malaysia-visa", "singapore-visa", "indonesia-visa", "vietnam-visa", "philippine-visa", "hongkong-visa", "china-visa", "japan-visa", "nepal", "uzbekistan-visa"],
+    },
     facts: [
       { label: "Visa Type", value: "Single-entry tourist e-Visa (TR)" },
       { label: "Application", value: "Online at thaievisa.go.th, to the Royal Thai Embassy Islamabad or the Consulate-General Karachi" },
