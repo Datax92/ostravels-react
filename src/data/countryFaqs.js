@@ -171,7 +171,7 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
       "Thailand visit visa price in Pakistan for 1 month": "Rs 18,000, with the embassy fee and our service charges included. The same single-entry tourist visa covers one week, one month or any stay up to 60 days.",
       "Thailand e visa price in Pakistan": "The Thailand tourist e-Visa costs Rs 18,000 through O.S Travel & Tours. The embassy fee and our service charges are both included.",
       "Thailand visa for Pakistani open or not?": "Thailand issues tourist e-Visas to Pakistani passport holders through the Royal Thai Embassy in Islamabad. Rules can change without notice, so ask us on WhatsApp for the current position before you buy tickets.",
-      "Thailand visa agent in Islamabad": "O.S Travel & Tours in Blue Area, Islamabad is an authorized Thailand visa drop box agent, recognized by the Royal Thai Embassy in Islamabad. We are DTS-licensed with 10+ years of experience and serve all of Pakistan on WhatsApp: 0333-5542877.",
+      "Thailand visa agent in Islamabad": "O.S Travel & Tours in Blue Area, Islamabad is an authorized Thailand visa drop box agent, recognized by the Royal Thai Embassy in Islamabad. The embassy appointed us as its Visa Processing Service Company for October 2023 to October 2025, and its letter is on this page. We are DTS-licensed with 10+ years of experience and serve all of Pakistan on WhatsApp: 0333-5542877.",
       "Thailand visa for Pakistani processing time": "About 2 weeks (15 days) after the application is submitted. It can take longer in busy months, so apply at least four weeks before you travel.",
     };
     const out = faqs.map((f) => (own[f.question] ? { ...f, answer: own[f.question] } : f));

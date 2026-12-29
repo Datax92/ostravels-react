@@ -532,7 +532,18 @@ export const visaCountriesRaw = [
       caption: "A Thai tourist e-Visa (TR) issued in Islamabad: single entry, valid 3 months. Personal details are hidden. Tap to enlarge.",
       width: 640, height: 927,
     },
+    // The letter covers 12 October 2023 to 11 October 2025: always state those dates, never imply it is current.
+    letter: {
+      h2: "Official Appointment Letter from the Royal Thai Embassy",
+      text: "The Royal Thai Embassy in Islamabad officially appointed O.S Travel & Tours as its Visa Processing Service Company. The embassy's letter of 26 October 2023 confirms the appointment from 12 October 2023 to 11 October 2025.",
+      image: "/img/letters/thailand-embassy-appointment-letter-os-travel.webp",
+      thumb: "/img/letters/thailand-embassy-appointment-letter-os-travel-480.webp",
+      alt: "Letter from the Royal Thai Embassy, Islamabad, confirming the appointment of O.S Travel and Tours as its Visa Processing Service Company from 12 October 2023 to 11 October 2025",
+      caption: "Letter dated 26 October 2023. Reference number and signature blurred for security. Tap to enlarge.",
+      width: 480, height: 656,
+    },
     whyUs: [
+      "The Royal Thai Embassy in Islamabad officially appointed O.S Travel & Tours as its Visa Processing Service Company for October 2023 to October 2025. You can read the embassy's letter on this page.",
       "O.S Travel & Tours is an authorized Thailand visa drop box agent, recognized by the Royal Thai Embassy in Islamabad. We are also government-licensed (DTS ID-1878) and IATA-approved, with 10+ years of experience and an office in Blue Area, Islamabad.",
       "We check every document before submission, fill the form on the official Thai e-Visa website and use only real, verifiable bookings. One price of Rs 18,000 covers the embassy fee and our service charges.",
     ],
