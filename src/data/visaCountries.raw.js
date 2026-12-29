@@ -191,6 +191,15 @@ export const visaCountriesRaw = [
     // Most-searched phrase for this page.
     seoTitle: "Singapore Visa from Pakistan 2027: Price & LOI",
     leadPhrase: "Singapore visa from Pakistan",
+    // Personal details, barcode and reference numbers are removed from the image itself. Never publish an unredacted visa.
+    sampleVisa: {
+      h2: "Singapore Visa Sample",
+      image: "/img/visas/singapore-e-visa-sample-os-travel.webp",
+      thumb: "/img/visas/singapore-e-visa-sample-os-travel-640.webp",
+      alt: "Sample Singapore e-Visa issued by ICA to a Pakistani citizen: single journey, issued 29 December 2026, valid till 2 March 2027",
+      caption: "A Singapore e-Visa issued by ICA: single journey, valid about 2 months. Personal details and reference numbers are hidden. Tap to enlarge.",
+      width: 640, height: 764,
+    },
     updated: "2026-12-29",
     metaDescription: "Direct from ICA with the LOI letter included, usually 3-5 working days. Documents and steps.",
     explore: {
