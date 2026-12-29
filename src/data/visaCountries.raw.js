@@ -219,7 +219,6 @@ export const visaCountriesRaw = [
       "Employment letter and last three salary slips, or NTN, tax returns and company letterhead",
       "Return flight booking and hotel booking",
       "Letter of introduction (LOI): we provide it for a tourist visa direct from ICA; you provide it for the Karachi Consulate",
-      POLIO,
     ],
     description: [
       "Pakistani citizens need a visa for Singapore, and it is electronic: nothing is stuck in your passport. O.S Travel & Tours offers two routes. Direct from ICA Singapore costs Rs 18,000 and we provide the letter of introduction (LOI). Through the Singapore Consulate in Karachi it costs Rs 12,000 and you provide the LOI yourself.",
