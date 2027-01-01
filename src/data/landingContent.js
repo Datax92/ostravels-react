@@ -73,7 +73,7 @@ function steps(entry, kind) {
   }
   if (kind === "evisa") {
     return [
-      `Send scanned copies of your ${entry.data.minimalDocs ? "passport" : "passport bio-page, photo and CNIC"} to O.S Travel & Tours on WhatsApp or email.`,
+      `Send scanned copies of your ${entry.data.minimalDocs ? "passport" : n === "Cambodia" ? "passport bio-page, photo, CNIC and 3-month bank statement" : "passport bio-page, photo and CNIC"} to O.S Travel & Tours on WhatsApp or email.`,
       `We check eligibility, prepare your ${n} application${entry.data.minimalDocs ? "" : " and arrange the flight and hotel reservations it needs"}.`,
       `We submit the application on the official ${n} portal and pay the government fee on your behalf.`,
       `You receive the approved ${n} visa / travel authorisation by email and WhatsApp — print it and travel.`,
@@ -174,7 +174,7 @@ function buildGuideContent(entry) {
     },
     {
       question: `What bank balance is needed for a ${n} visa?`,
-      answer: n === "Thailand" ? "The amount depends on your trip and your profile. The embassy wants a six-month bank statement and an account maintenance letter that match your income. Send us your statement on WhatsApp and we will advise you before you apply." : n === "Singapore" ? "ICA does not publish a fixed amount. A steady statement that matches your income and covers your trip matters most. Send us your statement on WhatsApp and we will advise you before you apply." : d.minimalDocs ? `We do not need a bank statement for the ${n} e-visa. Only your passport is required.` : arrival ? `No fixed figure is published for most countries. Carry enough cash and a working card for hotels, food and transport for the whole stay, because immigration may ask.` : `There is no single official figure for most countries; the ${kind === "evisa" ? "visa officer" : "embassy"} wants to see a stable 6-month statement that comfortably covers your trip. We review your statement before submission and advise if it needs strengthening.`,
+      answer: n === "Thailand" ? "The amount depends on your trip and your profile. The embassy wants a six-month bank statement and an account maintenance letter that match your income. Send us your statement on WhatsApp and we will advise you before you apply." : n === "Singapore" ? "ICA does not publish a fixed amount. A steady statement that matches your income and covers your trip matters most. Send us your statement on WhatsApp and we will advise you before you apply." : n === "Cambodia" ? "We do not know of a fixed official amount. Your last 3-month statement should show regular transactions and enough money for your trip. We review it before we submit your application." : d.minimalDocs ? `We do not need a bank statement for the ${n} e-visa. Only your passport is required.` : arrival ? `No fixed figure is published for most countries. Carry enough cash and a working card for hotels, food and transport for the whole stay, because immigration may ask.` : `There is no single official figure for most countries; the ${kind === "evisa" ? "visa officer" : "embassy"} wants to see a stable 6-month statement that comfortably covers your trip. We review your statement before submission and advise if it needs strengthening.`,
     },
     {
       question: `Can I apply for a ${n} visa from outside Islamabad?`,

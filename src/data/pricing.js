@@ -72,7 +72,7 @@ export const osPrices = {
     ],
   },
   "vietnam-visa": { price: 15000, currency: "PKR", label: "Vietnam e-Visa", note: "Processing 7–10 days. Sticker visa (needs a Vietnam approval letter): USD 95." },
-  "cambodia-visa": { price: 15000, currency: "PKR", label: "Cambodia e-Visa", note: "Valid 3 months, stay up to 1 month. Processing 7–10 days." },
+  "cambodia-visa": { price: 15000, currency: "PKR", label: "Cambodia e-Visa", note: "Includes the Cambodia e-Visa fee and our service charges. Single entry, valid 3 months, stay up to 30 days. Processing 3–5 working days." },
   "sri-lanka-visa": {
     price: 15000,
     currency: "PKR",

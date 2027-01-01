@@ -1464,14 +1464,16 @@ export const visaCountriesRaw = [
     requirements: [
       PASSPORT,
       "Colour scan of the passport bio-page",
-      "Passport-size photo (digital)",
+      "Recent passport-size photo with white background",
+      "CNIC copy, front and back",
+      "Last 3-month bank statement",
       "Travel dates and entry point",
-      "Hotel address in Cambodia",
-      "Return or onward ticket",
+      "Return air ticket booking (we arrange it)",
+      "Hotel booking (we arrange it)",
       POLIO,
     ],
     description: [
-      "Cambodia has no embassy in Pakistan, so the online visa is the practical way in. It is quick, needs little more than a passport scan and a photo, and covers the airports most tourists use.",
+      "Cambodia has no embassy in Pakistan, so the online visa is the practical way in. It is quick, scanned documents are enough, and it covers the airports most tourists use. Our price includes the e-Visa fee and our service charges, and we arrange the return ticket and hotel bookings for your file.",
       "Few people fly from Pakistan for Cambodia alone. It works best as the second half of a Thailand or Vietnam trip, with three nights in Siem Reap for Angkor Wat.",
     ],
     more: [

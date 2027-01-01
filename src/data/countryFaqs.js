@@ -94,7 +94,7 @@ export function countryFaqs(country, { isFile = false, route = null } = {}) {
           },
           {
             question: `${n} e visa apply online for Pakistani`,
-            answer: `Send ${country.minimalDocs ? "a scanned copy of your passport" : "scanned copies of your passport, photo, CNIC, bank statement and bookings"} to O.S Travel & Tours on WhatsApp or email. We check ${country.minimalDocs ? "it" : "them"}, fill the official ${n} e-visa application and send you the approved e-visa to print. You don't need to visit our office.`,
+            answer: `Send ${country.minimalDocs ? "a scanned copy of your passport" : `scanned copies of your passport, photo, CNIC${n === "Cambodia" ? " and bank statement" : ", bank statement and bookings"}`} to O.S Travel & Tours on WhatsApp or email. We check ${country.minimalDocs ? "it" : "them"}, fill the official ${n} e-visa application and send you the approved e-visa to print. You don't need to visit our office.`,
           },
         ]
       : [
